@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>簡諧運動 參考圓投影</title>
+<meta name="claude:search" content="可拖曳的參考圓互動模型。平行光把等速圓周運動投影成簡諧運動，影子同時畫出位置對時間曲線，並顯示位移、速度、加速度的水平分量。深色實驗台畫面，附特殊角對照表與講義題目。Reference circle, uniform circular motion projection, SHM simulation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f24);--ink:light-dark(#10282e,#eaf3f2);--sub:light-dark(#4b6066,#a9bfc1);--line:light-dark(#cfd9da,#2c484f);--x:light-dark(#0b7a58,#6fe0b8);--v:light-dark(#1767b0,#7cc4ff);--a:light-dark(#bf3f1a,#ff9270);--hl:light-dark(#fbe7b8,#1a3f47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,42px);line-height:1.15}h2{font-size:24px;line-height:1.35;margin-bottom:14px}h3{font-size:18px;margin-bottom:4px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.s{color:var(--sub);font-size:15px}
+button,select,input{font:inherit;color:inherit}button,select{min-height:44px;border-radius:8px;cursor:pointer;padding:0 10px;background:none;border:1px solid var(--line)}
+button[aria-pressed=true]{background:#f0b94a;color:#1d1605;border-color:#f0b94a;font-weight:700}
+:focus-visible{outline:3px solid #f0b94a;outline-offset:2px}
+.x{color:var(--x)}.v{color:var(--v)}.a{color:var(--a)}
+.lab{color-scheme:dark;background:#12343b;color:#f3f8f6;--ink:#f3f8f6;--sub:#b5cccd;--line:#4a747d;--x:#6fe0b8;--v:#7cc4ff;--a:#ff9270}
+.lab .g{display:grid;gap:16px 36px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+@media(min-width:680px){.lab .g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+svg{display:block;width:100%;max-width:560px;margin:auto;user-select:none;-webkit-user-select:none}svg text{font-size:13px;fill:var(--sub)}svg .b{font-size:17px;font-weight:700;fill:currentColor}
+.dr{cursor:grab;touch-action:none}.dr:focus{outline:none}.dr:focus-visible .hit{stroke:#f0b94a;stroke-width:2}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>*{flex:1 1 auto}.go{background:#f0b94a;color:#1d1605;border:0;font-weight:700}
+.msg{font-size:18px;font-weight:700;line-height:1.5;min-height:54px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.nums b{display:block;font-size:clamp(18px,2.4vw,23px);line-height:1.3;font-variant-numeric:tabular-nums}
+.sl{display:grid;grid-template-columns:auto 1fr;margin-top:10px}.sl output{text-align:right;font-weight:700}.sl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#f0b94a}
+.c3{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.hl{background:var(--hl)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}details p{padding-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main><section class="band lab"><div class="in">
+<h1>參考圓投影</h1><p class="s" style="margin-top:6px">拖曳圓上的金球，看它的影子怎麼來回移動。影子的運動就是簡諧運動。</p>
+<div class="row" id="qs"></div>
+<div class="g"><svg id="sc" viewBox="0 0 380 500" role="group" aria-label="參考圓與投影">
+<g id="ray" stroke="#f0d48a" opacity=".55"></g><text x="4" y="14">平行光</text>
+<circle cx="190" cy="172" r="110" fill="#1a444d" stroke="#8fb0b5" stroke-width="2"/><line x1="70" x2="310" y1="172" y2="172" stroke="#5d858c"/><line x1="190" x2="190" y1="56" y2="320" stroke="#5d858c" stroke-dasharray="4 4"/>
+<path id="arc" fill="#f0b94a" opacity=".35"/><text id="tht" class="b" text-anchor="middle" style="fill:#f0d48a"></text>
+<line id="rad" x1="190" y1="172" stroke="#e8efee" stroke-width="2"/><line id="prj" stroke="#f0d48a" stroke-width="2" stroke-dasharray="5 4"/>
+<path id="cmp" fill="none" stroke-width="2" stroke-dasharray="4 3"/><path id="vec"/><path id="hc"/>
+<rect x="60" y="318" width="260" height="4" fill="#8fb0b5"/><text x="80" y="346" text-anchor="middle" id="l0"></text><text x="190" y="346" text-anchor="middle">平衡點 0</text><text x="300" y="346" text-anchor="middle" id="l1"></text>
+<path id="sv"/><circle id="sh" cy="320" r="9" fill="#06181c" stroke="#f3f8f6" stroke-width="2"/><text id="sl" y="306" class="b" text-anchor="middle"></text>
+<path id="tr" fill="none" stroke="#6fe0b8" stroke-width="3"/><line x1="190" x2="190" y1="356" y2="492" stroke="#5d858c" stroke-dasharray="4 4"/>
+<text x="4" y="366">現在</text><text x="4" y="492">較早</text>
+<g id="p" class="dr" tabindex="0" role="slider" aria-label="參考圓角度，可用左右方向鍵調整" aria-valuemin="0" aria-valuemax="360"><circle class="hit" r="30" fill="transparent"/><circle r="13" fill="#f0b94a" stroke="#7a4c0d"/></g></svg>
+<div><div class="row" style="margin:0 0 10px" id="ms"><button data-m="x">位移 x</button><button data-m="v">速度 v</button><button data-m="a">加速度 a</button></div>
+<p class="msg" id="msg"></p><p id="why" class="s" style="min-height:50px"></p>
+<div class="nums"><div class="x">位移 x<b id="ox"></b></div><div class="v">速度 v<b id="ov"></b></div><div class="a">加速度 a<b id="oa"></b></div></div>
+<p id="tm" style="margin-top:8px;font-variant-numeric:tabular-nums"></p>
+<div class="row"><button id="pl" class="go">開始轉動</button><select id="sp" aria-label="播放速度"><option value="6">6 秒轉一圈</option><option value="12">12 秒轉一圈</option><option value="3">3 秒轉一圈</option></select></div>
+<p class="s" style="margin-top:12px">停在題目的位置</p><div class="row" id="st" style="margin-top:4px"></div></div></div></div></section>
+<section class="band"><div class="in"><h2>影子只留下水平分量</h2><div class="c3">
+<div><h3 class="x">位移：半徑的水平分量</h3><p>x = R cosθ。金球繞到最右或最左，影子離中心最遠，就是端點。</p></div>
+<div><h3 class="v">速度：切線速度的水平分量</h3><p>v = −Rω sinθ。金球在最高點時，切線方向剛好水平，影子最快；在最右側時切線鉛直，影子瞬間不動。</p></div>
+<div><h3 class="a">加速度：向心加速度的水平分量</h3><p>a = −Rω² cosθ。向心加速度永遠指向圓心，所以影子的加速度永遠指向平衡點，與 x 反向。</p></div></div>
+<p class="s" style="margin-top:18px">金球的速率與向心加速度大小始終不變，影子的 v 和 a 卻一直在變。所以圓周運動是分析工具，影子才是簡諧運動。</p></div></section>
+<section class="band hl"><div class="in"><h2>特殊角一次看懂三個量</h2><table><thead><tr><th>θ</th><th class="x">|x| / R</th><th class="v">|v| / v最大</th><th class="a">|a| / a最大</th></tr></thead><tbody id="tb"></tbody></table><p class="s" style="margin-top:10px">點角度，上方金球會移到那裡。37° 與 53° 取 3：4：5 近似。單元練習 8、35、36 都能用這張表解。</p></div></section>
+<section class="band"><div class="in"><h2>講義題目對照</h2>
+<details><summary>範例 2：x = 5 m 時，速度與加速度多大？</summary><p>5 = 10 cosθ，得 θ = 60°。速度取切線速度的水平分量：10 × (π/4) × sin60° = 5√3π/4 ≈ 6.80 m/s。加速度：10 × (π/4)² × cos60° = 5π²/16 ≈ 3.08 m/s²。</p></details>
+<details><summary>範例 2 類題：t = 7 s 時的速率？</summary><p>θ = (π/6) × 7 = 210°，已經過了左端點、正往右走。速率 = 30 × (π/6) × |sin210°| = 5π/2 ≈ 7.85 cm/s。</p></details>
+<details><summary>單元練習 12–14：倫敦眼的影子</summary><p>正午日光垂直地面，座艙的影子就是投影。最大速率 Rω = 75 × 1/300 = 1/4 m/s，在座艙到最高點時出現；最大加速度 Rω² = 1/1200 m/s²。從最高點轉 45° 時，影子速率 = (1/4) × cos45° = √2/8 ≈ 0.177 m/s。</p></details>
+<details><summary>單元練習 35：位移為振幅一半時速率為 v，平衡點速率是多少？</summary><p>x = R/2 對應 θ = 60°，所以 v = v最大 × √3/2，v最大 = 2√3 v / 3。</p></details>
+</div></section></main>
+<script>{
+const $=i=>document.getElementById(i),P=Math.PI,S=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const f=(n,d=2)=>{const s=Math.abs(n).toFixed(d);return Number(s)===0?s:(n>0?'+':'−')+s};
+// 畫箭頭：太短時隱藏
+function arr(el,x1,y1,x2,y2){const L=Math.hypot(x2-x1,y2-y1);if(L<3){el.setAttribute('d','');return}
+ const u=(x2-x1)/L,w=(y2-y1)/L,h=Math.min(13,L),bx=x2-u*h,by=y2-w*h;
+ el.setAttribute('d',`M${x1+w*2.5} ${y1-u*2.5}L${bx+w*2.5} ${by-u*2.5}L${bx+w*7} ${by-u*7}L${x2} ${y2}L${bx-w*7} ${by+u*7}L${bx-w*2.5} ${by+u*2.5}L${x1-w*2.5} ${y1+u*2.5}Z`)}
+// 彈簧：x1 到 x2，n 圈
+const spring=(x1,x2,y,n=11,h=9)=>{let d=`M${x1} ${y}L${x1+8} ${y}`;const w=(x2-x1-16)/n;for(let i=0;i<n;i++)d+=`L${x1+8+w*(i+.25)} ${y-h}L${x1+8+w*(i+.75)} ${y+h}`;return d+`L${x2-8} ${y}L${x2} ${y}`};
+const loop=fn=>{let on=false,last=0;const t=n=>{if(!on)return;const d=Math.max(0,Math.min(.05,(n-last)/1000));last=n;fn(d);requestAnimationFrame(t)};return{get on(){return on},set(p){if(p&&!on){on=true;last=performance.now();requestAnimationFrame(t)}else if(!p)on=false}}};
+const svgPos=(s,e)=>{const r=s.getBoundingClientRect(),v=s.viewBox.baseVal;return[(e.clientX-r.left)*v.width/r.width,(e.clientY-r.top)*v.height/r.height]};
+const press=(q,b)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('aria-pressed',e===b));
+// 頁面更新時保留操作狀態
+const hot=window.claude?.hot,keep=(get,set)=>{hot?.snapshot?.(get);const go=d=>set(d||{});if(hot?.ready)hot.ready(go);else go(hot?.data)};
+
+const Q=[{n:'範例 1',R:6,T:8,u:'m',s:[['右端點',0],['平衡點 t=2 s',90],['左端點 t=4 s',180]]},{n:'範例 2',R:10,T:8,u:'m',s:[['右端點',0],['x = 5 m',60],['平衡點',90]]},{n:'範例 2 類題',R:30,T:12,u:'cm',s:[['t = 0',0],['t = 7 s',210]]},{n:'倫敦眼',R:75,T:600*P,u:'m',s:[['最高點',90],['再轉 45° 到 P',135]]}];
+let q=1,th=P/3,m='v',drag=false;const col={x:'var(--x)',v:'var(--v)',a:'var(--a)'};
+$('ray').innerHTML=[80,124,168,212,256,300].map(x=>`<path d="M${x} 4V34M${x-4} 27L${x} 35L${x+4} 27" fill="none" stroke-width="2"/>`).join('');
+$('qs').innerHTML=Q.map((o,i)=>`<button data-q="${i}">${o.n}</button>`).join('');
+$('tb').innerHTML=[[0,'1','0'],[30,'√3/2','1/2'],[37,'4/5','3/5'],[45,'√2/2','√2/2'],[53,'3/5','4/5'],[60,'1/2','√3/2'],[90,'0','1']].map(([d,c,s])=>`<tr><td><button data-g="${d}">${d}°</button></td><td>${c}</td><td>${s}</td><td>${c}</td></tr>`).join('');
+function draw(){
+ const o=Q[q],w=2*P/o.T,c=Math.cos(th),s=Math.sin(th),X=190+110*c,Y=172-110*s,deg=((th*180/P)%360+360)%360,dg=Math.round(deg*10)/10%360,dec=o.R*w*w<.01?5:2;
+ S($('p'),{transform:`translate(${X} ${Y})`,'aria-valuenow':Math.round(deg),'aria-valuetext':dg+' 度'});S($('rad'),{x2:X,y2:Y});S($('prj'),{x1:X,x2:X,y1:Y,y2:318});S($('sh'),{cx:X});
+ const r=26,t=deg*P/180;S($('arc'),{d:deg<1?'':`M190 172L${190+r} 172A${r} ${r} 0 ${t>P?1:0} 0 ${190+r*Math.cos(t)} ${172-r*Math.sin(t)}Z`});
+ S($('tht'),{x:190+42*Math.cos(t/2),y:178-42*Math.sin(t/2),visibility:deg<12?'hidden':'visible'});$('tht').textContent='θ';
+ const V={x:[190,172,110*c,-110*s],v:[X,Y,-74*s,-74*c],a:[X,Y,-74*c,74*s]}[m],K=col[m];
+ arr($('vec'),V[0],V[1],V[0]+V[2]*(m==='x'?.88:1),V[1]+V[3]*(m==='x'?.88:1));S($('vec'),{fill:K});
+ arr($('hc'),V[0],V[1],V[0]+V[2],V[1]);S($('hc'),{fill:K,opacity:.6});S($('cmp'),{d:`M${V[0]+V[2]} ${V[1]}V${V[1]+V[3]}`,stroke:K});
+ const sx=m==='x'?190:X;arr($('sv'),sx,320,sx+V[2],320);S($('sv'),{fill:K});
+ const z=Math.abs(V[2])<4;S($('sl'),{x:Math.max(30,Math.min(350,z?X:sx+V[2]/2)),style:'fill:'+K});$('sl').textContent=z?m+' = 0':m;
+ let d='';for(let i=0;i<=100;i++)d+=(i?'L':'M')+(190+110*Math.cos(th-i/100*2.5*P)).toFixed(1)+' '+(358+i*1.34).toFixed(1);S($('tr'),{d});
+ $('l0').textContent='−'+o.R+' '+o.u;$('l1').textContent='+'+o.R+' '+o.u;
+ const x=o.R*c,v=-o.R*w*s,a=-o.R*w*w*c;$('ox').textContent=f(x)+' '+o.u;$('ov').textContent=f(v,dec>2?3:2)+' '+o.u+'/s';$('oa').textContent=f(a,dec)+' '+o.u+'/s²';
+ $('msg').textContent={x:`x = R cosθ = ${o.R} × cos ${dg}° = ${f(x)} ${o.u}`,v:`v = −Rω sinθ = −${(o.R*w).toFixed(2)} × sin ${dg}° = ${f(v,dec>2?3:2)} ${o.u}/s`,a:`a = −Rω² cosθ = −${(o.R*w*w).toFixed(dec)} × cos ${dg}° = ${f(a,dec)} ${o.u}/s²`}[m];
+ const C=Math.abs(c)<.02,E=Math.abs(s)<.02;
+ $('why').textContent=m==='x'?(E?'半徑剛好水平，影子在端點。':C?'半徑剛好鉛直，影子在平衡點。':'半徑的水平分量，就是影子到平衡點的距離。'):m==='v'?(E?'切線速度完全鉛直，沒有水平分量，所以影子瞬間靜止。':C?'切線速度完全水平，影子得到全部的速率，所以最快。':'切線速度大小不變，但只有水平分量傳給影子。'):(E?'向心加速度完全水平，影子的加速度最大。':C?'向心加速度完全鉛直，沒有水平分量，影子的加速度為 0。':'向心加速度指向圓心，水平分量就指向平衡點。');
+ $('tm').textContent=`T = ${o.T>1000?o.T.toFixed(0):o.T} s，這一圈的 t = θ/ω = ${(deg/360*o.T).toFixed(o.T>1000?0:2)} s`;
+}
+const L=loop(d=>{th=(th+d*2*P/+$('sp').value)%(2*P);draw()}),play=p=>{L.set(p);$('pl').textContent=p?'暫停':'開始轉動'};
+function pick(i,a){q=i;play(false);press('[data-q]',document.querySelector(`[data-q="${i}"]`));$('st').innerHTML=Q[i].s.map(([n,g])=>`<button data-g="${g}">${n}</button>`).join('');if(a!=null)th=a*P/180;draw()}
+function mode(k){m=k;press('[data-m]',document.querySelector(`[data-m="${k}"]`));draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.q)pick(+D.q,Q[D.q].s[+(D.q==1||D.q==2)][1]);if(D.m)mode(D.m);if(D.g){play(false);th=+D.g*P/180;draw();if(b.closest('table'))scrollTo(0,0)}});
+$('pl').onclick=()=>play(!L.on);
+const p=$('p');p.onpointerdown=e=>{e.preventDefault();p.focus({preventScroll:true});play(false);drag=true;p.setPointerCapture(e.pointerId)};
+p.onpointermove=e=>{if(!drag)return;const[a,b]=svgPos($('sc'),e);th=(Math.atan2(172-b,a-190)+2*P)%(2*P);draw()};p.onpointerup=p.onpointercancel=()=>drag=false;
+p.onkeydown=e=>{const d={ArrowRight:-1,ArrowDown:-1,ArrowLeft:1,ArrowUp:1}[e.key];if(!d)return;e.preventDefault();play(false);th=(th+d*P/36+2*P)%(2*P);draw()};
+keep(()=>({q,th,m}),d=>{pick(d.q??1);th=d.th??P/3;mode(d.m??'v')});
+}</script>
+</body></html>

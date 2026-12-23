@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>簡諧運動 單擺與彈簧的週期</title>
+<meta name="claude:search" content="單擺與彈簧振子並排比較的互動模型。可換星球、改擺長、質量、力常數，曲線與原來的狀態對照，看哪些因素會改變週期。另有一題用時間滑桿判斷擺錘位置與快慢。深色實驗台畫面。Pendulum versus spring period, gravity comparison simulation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f24);--ink:light-dark(#10282e,#eaf3f2);--sub:light-dark(#4b6066,#a9bfc1);--line:light-dark(#cfd9da,#2c484f);--x:light-dark(#0b7a58,#6fe0b8);--v:light-dark(#1767b0,#7cc4ff);--a:light-dark(#bf3f1a,#ff9270);--hl:light-dark(#fbe7b8,#1a3f47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,42px);line-height:1.15}h2{font-size:24px;line-height:1.35;margin-bottom:14px}h3{font-size:18px;margin-bottom:4px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.s{color:var(--sub);font-size:15px}
+button,select,input{font:inherit;color:inherit}button,select{min-height:44px;border-radius:8px;cursor:pointer;padding:0 10px;background:none;border:1px solid var(--line)}
+button[aria-pressed=true]{background:#f0b94a;color:#1d1605;border-color:#f0b94a;font-weight:700}
+:focus-visible{outline:3px solid #f0b94a;outline-offset:2px}
+.x{color:var(--x)}.v{color:var(--v)}.a{color:var(--a)}
+.lab{color-scheme:dark;background:#12343b;color:#f3f8f6;--ink:#f3f8f6;--sub:#b5cccd;--line:#4a747d;--x:#6fe0b8;--v:#7cc4ff;--a:#ff9270}
+.lab .g{display:grid;gap:16px 36px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+@media(min-width:680px){.lab .g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+svg{display:block;width:100%;max-width:560px;margin:auto;user-select:none;-webkit-user-select:none}svg text{font-size:13px;fill:var(--sub)}svg .b{font-size:17px;font-weight:700;fill:currentColor}
+.dr{cursor:grab;touch-action:none}.dr:focus{outline:none}.dr:focus-visible .hit{stroke:#f0b94a;stroke-width:2}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>*{flex:1 1 auto}.go{background:#f0b94a;color:#1d1605;border:0;font-weight:700}
+.msg{font-size:18px;font-weight:700;line-height:1.5;min-height:54px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.nums b{display:block;font-size:clamp(18px,2.4vw,23px);line-height:1.3;font-variant-numeric:tabular-nums}
+.sl{display:grid;grid-template-columns:auto 1fr;margin-top:10px}.sl output{text-align:right;font-weight:700}.sl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#f0b94a}
+.c3{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.hl{background:var(--hl)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}details p{padding-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main><section class="band lab"><div class="in">
+<h1>單擺與彈簧的週期</h1><p class="s" style="margin-top:6px">一次只改一個條件，看哪一條曲線會離開虛線（原來的狀態）。</p>
+<div class="row" id="gs"></div>
+<div class="g"><svg id="sc" viewBox="0 0 380 400" role="img" aria-label="單擺與彈簧並排擺動，下方為位移對時間曲線">
+<rect x="30" y="14" width="120" height="10" fill="#a8683a"/><line x1="90" x2="90" y1="24" y2="212" stroke="#5d858c" stroke-dasharray="4 4"/><line id="ps" x1="90" y1="24" stroke="#e8efee" stroke-width="2"/><circle id="pb" fill="#f0b94a" stroke="#7a4c0d"/>
+<g id="gv"><path id="ga" fill="#ff9270"/><text id="gt" x="190" class="b a" text-anchor="middle"></text></g>
+<rect x="214" y="110" width="8" height="66" fill="#a8683a"/><rect x="214" y="174" width="164" height="4" fill="#8fb0b5"/><path id="sp1" fill="none" stroke="#e8efee"/><rect id="sb" rx="3" fill="#7cc4ff"/><line x1="312" x2="312" y1="100" y2="190" stroke="#5d858c" stroke-dasharray="4 4"/>
+<text x="90" y="230" text-anchor="middle" style="fill:#f0b94a">單擺（擺角放大）</text><text x="300" y="206" text-anchor="middle" style="fill:#7cc4ff">水平彈簧</text>
+<g id="cv"></g><line id="cu" y1="242" y2="386" stroke="#f3f8f6"/><text x="376" y="398" text-anchor="end">時間 0–8 s</text></svg>
+<div><div class="nums" style="grid-template-columns:1fr 1fr;margin:0"><div style="color:#f0b94a">單擺週期<b id="T1"></b><span id="r1"></span></div><div class="v">彈簧週期<b id="T2"></b><span id="r2"></span></div></div>
+<div class="row"><button id="pl" class="go">開始擺動</button><button id="rs">回到原來</button></div>
+<div class="sl"><label for="L">擺長 L</label><output id="Lo"></output><input id="L" type="range" min="0.25" max="2" step="0.05" value="1"></div>
+<div class="sl"><label for="M">擺錘質量</label><output id="Mo"></output><input id="M" type="range" min="0.2" max="3" step="0.1" value="1"></div>
+<div class="sl"><label for="k">彈簧力常數 k</label><output id="ko"></output><input id="k" type="range" min="2.5" max="40" step="2.5" value="10"></div>
+<div class="sl"><label for="m">木塊質量 m</label><output id="mo"></output><input id="m" type="range" min="0.2" max="3" step="0.1" value="1"></div>
+<p class="msg" id="msg" style="font-size:16px"></p></div></div>
+<p class="s" style="margin-top:14px">直接套用題目</p><div class="row" style="margin-top:4px"><button data-p="4">範例 5 類題：重力 4 倍</button><button data-p="23">單元練習 23：搬到月球</button><button data-p="24">單元練習 24：擺長 1/4</button></div></div></section>
+<section class="band"><div class="in"><h2>回復力從哪裡來，決定誰會影響週期</h2><div class="c3">
+<div><h3>單擺靠重力拉回來</h3><p>回復力約為 (mg/L)x。質量變大時，力與慣性同時變大，剛好抵銷，所以 T = 2π√(L/g) 沒有 m。</p></div>
+<div><h3>彈簧靠彈力拉回來</h3><p>回復力是 kx，只看彈簧本身。質量變大只增加慣性，所以 T = 2π√(m/k) 有 m、沒有 g。換星球也不變。</p></div>
+<div><h3>振幅都不影響</h3><p>振幅變大，路程變長，但回復力也按比例變大，所以時間不變。單擺只在小角度時成立。</p></div></div></div></section>
+<section class="band lab"><div class="in"><h2>1.5 秒後，擺錘往哪走、變快還是變慢？</h2><p class="s">單元練習 32（114 分科，答對率 42%）：L = 0.20 m，擺錘由左向右經過平衡位置時開始計時。</p>
+<div class="g"><svg id="s2" viewBox="0 0 380 250" role="img" aria-label="擺錘在選定時間的位置與速度"></svg>
+<div><div class="sl" style="margin:0"><label for="t">時間 t</label><output id="to"></output><input id="t" type="range" min="0" max="1.5" step="0.005" value="0"></div><div class="row"><button id="tg" class="go">播放到 1.5 s</button></div>
+<p class="msg" id="tm" style="margin:12px 0 4px"></p><p id="tc"></p>
+<ol id="qs" style="list-style:none;padding:0;margin:12px 0 0"></ol></div></div></div></section>
+<section class="band"><div class="in"><h2>講義題目對照</h2>
+<details><summary>範例 5：哪些改變會讓週期變長？</summary><p>單擺擺長變長（A）、彈簧上的物體質量變大（E）。擺錘質量與彈簧振幅都無關；力常數變大，週期反而變短。</p></details>
+<details><summary>範例 5 類題：重力變 4 倍的星球</summary><p>單擺 T ∝ 1/√g，變為原來的 1/2；彈簧不變。選 D。</p></details>
+<details><summary>單元練習 23：擺長 1.5 倍、質量 0.2 倍、搬到月球</summary><p>質量不影響。T 變為 √(1.5 × 6) = √9 = 3 倍。選 A。</p></details>
+<details><summary>單元練習 24：相同時間內，甲擺動次數為乙的 2 倍</summary><p>甲的週期是乙的 1/2，L ∝ T²，所以甲的擺長是乙的 1/4。選 D。</p></details>
+<details><summary>單元練習 32：1.5 秒後的運動狀況</summary><p>T = 2π√(0.20/9.8) ≈ 0.898 s，1.5 s ≈ 1.67 T。去掉完整的一次，剩 0.67 T，落在 T/2 與 3T/4 之間：擺錘已向左通過平衡點，正往左端點走，速率減少。選 B。</p></details>
+<p class="s" style="margin-top:16px">模型條件：小角度、忽略空氣阻力與摩擦。原來的狀態：地球 g = 9.8 m/s²，L = 1 m，k = 10 N/m，兩個質量都是 1 kg。</p></div></section></main>
+<script>{
+const $=i=>document.getElementById(i),P=Math.PI,S=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const f=(n,d=2)=>{const s=Math.abs(n).toFixed(d);return Number(s)===0?s:(n>0?'+':'−')+s};
+// 畫箭頭：太短時隱藏
+function arr(el,x1,y1,x2,y2){const L=Math.hypot(x2-x1,y2-y1);if(L<3){el.setAttribute('d','');return}
+ const u=(x2-x1)/L,w=(y2-y1)/L,h=Math.min(13,L),bx=x2-u*h,by=y2-w*h;
+ el.setAttribute('d',`M${x1+w*2.5} ${y1-u*2.5}L${bx+w*2.5} ${by-u*2.5}L${bx+w*7} ${by-u*7}L${x2} ${y2}L${bx-w*7} ${by+u*7}L${bx-w*2.5} ${by+u*2.5}L${x1-w*2.5} ${y1+u*2.5}Z`)}
+// 彈簧：x1 到 x2，n 圈
+const spring=(x1,x2,y,n=11,h=9)=>{let d=`M${x1} ${y}L${x1+8} ${y}`;const w=(x2-x1-16)/n;for(let i=0;i<n;i++)d+=`L${x1+8+w*(i+.25)} ${y-h}L${x1+8+w*(i+.75)} ${y+h}`;return d+`L${x2-8} ${y}L${x2} ${y}`};
+const loop=fn=>{let on=false,last=0;const t=n=>{if(!on)return;const d=Math.max(0,Math.min(.05,(n-last)/1000));last=n;fn(d);requestAnimationFrame(t)};return{get on(){return on},set(p){if(p&&!on){on=true;last=performance.now();requestAnimationFrame(t)}else if(!p)on=false}}};
+const svgPos=(s,e)=>{const r=s.getBoundingClientRect(),v=s.viewBox.baseVal;return[(e.clientX-r.left)*v.width/r.width,(e.clientY-r.top)*v.height/r.height]};
+const press=(q,b)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('aria-pressed',e===b));
+// 頁面更新時保留操作狀態
+const hot=window.claude?.hot,keep=(get,set)=>{hot?.snapshot?.(get);const go=d=>set(d||{});if(hot?.ready)hot.ready(go);else go(hot?.data)};
+
+const G=[['地球',1],['月球（1/6）',1/6],['重力 4 倍的星球',4]];let g=0,t=0;const v=i=>+$(i).value,T1=(L,q)=>2*P*Math.sqrt(L/(9.8*q)),T2=(m,k)=>2*P*Math.sqrt(m/k),A0=T1(1,1),B0=T2(1,10);
+$('gs').innerHTML=G.map((o,i)=>`<button data-g="${i}">${o[0]}</button>`).join('');
+const rat=r=>Math.abs(r-1)<.002?'與原來相同':'原來的 '+(Math.round(r*100)/100)+' 倍';
+const wave=(T,y,c,ds)=>{let d='';for(let i=0;i<=320;i++)d+=(i?'L':'M')+(20+i*1.1).toFixed(1)+' '+(y-26*Math.cos(2*P*i/40/T)).toFixed(1);return`<path d="${d}" fill="none" stroke="${c}" ${ds?'stroke-width="2" stroke-dasharray="4 4" opacity=".6"':'stroke-width="3"'}/>`};
+function frame(){
+ const q=G[g][1],a=T1(v('L'),q),b=T2(v('m'),v('k')),l=52+v('L')*58,th=.36*Math.cos(2*P*t/a),r=9+v('M')*4,x=312+30*Math.cos(2*P*t/b),h=20+v('m')*9,X=90+l*Math.sin(th),Y=24+l*Math.cos(th);
+ S($('ps'),{x2:X,y2:Y});S($('pb'),{cx:X,cy:Y,r});S($('sb'),{x:x-15,y:174-h,width:30,height:h});S($('sp1'),{d:spring(222,x-15,164,9,6),'stroke-width':1.4+v('k')/14});S($('cu'),{x1:20+t*44,x2:20+t*44});
+}
+function draw(){
+ const q=G[g][1],a=T1(v('L'),q),b=T2(v('m'),v('k'));press('[data-g]',document.querySelector(`[data-g="${g}"]`));
+ $('cv').innerHTML=wave(A0,276,'#f3f8f6',1)+wave(a,276,'#f0b94a')+wave(B0,350,'#f3f8f6',1)+wave(b,350,'#7cc4ff');
+ arr($('ga'),190,34,190,34+[34,14,84][g]);S($('gt'),{y:34+[34,14,84][g]+18});$('gt').textContent='g';
+ $('T1').textContent=a.toFixed(2)+' s';$('T2').textContent=b.toFixed(2)+' s';$('r1').textContent=rat(a/A0);$('r2').textContent=rat(b/B0);
+ $('Lo').textContent=v('L')+' m';$('Mo').textContent=v('M')+' kg';$('ko').textContent=v('k')+' N/m';$('mo').textContent=v('m')+' kg';
+ const m=[];if(g)m.push('重力改變：只有單擺受影響。');if(v('L')!==1)m.push('擺長改變：單擺週期與 √L 成正比。');if(v('M')!==1)m.push('擺錘質量改變：週期不變。');if(v('k')!==10)m.push('力常數改變：彈簧週期與 1/√k 成正比。');if(v('m')!==1)m.push('木塊質量改變：彈簧週期與 √m 成正比。');
+ $('msg').textContent=m.join('')||'現在是原來的狀態，兩條曲線都與虛線重合。';frame();
+}
+const Lp=loop(d=>{t+=d;if(t>=8)t=0;frame()}),play=p=>{Lp.set(p);$('pl').textContent=p?'暫停':'開始擺動'};
+const set=(G1,L,M)=>{g=G1;$('L').value=L;$('M').value=M;$('k').value=10;$('m').value=1;t=0;draw()};
+document.addEventListener('click',e=>{const D=e.target.closest('button')?.dataset;if(!D)return;if(D.g){g=+D.g;t=0;draw()}if(D.p){D.p==='4'?set(2,1,1):D.p==='23'?set(1,1.5,.2):set(0,.25,1);play(true)}});
+$('pl').onclick=()=>play(!Lp.on);$('rs').onclick=()=>{play(false);set(0,1,1)};for(const i of['L','M','k','m'])$(i).oninput=()=>{t=0;draw()};
+// 單元練習 32
+const TT=T1(.2,1),N=['平衡點 → 右端點：向右，變慢','右端點 → 平衡點：向左，變快','平衡點 → 左端點：向左，變慢','左端點 → 平衡點：向右，變快'];
+$('s2').innerHTML='<rect x="130" y="10" width="120" height="10" fill="#a8683a"/><line x1="190" x2="190" y1="20" y2="205" stroke="#5d858c" stroke-dasharray="4 4"/><path d="M107 163A165 165 0 0 0 273 163" fill="none" stroke="#5d858c" stroke-dasharray="4 4"/><text x="190" y="244" text-anchor="middle">平衡點</text><text x="78" y="160" text-anchor="middle">左端點</text><text x="302" y="160" text-anchor="middle">右端點</text><line id="a1" x1="190" y1="20" stroke="#e8efee" stroke-width="2"/><circle id="a2" r="15" fill="#f0b94a" stroke="#7a4c0d"/><path id="a3" fill="#7cc4ff"/><text id="a4" class="b v" text-anchor="middle">v</text>';
+function now(){
+ const s=v('t'),n=s/TT,p=n%1,i=Math.floor(p*4+1e-9)%4,th=.525*Math.sin(2*P*n),c=Math.cos(2*P*n),x=190+165*Math.sin(th),y=20+165*Math.cos(th),l=c*78,ux=Math.cos(th),uy=-Math.sin(th),nx=Math.sin(th)*26,ny=Math.cos(th)*26;
+ S($('a1'),{x2:x,y2:y});S($('a2'),{cx:x,cy:y});arr($('a3'),x+nx,y+ny,x+nx+ux*l,y+ny+uy*l);S($('a4'),{x:x+nx+ux*(l+(l<0?-14:14)),y:y+ny+uy*l+5,visibility:Math.abs(l)<4?'hidden':'visible'});
+ $('to').textContent=s.toFixed(2)+' s';$('tm').textContent=s===0?'開始計時：向右通過平衡點':`${s.toFixed(2)} s = ${n.toFixed(2)} T${n>=1?`，扣掉完整 1 次，剩 ${p.toFixed(2)} T`:''}`;
+ $('tc').textContent=`T = 2π√(0.20/9.8) = ${TT.toFixed(3)} s，每一段是 T/4 ≈ ${(TT/4).toFixed(3)} s`;
+ $('qs').innerHTML=N.map((k,j)=>`<li style="padding:6px 10px;${j===i?'background:#f0b94a;color:#1d1605;font-weight:700':''}">${k}</li>`).join('');
+}
+const Lt=loop(d=>{const n=v('t')+d*.25;if(n>=1.5)Lt.set(false);$('t').value=Math.min(1.5,tt+=d*.25);now()});let tt=0;
+$('tg').onclick=()=>{tt=0;$('t').value=0;now();Lt.set(true)};$('t').oninput=()=>{Lt.set(false);now()};now();
+keep(()=>({g,L:v('L'),M:v('M'),k:v('k'),m:v('m')}),d=>{if(d.L){g=d.g;for(const i of['L','M','k','m'])$(i).value=d[i]}else t=.35;draw()});
+}</script>
+</body></html>

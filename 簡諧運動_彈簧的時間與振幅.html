@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>簡諧運動 彈簧的時間與振幅</title>
+<meta name="claude:search" content="可拉開放手的彈簧振子互動模型。碼表記錄木塊走到各位置的時間，等時間殘影顯示快慢變化，並有四個木塊同時放手的比賽，說明週期與振幅無關。深色實驗台畫面。Spring mass oscillator, period independent of amplitude simulation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f24);--ink:light-dark(#10282e,#eaf3f2);--sub:light-dark(#4b6066,#a9bfc1);--line:light-dark(#cfd9da,#2c484f);--x:light-dark(#0b7a58,#6fe0b8);--v:light-dark(#1767b0,#7cc4ff);--a:light-dark(#bf3f1a,#ff9270);--hl:light-dark(#fbe7b8,#1a3f47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,42px);line-height:1.15}h2{font-size:24px;line-height:1.35;margin-bottom:14px}h3{font-size:18px;margin-bottom:4px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.s{color:var(--sub);font-size:15px}
+button,select,input{font:inherit;color:inherit}button,select{min-height:44px;border-radius:8px;cursor:pointer;padding:0 10px;background:none;border:1px solid var(--line)}
+button[aria-pressed=true]{background:#f0b94a;color:#1d1605;border-color:#f0b94a;font-weight:700}
+:focus-visible{outline:3px solid #f0b94a;outline-offset:2px}
+.x{color:var(--x)}.v{color:var(--v)}.a{color:var(--a)}
+.lab{color-scheme:dark;background:#12343b;color:#f3f8f6;--ink:#f3f8f6;--sub:#b5cccd;--line:#4a747d;--x:#6fe0b8;--v:#7cc4ff;--a:#ff9270}
+.lab .g{display:grid;gap:16px 36px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+@media(min-width:680px){.lab .g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+svg{display:block;width:100%;max-width:560px;margin:auto;user-select:none;-webkit-user-select:none}svg text{font-size:13px;fill:var(--sub)}svg .b{font-size:17px;font-weight:700;fill:currentColor}
+.dr{cursor:grab;touch-action:none}.dr:focus{outline:none}.dr:focus-visible .hit{stroke:#f0b94a;stroke-width:2}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>*{flex:1 1 auto}.go{background:#f0b94a;color:#1d1605;border:0;font-weight:700}
+.msg{font-size:18px;font-weight:700;line-height:1.5;min-height:54px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.nums b{display:block;font-size:clamp(18px,2.4vw,23px);line-height:1.3;font-variant-numeric:tabular-nums}
+.sl{display:grid;grid-template-columns:auto 1fr;margin-top:10px}.sl output{text-align:right;font-weight:700}.sl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#f0b94a}
+.c3{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.hl{background:var(--hl)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}details p{padding-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main><section class="band lab"><div class="in">
+<h1>彈簧的時間與振幅</h1><p class="s" style="margin-top:6px">把木塊往右拉再放開，放手的位置就是端點。</p>
+<div class="g"><svg id="sc" viewBox="0 0 380 330" role="group" aria-label="彈簧振子">
+<path id="hf" fill="#1a444d" stroke="#8fb0b5" stroke-width="2"/><path id="sec" fill="#f0b94a" opacity=".35"/><line id="rd" x1="245" y1="130" stroke="#e8efee" stroke-width="2"/><circle id="rp" r="8" fill="#f0b94a"/><line id="pj" stroke="#f0d48a" stroke-width="2" stroke-dasharray="5 4"/><text x="4" y="16">參考圓</text>
+<rect x="4" y="180" width="14" height="80" fill="#a8683a"/><rect x="4" y="258" width="372" height="6" fill="#8fb0b5"/>
+<line x1="245" x2="245" y1="130" y2="290" stroke="#5d858c" stroke-dasharray="4 4"/>
+<g id="gh"></g><path id="spr" fill="none" stroke="#e8efee" stroke-width="2.5" stroke-linejoin="round"/>
+<g id="bk" class="dr" tabindex="0" role="slider" aria-label="拉開距離，可用左右方向鍵調整" aria-valuemin="2" aria-valuemax="10"><rect class="hit" x="-30" y="-34" width="60" height="68" fill="transparent"/><rect x="-18" y="-19" width="36" height="38" rx="3" fill="#f0b94a" stroke="#7a4c0d"/><circle r="3" fill="#1d1605"/></g>
+<path id="fa" fill="#ff9270"/><text id="fl" class="b a" text-anchor="middle" y="212"></text><path id="va" fill="#7cc4ff"/><text id="vl" class="b v" text-anchor="middle" y="191"></text>
+<text id="tL" y="306" text-anchor="middle"></text><text x="245" y="306" text-anchor="middle">平衡點</text><text id="tR" y="306" text-anchor="middle"></text><text x="190" y="326" text-anchor="middle">地面圓點每隔 T/12 標一次位置</text></svg>
+<div><p class="msg" id="msg"></p>
+<div class="nums"><div>經過時間<b id="ot"></b></div><div class="v">速度 v<b id="ov"></b></div><div class="a">彈力 F<b id="of"></b></div></div>
+<div class="row"><button id="pl" class="go">放手</button><select id="sp" aria-label="播放速度"><option value="1">實際速度</option><option value="0.2" selected>1/5 慢動作</option><option value="0.08">1/12 慢動作</option></select></div>
+<p class="s" style="margin-top:10px">從右端點放手，走到這裡就停</p><div class="row" style="margin-top:4px"><button data-s="60">走 R/2</button><button data-s="90">平衡點</button><button data-s="180">左端點</button></div>
+<div class="sl"><label for="R">振幅 R</label><output id="Ro"></output><input id="R" type="range" min="2" max="10" step="0.5" value="10"></div>
+<div class="sl"><label for="k">力常數 k</label><output id="ko"></output><input id="k" type="range" min="25" max="200" step="25" value="100"></div>
+<div class="sl"><label for="m">木塊質量 m</label><output id="mo"></output><input id="m" type="range" min="0.5" max="4" step="0.5" value="1"></div>
+<p id="Tt" style="font-weight:700"></p></div></div></div></section>
+<style>.bar{display:flex;height:48px;margin:6px 0 16px;color:#10282e;font-weight:700}.bar span{display:flex;align-items:center;justify-content:center;white-space:nowrap}</style>
+<section class="band"><div class="in"><h2>同樣走 R/2，前半段花的時間是後半段的 2 倍</h2>
+<p>距離</p><div class="bar"><span style="width:50%;background:#f0b94a">端點 → R/2</span><span style="width:50%;background:#7cc4ff">R/2 → 平衡點</span></div>
+<p>時間</p><div class="bar"><span style="width:66.67%;background:#f0b94a">T/6</span><span style="width:33.33%;background:#7cc4ff">T/12</span></div>
+<p>木塊從端點由靜止起步，一開始很慢，所以前半段比較久。不能用「走了 1/8 的路程就花 T/8」來算，要換成參考圓轉過的角度：端點到 R/2 轉 60°，R/2 到平衡點轉 30°。</p></div></section>
+<section class="band lab"><div class="in"><h2>四個木塊同時放手，誰先回到原長？</h2><p class="s">單元練習 22：彈簧相同，質量與拉長距離不同。先猜，再按放手。</p>
+<div class="g"><svg id="rs" viewBox="0 0 380 330" role="img" aria-label="四個木塊比賽回到原長"></svg><div><div class="row" style="margin:0"><button id="rg" class="go">同時放手</button><button id="rr">重來</button></div><p class="msg" id="rm" style="margin-top:12px" aria-live="polite"></p>
+<p>拉長 3 倍，要走的路是 3 倍；但每個對應位置的彈力也是 3 倍，速度處處都是 3 倍。兩者剛好抵銷，所以時間不變。</p><p style="margin-top:8px">質量變 2 倍，同樣的力造成的加速度只剩一半，時間變為 √2 倍。</p></div></div></div></section>
+<section class="band"><div class="in"><h2>講義題目對照</h2>
+<details><summary>範例 4：k = 100 N/m、m = 1 kg、拉長 10 cm</summary><p>T = 2π√(m/k) = π/5 ≈ 0.628 s。自端點向左移動 5 cm，參考圓轉 60°，最短時間 = T/6 = π/30 ≈ 0.105 s。振幅變大時週期不變。</p></details>
+<details><summary>單元練習 15：端點移動 R/2、平衡點移動 R/2 各要多久？</summary><p>由端點：60°，T/6。由平衡點：30°，T/12。反過來，經過 T/8（45°）時，由端點走了 (1 − √2/2)R，由平衡點走了 (√2/2)R。</p></details>
+<details><summary>單元練習 20、21：k = 4 N/m、m = 4 kg、R = 10 cm</summary><p>T = 2π√(4/4) = 2π s，最大速率 = Rω = 0.1 × 1 = 0.1 m/s。</p></details>
+<details><summary>單元練習 22：t₁ 到 t₄ 的大小順序？</summary><p>第一次回到原長要 T/4，只看質量：t₁ = t₂ &lt; t₃ = t₄。</p></details>
+<p class="s" style="margin-top:16px">模型條件：水平面光滑、彈簧質量不計且在比例限度內。向右為正。</p></div></section></main>
+<script>{
+const $=i=>document.getElementById(i),P=Math.PI,S=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const f=(n,d=2)=>{const s=Math.abs(n).toFixed(d);return Number(s)===0?s:(n>0?'+':'−')+s};
+// 畫箭頭：太短時隱藏
+function arr(el,x1,y1,x2,y2){const L=Math.hypot(x2-x1,y2-y1);if(L<3){el.setAttribute('d','');return}
+ const u=(x2-x1)/L,w=(y2-y1)/L,h=Math.min(13,L),bx=x2-u*h,by=y2-w*h;
+ el.setAttribute('d',`M${x1+w*2.5} ${y1-u*2.5}L${bx+w*2.5} ${by-u*2.5}L${bx+w*7} ${by-u*7}L${x2} ${y2}L${bx-w*7} ${by+u*7}L${bx-w*2.5} ${by+u*2.5}L${x1-w*2.5} ${y1+u*2.5}Z`)}
+// 彈簧：x1 到 x2，n 圈
+const spring=(x1,x2,y,n=11,h=9)=>{let d=`M${x1} ${y}L${x1+8} ${y}`;const w=(x2-x1-16)/n;for(let i=0;i<n;i++)d+=`L${x1+8+w*(i+.25)} ${y-h}L${x1+8+w*(i+.75)} ${y+h}`;return d+`L${x2-8} ${y}L${x2} ${y}`};
+const loop=fn=>{let on=false,last=0;const t=n=>{if(!on)return;const d=Math.max(0,Math.min(.05,(n-last)/1000));last=n;fn(d);requestAnimationFrame(t)};return{get on(){return on},set(p){if(p&&!on){on=true;last=performance.now();requestAnimationFrame(t)}else if(!p)on=false}}};
+const svgPos=(s,e)=>{const r=s.getBoundingClientRect(),v=s.viewBox.baseVal;return[(e.clientX-r.left)*v.width/r.width,(e.clientY-r.top)*v.height/r.height]};
+const press=(q,b)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('aria-pressed',e===b));
+// 頁面更新時保留操作狀態
+const hot=window.claude?.hot,keep=(get,set)=>{hot?.snapshot?.(get);const go=d=>set(d||{});if(hot?.ready)hot.ready(go);else go(hot?.data)};
+
+let ph=0,stop=null,drag=false;const v=i=>+$(i).value,W=()=>Math.sqrt(v('k')/v('m'));
+function draw(){
+ const R=v('R'),w=W(),T=2*P/w,c=Math.cos(ph),s=Math.sin(ph),r=R*10,X=245+r*c,p=ph%(2*P),up=p<=P+1e-9;
+ S($('hf'),{d:`M${245-r} 130A${r} ${r} 0 0 1 ${245+r} 130`});
+ // 下半圈時折到上半圈顯示同一個水平位置
+ const Y=130-r*Math.abs(s);S($('rd'),{x2:X,y2:Y});S($('rp'),{cx:X,cy:Y});S($('pj'),{x1:X,x2:X,y1:Y,y2:216});
+ S($('sec'),{d:up&&p>.02?`M245 130L${245+r} 130A${r} ${r} 0 0 0 ${X} ${Y}Z`:''});
+ S($('bk'),{transform:`translate(${X} 239)`,'aria-valuenow':R,'aria-valuetext':'振幅 '+R+' 公分'});S($('spr'),{d:spring(18,X-18,239)});
+ const F=-v('k')*R*c/100,V=-R*w*s;
+ arr($('fa'),X,206,X-c*60,206);S($('fl'),{x:X-c*60-Math.sign(c)*11,visibility:Math.abs(c)<.05?'hidden':'visible'});$('fl').textContent='F';
+ arr($('va'),X,186,X-s*60,186);S($('vl'),{x:X-s*60-Math.sign(s)*11,visibility:Math.abs(s)<.05?'hidden':'visible'});$('vl').textContent='v';
+ let g='';for(let i=0;i<=6;i++)g+=`<circle cx="${245+r*Math.cos(i*P/6)}" cy="274" r="4" fill="${p+.001>=i*P/6?'#f0b94a':'#5d858c'}"/>`;$('gh').innerHTML=g;
+ S($('tL'),{x:245-Math.max(r,46)});S($('tR'),{x:245+Math.max(r,46)});$('tL').textContent='−'+R+' cm';$('tR').textContent='+'+R+' cm';
+ const t=ph/w;$('ot').textContent=t.toFixed(3)+' s';$('ov').textContent=f(V,1)+' cm/s';$('of').textContent=f(F,1)+' N';
+ const n=Math.round(p*180/P),tt=`已走 ${(ph/2/P).toFixed(2)} T`;
+ $('msg').textContent=ph===0?'端點：速度 0，彈力最大，指向平衡點':n===60?`離端點 R/2：參考圓轉 60°，花了 T/6`:n===90?'平衡點：參考圓轉 90°，花了 T/4，彈力為 0、速度最大':n===180?'左端點：參考圓轉 180°，花了 T/2':c*s>0?tt+'，朝平衡點加速':tt+'，離開平衡點減速';
+ $('Ro').textContent=R+' cm';$('ko').textContent=v('k')+' N/m';$('mo').textContent=v('m')+' kg';
+ $('Tt').textContent=`T = 2π√(m/k) = ${T.toFixed(3)} s`;
+}
+const L=loop(d=>{ph+=W()*d*v('sp');if(stop!==null&&ph>=stop){ph=stop;stop=null;play(false)}draw()}),play=p=>{L.set(p);$('pl').textContent=p?'暫停':ph?'繼續':'放手'};
+$('pl').onclick=()=>{stop=null;play(!L.on)};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ph=0;stop=b.dataset.s*P/180;L.set(false);play(true)});
+for(const i of['R','k','m'])$(i).oninput=()=>{ph=0;stop=null;play(false);draw()};
+const b=$('bk');b.onpointerdown=e=>{e.preventDefault();b.focus({preventScroll:true});stop=null;ph=0;play(false);drag=true;b.setPointerCapture(e.pointerId);draw()};
+b.onpointermove=e=>{if(!drag)return;$('R').value=Math.max(2,Math.min(10,(svgPos($('sc'),e)[0]-245)/10));draw()};
+b.onpointerup=()=>{if(drag){drag=false;play(true)}};b.onpointercancel=()=>drag=false;
+b.onkeydown=e=>{const d={ArrowRight:.5,ArrowLeft:-.5}[e.key];if(!d)return;e.preventDefault();ph=0;stop=null;play(false);$('R').value=v('R')+d;draw()};
+// 比賽：時間以 T(m) 為單位
+const K=[['m','R',1,36],['m','3R',1,108],['2m','R',2,36],['2m','3R',2,108]];let rt=0;
+function race(){
+ $('rs').innerHTML='<line x1="215" x2="215" y1="6" y2="306" stroke="#f0d48a" stroke-width="2" stroke-dasharray="5 4"/><text x="215" y="324" text-anchor="middle">原長（終點）</text>'+K.map(([n,l,M,r],i)=>{const te=Math.sqrt(M)/4,t=Math.min(rt,te),x=215+r*Math.cos(2*P*t/Math.sqrt(M)),y=52+i*74,h=M>1?46:30,dn=rt>=te;
+ return`<rect x="4" y="${y-30}" width="10" height="56" fill="#a8683a"/><rect x="4" y="${y+24}" width="372" height="3" fill="#8fb0b5"/><path d="${spring(14,x-17,y+6,11,7)}" fill="none" stroke="#e8efee" stroke-width="2"/><rect x="${x-17}" y="${y+24-h}" width="34" height="${h}" rx="3" fill="${dn?'#6fe0b8':'#f0b94a'}"/><text x="${x}" y="${y+14}" text-anchor="middle" style="fill:#1d1605;font-weight:700">${n}</text><text x="20" y="${y-20}">t${'₁₂₃₄'[i]}　拉長 ${l}${dn?'　'+te.toFixed(3)+' T':''}</text>`}).join('');
+ $('rm').textContent=rt===0?'質量 m、2m；拉長 R、3R':rt<.25?'比賽中…':rt<Math.SQRT2/4?'兩個 m 同時到達，與拉長多少無關':'t₁ = t₂ < t₃ = t₄；2m 花的時間是 m 的 √2 倍';
+}
+const Z=loop(d=>{rt+=d/8;if(rt>=.36){rt=.36;Z.set(false)}race()});
+$('rg').onclick=()=>{rt=0;Z.set(true)};$('rr').onclick=()=>{Z.set(false);rt=0;race()};
+race();keep(()=>({R:v('R'),k:v('k'),m:v('m'),ph}),d=>{if(d.R){$('R').value=d.R;$('k').value=d.k;$('m').value=d.m;ph=d.ph||0}else ph=P/3;play(false);draw()});
+}</script>
+</body></html>
