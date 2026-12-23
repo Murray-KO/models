@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學測115第10到12題 起重機模型</title>
+<meta name="claude:search" content="115 學測自然第 10 到 12 題的互動模型。由汽車 v-t 圖進到起重機吊重物，逐步判斷速度、加速度、合力、張力，再看動能與位能變化。每題先預測再驗證，可切換上升與下降。Crane, v-t graph, net force and energy simulation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f24);--ink:light-dark(#10282e,#eaf3f2);--sub:light-dark(#4b6066,#a9bfc1);--line:light-dark(#cfd9da,#2c484f);--x:light-dark(#0b7a58,#6fe0b8);--v:light-dark(#1767b0,#7cc4ff);--a:light-dark(#bf3f1a,#ff9270);--hl:light-dark(#fbe7b8,#1a3f47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,42px);line-height:1.15}h2{font-size:24px;line-height:1.35;margin-bottom:14px}h3{font-size:18px;margin-bottom:4px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.s{color:var(--sub);font-size:15px}
+button,select,input{font:inherit;color:inherit}button,select{min-height:44px;border-radius:8px;cursor:pointer;padding:0 10px;background:none;border:1px solid var(--line)}
+button[aria-pressed=true]{background:#f0b94a;color:#1d1605;border-color:#f0b94a;font-weight:700}
+:focus-visible{outline:3px solid #f0b94a;outline-offset:2px}
+.x{color:var(--x)}.v{color:var(--v)}.a{color:var(--a)}
+.lab{color-scheme:dark;background:#12343b;color:#f3f8f6;--ink:#f3f8f6;--sub:#b5cccd;--line:#4a747d;--x:#6fe0b8;--v:#7cc4ff;--a:#ff9270}
+.lab .g{display:grid;gap:16px 36px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+@media(min-width:680px){.lab .g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+svg{display:block;width:100%;max-width:560px;margin:auto;user-select:none;-webkit-user-select:none}svg text{font-size:13px;fill:var(--sub)}svg .b{font-size:17px;font-weight:700;fill:currentColor}
+.dr{cursor:grab;touch-action:none}.dr:focus{outline:none}.dr:focus-visible .hit{stroke:#f0b94a;stroke-width:2}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>*{flex:1 1 auto}.go{background:#f0b94a;color:#1d1605;border:0;font-weight:700}
+.msg{font-size:18px;font-weight:700;line-height:1.5;min-height:54px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.nums b{display:block;font-size:clamp(18px,2.4vw,23px);line-height:1.3;font-variant-numeric:tabular-nums}
+.sl{display:grid;grid-template-columns:auto 1fr;margin-top:10px}.sl output{text-align:right;font-weight:700}.sl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#f0b94a}
+.c3{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.hl{background:var(--hl)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}details p{padding-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.tabs{display:flex;gap:8px;margin-top:14px}.tabs button{flex:1;line-height:1.3;padding:8px 6px}.tabs small{display:block;font-weight:400}
+.st{display:flex;gap:6px;margin-bottom:12px}.st i{flex:1;height:6px;border-radius:3px;background:var(--line)}.st i.on{background:#f0b94a}
+.ask{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:10px}.op{display:block;width:100%;text-align:left;margin-bottom:8px;padding:8px 14px;line-height:1.45}.op.r{border:2px solid var(--x);color:var(--x);background:none;font-weight:700}.op.w{border:2px solid var(--a);color:var(--a);background:none;font-weight:700}.op small{display:block;font-size:15px;font-weight:400;color:var(--ink);margin-top:4px}
+.fb{background:#1d4750;padding:12px 16px;border-radius:8px;margin:12px 0}.fb p+p{margin-top:6px}button:disabled{cursor:default}.act button:disabled{opacity:.45}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.act button{padding:0 16px}.ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;max-width:560px;margin:8px auto 0}.ctl input{width:100%;height:44px;margin:0;accent-color:#f0b94a}
+.lab .g{align-items:start}textarea{width:100%;height:150px;font:inherit;font-size:15px;background:none;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px}
+</style>
+<main><section class="band lab"><div class="in"><h1>從 v-t 圖到力與能量</h1><p class="s" style="margin-top:6px">115 學測自然第 10、11、12 題。三題看似不同，都從同一種 v-t 圖出發。</p>
+<div class="tabs"><button data-s="0">第 10 題<small>讀圖</small></button><button data-s="1">第 11 題<small>力的方向</small></button><button data-s="2">第 12 題<small>能量</small></button></div>
+<div class="g"><div><svg id="sc" role="img" aria-label="運動模型與 v-t 圖"></svg><div class="ctl"><button id="pl" class="go">播放</button><input id="t" type="range" min="0" max="1000" value="0" aria-label="時間"></div></div>
+<div><div class="st" id="bar"></div><div id="pn"></div></div></div></div></section>
+<section class="band" id="sk"><div class="in"><p>完成三題後，這裡會出現總整理與變式題。</p><div class="act"><button data-k="sk">直接看解說</button></div></div></section>
+<div id="af" hidden><section class="band"><div class="in"><h2>同一張 v-t 圖，回答三種問題</h2><div class="c3">
+<div><h3>斜率：加速度，也就是合力方向</h3><p>斜率為正，合力朝正方向；斜率為負，合力朝負方向。物體往哪裡走，不影響這個判斷。</p></div>
+<div><h3>面積：位移，也就是高度變化</h3><p>上升時面積為正，高度增加，重力位能就增加。</p></div>
+<div><h3>高度：速率，也就是動能</h3><p>動能只看速率。起點和終點都靜止，全程動能變化就是 0。</p></div></div></div></section>
+<section class="band hl"><div class="in"><h2>速度和合力，各管各的</h2><table><thead><tr><th>上升過程</th><th class="v">速度</th><th class="a">合力</th><th>張力與重力</th></tr></thead><tbody><tr><td>甲 → 乙 加速</td><td>向上</td><td>向上</td><td>張力較大</td></tr><tr><td>乙 → 丙 等速</td><td>向上</td><td>0</td><td>相等</td></tr><tr><td>丙 → 丁 減速</td><td>向上</td><td>向下</td><td>重力較大</td></tr></tbody></table><p style="margin-top:12px">速度方向說的是「現在往哪走」，合力方向說的是「速度正在怎麼變」。同向就變快，反向就變慢。</p></div></section>
+<section class="band"><div class="in"><h2>換個條件再想一次</h2>
+<details><summary>起重機把重物放下來，最後減速停在地面。減速時合力朝哪邊？</summary><p>朝上。速度向下、正在變慢，合力與速度相反。此時張力大於重力。可以在第 11 題的自由探索切換「下降」驗證。</p></details>
+<details><summary>加速上升與減速下降，哪一個的張力比較大？</summary><p>如果加速度大小相同，兩者張力一樣大，都是 m(g + a)。兩種情況的加速度都向上。</p></details>
+<details><summary>重物等速上升時，繩子有沒有作功？</summary><p>有。張力向上、位移向上，作正功。這些功全部變成重力位能，所以動能不變、力學能增加。</p></details>
+<details><summary>丙到丁減速時，如果繩子完全不出力，重物會怎樣？</summary><p>只受重力，會以 g 減速上升，這時力學能才守恆。題目中的繩子仍有張力，只是比重力小。</p></details></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>我的結果</h2><div class="act" style="margin-top:0"><button data-k="copy" class="go">複製結果給老師</button><button data-k="clr">清除紀錄</button></div><textarea id="rp" readonly aria-label="結果文字"></textarea><p id="cp" class="s" role="status"></p><p class="s" style="margin-top:16px">115 學測全體表現：第 10 題答對率 77%，第 11、12 題得分率都是 42%。模型中重物 500 kg、g = 10 m/s²，最高速率 4 m/s，這些數值是為了示範而設定的，原題沒有給。</p></div></section></div></main>
+<script>{
+const $=i=>document.getElementById(i),P=Math.PI,S=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const f=(n,d=2)=>{const s=Math.abs(n).toFixed(d);return Number(s)===0?s:(n>0?'+':'−')+s};
+// 畫箭頭：太短時隱藏
+function arr(el,x1,y1,x2,y2){const L=Math.hypot(x2-x1,y2-y1);if(L<3){el.setAttribute('d','');return}
+ const u=(x2-x1)/L,w=(y2-y1)/L,h=Math.min(13,L*.7),bx=x2-u*h,by=y2-w*h;
+ el.setAttribute('d',`M${x1+w*2.5} ${y1-u*2.5}L${bx+w*2.5} ${by-u*2.5}L${bx+w*h*.54} ${by-u*h*.54}L${x2} ${y2}L${bx-w*h*.54} ${by+u*h*.54}L${bx-w*2.5} ${by+u*2.5}L${x1-w*2.5} ${y1+u*2.5}Z`)}
+// 彈簧：x1 到 x2，n 圈
+const spring=(x1,x2,y,n=11,h=9)=>{let d=`M${x1} ${y}L${x1+8} ${y}`;const w=(x2-x1-16)/n;for(let i=0;i<n;i++)d+=`L${x1+8+w*(i+.25)} ${y-h}L${x1+8+w*(i+.75)} ${y+h}`;return d+`L${x2-8} ${y}L${x2} ${y}`};
+const loop=fn=>{let on=false,last=0;const t=n=>{if(!on)return;const d=Math.max(0,Math.min(.05,(n-last)/1000));last=n;fn(d);requestAnimationFrame(t)};return{get on(){return on},set(p){if(p&&!on){on=true;last=performance.now();requestAnimationFrame(t)}else if(!p)on=false}}};
+const svgPos=(s,e)=>{const r=s.getBoundingClientRect(),v=s.viewBox.baseVal;return[(e.clientX-r.left)*v.width/r.width,(e.clientY-r.top)*v.height/r.height]};
+const press=(q,b)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('aria-pressed',e===b));
+// 頁面更新時保留操作狀態
+const hot=window.claude?.hot,keep=(get,set)=>{hot?.snapshot?.(get);const go=d=>set(d||{});if(hot?.ready)hot.ready(go);else go(hot?.data)};
+
+// 三段運動：時間節點與速度
+const CAR={t:[0,5,10,20],v:10,m:1000},CR={t:[0,2,5,7],v:4,m:500};
+let t=0,down=false,pick=[],run=null;
+let D={s:0,n:[0,0,0],a:[[],[],[]],st:{},sk:false};const KEY='gsat115-10-12-v1';try{D={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const M=()=>D.s?CR:CAR;
+function kin(o,t){const[a,b,c,d]=o.t,k=t<b?0:t<c?1:2,a1=o.v/(b-a),a3=-o.v/(d-c);
+ return k===0?{k,v:a1*t,a:a1,x:a1*t*t/2}:k===1?{k,v:o.v,a:0,x:o.v*b/2+o.v*(t-b)}:{k,v:o.v*(d-t)/(d-c),a:a3,x:o.v*b/2+o.v*(c-b)+o.v*(d-c)/2-(-a3)*(d-t)**2/2}}
+const Q=[[
+{q:'第 1 步・斜率：減速階段的加速度量值，是加速階段的幾倍？',o:['2 倍','1/2 倍','一樣大'],c:[1],n:['減速花了 10 秒，比較久，速度變化反而比較慢。','','兩段的速度都改變 10 m/s，但花的時間不同。'],y:'加速：10 ÷ 5 = 2 m/s²。減速：10 ÷ 10 = 1 m/s²，所以是 1/2 倍。',go:[10,18]},
+{q:'第 2 步・面積：減速階段的位移，是加速階段的幾倍？',o:['1/2 倍','一樣大','2 倍'],c:[2],n:['位移看 v-t 圖的面積，不看斜率。','兩個三角形高度相同，但底不同。',''],y:'三角形面積：加速 5 × 10 ÷ 2 = 25 m，減速 10 × 10 ÷ 2 = 50 m，所以是 2 倍。',go:[0,20]},
+{q:'第 3 步・功：減速時阻力對 1000 kg 的汽車作了多少功？',o:['−5 × 10⁶ J','+5 × 10⁴ J','−5 × 10⁴ J'],c:[2],n:['檢查平方：10² = 100，½ × 1000 × 100 = 5 × 10⁴。','阻力與位移反向，作負功。',''],y:'合力作功等於動能變化：0 − ½ × 1000 × 10² = −5 × 10⁴ J。',go:[10,19]},
+{x:1,q:'第 10 題：依照汽車的 v-t 圖，何者正確？',o:['減速階段的加速度量值是加速階段的 2 倍','減速過程阻力作功 −5 × 10⁶ 焦耳','減速階段的位移是加速階段的 2 倍','加速階段的位移為 50 公尺','全程位移為 200 公尺'],c:[2],e:['是 1/2 倍。','應為 −5 × 10⁴ J。','50 m 對 25 m，正確。','是 25 m。','25 + 50 + 50 = 125 m。']}],[
+{q:'第 1 步・速度：重物從丙到丁減速上升，速度朝哪邊？',o:['向上','向下，因為在減速'],c:[0],n:['','減速只代表變慢。重物還在往上走，速度就是向上。'],y:'重物仍在上升，速度向上，只是越來越小。',go:[5,6.4]},
+{q:'第 2 步・合力：從丙到丁，重物所受的合力朝哪邊？',o:['向上，因為重物往上走','等於 0','向下'],c:[2],n:['往上走只說明速度向上。合力要看速度怎麼變。','合力為 0 時會等速，但這一段正在減速。',''],y:'速度向上、正在變小，加速度向下。由 F = ma，合力也向下。',go:[5,6.4]},
+{q:'第 3 步・張力：這時繩子的張力和重力比起來如何？',o:['張力較大，否則不會上升','一樣大','張力較小'],c:[2],n:['能繼續上升，是因為原本就有向上的速度，不需要張力大於重力。','一樣大時合力為 0，會等速上升。',''],y:'合力向下，所以重力大於張力。比較三段的張力箭頭：加速時較長、等速時相等、減速時較短。',go:[0,6.6]},
+{x:2,q:'第 11 題：D、v、a、F 為重物的位移、速度、加速度與合力。哪些正確？（選 2 項）',o:['甲至乙、丙至丁，F 都向上','甲至乙、丙至丁，F 都向下','丙至丁，D 與 F 方向相同','丙至丁，v 與 F 方向相反','丙至丁，a 與 F 方向相同'],c:[3,4],e:['丙至丁減速，F 向下。','甲至乙加速，F 向上。','D 向上，F 向下，方向相反。','v 向上，F 向下，正確。','F = ma，a 與 F 永遠同向，正確。']}],[
+{q:'第 1 步・等速段：從乙到丙等速上升，動能與位能的總和會怎麼變？',o:['不變，因為等速','增加','不變，因為力學能守恆'],c:[1],n:['等速只代表動能不變，但高度增加，位能變大。','','只有重力作功時力學能才守恆。這裡繩子也在作功。'],y:'動能不變，位能增加，所以總和增加。',go:[2,5]},
+{q:'第 2 步・全程：從甲到丁，重物的動能總共改變多少？',o:['大於 0，因為重物被往上拉','等於 0','小於 0，因為最後在減速'],c:[1],n:['往上拉增加的是位能。動能只看起點和終點的速率。','','減速段減少的動能，剛好等於加速段增加的動能。'],y:'甲點和丁點都靜止，動能都是 0，所以全程變化為 0。',go:[0,7]},
+{q:'第 3 步・原因：為什麼重物的力學能會增加？',o:['重力作了正功','繩子的張力作了正功','重物的速度改變了'],c:[1],n:['重物上升時，重力與位移反向，作負功。','','等速段速度沒變，力學能照樣增加。'],y:'張力向上、位移向上，全程作正功，能量來自起重機。',go:[0,6.9]},
+{x:2,q:'第 12 題：ΔU、ΔK 為各段的位能與動能變化量。哪些正確？（選 2 項）',o:['ΔU甲乙 + ΔK甲乙 = 0','ΔK甲乙 + ΔK丙丁 = 0','ΔU乙丙 + ΔK乙丙 = 0','ΔK甲乙 + ΔK乙丙 + ΔK丙丁 > 0','ΔU甲乙 + ΔU乙丙 + ΔU丙丁 > 0'],c:[1,4],e:['位能和動能都增加，總和大於 0。','加速增加多少，減速就減少多少，正確。','ΔK = 0，但 ΔU > 0，總和大於 0。','起點和終點都靜止，總和為 0。','丁點比甲點高，位能增加，正確。']}]];
+const ok=(s,i)=>{const a=D.a[s][i];return a&&String([...a].sort())===String(Q[s][i].c)},done=i=>D.a[D.s][i]!=null,all=()=>Q.every((q,s)=>D.a[s][3]!=null);
+const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
+function graph(o,yb,names,shade){const X=u=>44+u/o.t[3]*310,sg=down&&D.s?-1:1,H=v=>yb-sg*v/o.v*84,k=kin(o,t),p=[0,o.v,o.v,0];let d='';
+ if(shade){d=`M${X(0)} ${yb}`;for(let i=0;i<=3;i++)if(o.t[i]<=t)d+=`L${X(o.t[i])} ${H(p[i])}`;d+=`L${X(t)} ${H(k.v)}L${X(t)} ${yb}Z`}
+ return`<path d="${d}" fill="#6fe0b8" opacity=".3"/><line x1="44" x2="366" y1="${yb}" y2="${yb}" stroke="#8fb0b5" stroke-width="2"/><line x1="44" x2="44" y1="${yb-sg*100}" y2="${yb}" stroke="#8fb0b5" stroke-width="2"/>${T(4,H(o.v)+5,(sg<0?'−':'')+o.v)}${T(52,yb-sg*98+(sg<0?6:6),'v（m/s）','style="font-weight:700"')}<path d="M${o.t.map((u,i)=>X(u)+' '+H(p[i])).join('L')}" fill="none" stroke="#7cc4ff" stroke-width="3.5"/>${o.t.map((u,i)=>`<line x1="${X(u)}" x2="${X(u)}" y1="${yb}" y2="${H(p[i])}" stroke="#5d858c" stroke-dasharray="4 4"/>`+T(X(u),yb+(sg<0?-7:18),names[i],'text-anchor="middle"')).join('')}<circle cx="${X(t)}" cy="${H(k.v)}" r="7" fill="#f0b94a" stroke="#0c262c"/>`}
+const A=(id,c)=>`<path id="${id}" fill="${c}"/>`,PH=['加速','等速','減速'];
+function draw(){
+ const s=D.s,o=M(),n=D.n[s],k=kin(o,t),sc=$('sc'),seen=i=>n>3||done(i)||n>i;let h='',ar=[];$('t').value=t/o.t[3]*1000;
+ if(!s){
+  S(sc,{viewBox:'0 0 380 300'});const x=24+k.x*2.4;
+  h=`<rect x="0" y="84" width="380" height="6" fill="#8fb0b5"/>${[0,25,75,125].map(m=>`<line x1="${24+m*2.4}" x2="${24+m*2.4}" y1="84" y2="96" stroke="#8fb0b5" stroke-width="2"/>`+(seen(1)?T(24+m*2.4,110,m+' m','text-anchor="middle"'):'')).join('')}<path d="M${x-20} 76v-12h8l6-11h16l7 11h7v12z" fill="#f0b94a"/><circle cx="${x-10}" cy="77" r="6" fill="#0c262c" stroke="#e8efee" stroke-width="2"/><circle cx="${x+14}" cy="77" r="6" fill="#0c262c" stroke="#e8efee" stroke-width="2"/>${T(4,18,PH[k.k]+'前進','class="b"')}${T(376,18,seen(0)?`a = ${f(k.a,0)} m/s²`:'','text-anchor="end" class="b a"')}${A('p1','#7cc4ff')}${A('p2','#ff9270')}`;
+  h+=graph(o,270,o.t.map(u=>u+' s'),seen(1));ar=[['p1',x+24,60,x+24+k.v*5,60]];if(seen(0))ar.push(['p2',x,40,x+k.a*22,40]);
+ }else{
+  S(sc,{viewBox:'0 0 380 446'});const H=down?20-k.x:k.x,sg=down?-1:1,y=235-H*8.5,g=10,a=sg*k.a,TN=o.m*(g+a),net=o.m*a,v=sg*k.v,U=o.m*g*H,K=o.m*k.v**2/2;
+  const V=s===2||seen(0),N=s===2||seen(1),TT=s===2||seen(2),E=s===2&&seen(0);
+  h=`<rect x="0" y="250" width="380" height="6" fill="#8fb0b5"/><path d="M194 250V22M212 250V22M194 250L212 226L194 202L212 178L194 154L212 130L194 106L212 82L194 58L212 34" fill="none" stroke="#c98f4f" stroke-width="3"/><path d="M44 30H236M60 18H222L236 30M60 18L44 30" fill="none" stroke="#c98f4f" stroke-width="3"/><rect x="218" y="30" width="22" height="16" fill="#8a9ea1"/>
+  <line x1="92" x2="92" y1="30" y2="${y-13}" stroke="#e8efee" stroke-width="2"/><rect x="74" y="${y-14}" width="36" height="28" rx="3" fill="#f0b94a" stroke="#7a4c0d"/>
+  ${[[0,'甲'],[4,'乙'],[16,'丙'],[20,'丁']].map(([m,c])=>`<line x1="24" x2="40" y1="${235-m*8.5}" y2="${235-m*8.5}" stroke="#8fb0b5" stroke-width="2"/>`+T(18,240-m*8.5,down?{甲:'丁',乙:'丙',丙:'乙',丁:'甲'}[c]:c,'text-anchor="end" class="b"')).join('')}${A('aT','#f3f8f6')}${A('aG','#c9b6ff')}${A('aN','#ff9270')}${A('aV','#7cc4ff')}`;
+  if(TT&&s===1){h+=T(78,y-24,'T','text-anchor="end" class="b"')+T(78,y+34,'mg','text-anchor="end" style="fill:#c9b6ff;font-weight:700"')}
+  if(s===1){if(TT)ar.push(['aT',92,y-14,92,y-14-TN*.006],['aG',92,y+14,92,y+14+o.m*g*.006]);if(N){ar.push(['aN',132,y,132,y-net*.034]);h+=T(132,k.a?y+Math.sign(net)*18:y+5,k.a?'F':'F=0','text-anchor="middle" class="b a"')}if(V){ar.push(['aV',164,y,164,y-v*9]);if(Math.abs(v)>.3)h+=T(164,y+Math.sign(v)*18,'v','text-anchor="middle" class="b v"')}
+   const L=[[`${PH[k.k]}${down?'下降':'上升'}`,'class="b"']];if(V)L.push([`v = ${f(v,1)} m/s`,'class="v" style="fill:var(--v);font-weight:700"']);if(N)L.push([`a = ${f(a,0)} m/s²`,'style="fill:var(--a);font-weight:700"'],[`合力 ${f(net,0)} N`,'style="fill:var(--a);font-weight:700"']);if(TT)L.push([`張力 ${TN} N`,'style="fill:#f3f8f6;font-weight:700"'],[`重力 ${o.m*g} N`,'style="fill:#c9b6ff;font-weight:700"']);if(N)L.push(['向上為正；合力箭頭','' ],['另外放大顯示','']);
+   h+=L.map(([a,b],i)=>T(250,76+i*22,a,b)).join('')}
+  else{ar.push(['aV',146,y,146,y-v*10]);if(v>.3||v<-.3)h+=T(146,y+Math.sign(v)*18,'v','text-anchor="middle" class="b v"');h+=T(250,70,PH[k.k]+'上升','class="b"');
+   if(E)h+=`<rect x="252" y="${250-U*.0015}" width="40" height="${U*.0015}" fill="#c9b6ff"/><rect x="320" y="${250-K*.015}" width="40" height="${K*.015}" fill="#7cc4ff"/>${T(272,242-U*.0015,(U/1000).toFixed(0)+' kJ','text-anchor="middle" style="fill:#c9b6ff;font-weight:700"')}${T(340,242-K*.015,(K/1000).toFixed(1)+' kJ','text-anchor="middle" style="fill:#7cc4ff;font-weight:700"')}${T(272,272,'位能 U','text-anchor="middle"')}${T(340,272,'動能 K','text-anchor="middle"')}${T(340,288,'（放大 10 倍）','text-anchor="middle"')}`;else h+=T(250,160,'答完第 1 步')+T(250,178,'出現能量長條')}
+  h+=graph(o,down?328:418,['甲','乙','丙','丁'],s===2||n>3);
+ }
+ sc.innerHTML=h;for(const[i,...p]of ar)arr($(i),...p);
+}
+const star=()=>{const k=D.s+10;return`<button data-k="star" aria-pressed="${!!D.st[k]}">${D.st[k]?'★ 已標記':'☆ 標記星號'}</button>`};
+function report(){return'學測 115 第 10–12 題\n'+Q.map((q,s)=>`第 ${10+s} 題：`+(D.a[s][3]?`選 ${D.a[s][3].map(i=>'ABCDE'[i]).sort().join('')}（${ok(s,3)?'正確':'答案 '+Q[s][3].c.map(i=>'ABCDE'[i]).join('')}）`:'未完成')+`；引導步驟答錯：${[0,1,2].filter(i=>D.a[s][i]&&!ok(s,i)).map(i=>`第 ${i+1} 步選「${q[i].o[D.a[s][i][0]]}」`).join('、')||'無'}`).join('\n')+`\n標記星號：${Object.keys(D.st).filter(k=>D.st[k]).map(k=>`第 ${k} 題`).join('、')||'無'}`}
+function panel(){
+ const s=D.s,n=D.n[s],q=Q[s][n];press('[data-s]',document.querySelector(`[data-s="${s}"]`));
+ $('bar').innerHTML=Q[s].map((_,i)=>`<i class="${done(i)?'on':''}"></i>`).join('');
+ if(!q){const w=[0,1,2,3].filter(i=>!ok(s,i)).map(i=>i<3?`第 ${i+1} 步`:'學測題');
+  $('pn').innerHTML=`<p class="ask">第 ${10+s} 題完成，自由探索</p><p>${w.length?`第一次沒答對：${w.join('、')}。`:'全部答對。'}${s?'':'拖動時間，看面積怎麼累積成位移。'}</p>${s===1?'<div class="row"><button data-d="0">上升</button><button data-d="1">下降</button></div>':''}<div class="row">${['加速段','等速段','減速段'].map((x,i)=>`<button data-g="${i}">${x}</button>`).join('')}</div><div class="act">${s<2?`<button class="go" data-s="${s+1}">前往第 ${11+s} 題</button>`:''}<button data-k="again">重做這題</button>${star()}</div>`;
+  if(s===1)press('[data-d]',document.querySelector(`[data-d="${+down}"]`))}
+ else{const a=D.a[s][n],dn=a!=null,right=dn&&ok(s,n);
+  $('pn').innerHTML=`<p class="ask">${q.q}</p>${q.o.map((o,i)=>`<button class="op ${dn?q.c.includes(i)?'r':a.includes(i)?'w':'':''}" data-o="${i}" aria-pressed="${!dn&&pick.includes(i)}" ${dn?'disabled':''}>${q.x?`(${'ABCDE'[i]}) `:''}${o}${dn&&q.x?`<small>${q.e[i]}</small>`:''}</button>`).join('')}${dn?`<div class="fb" role="status"><p><b>${right?'答對了。':q.x?`正確答案是 ${q.c.map(i=>'ABCDE'[i]).join('')}。`:'再想一下。'}</b></p>${!right&&q.n?.[a[0]]?`<p>${q.n[a[0]]}</p>`:''}${q.y?`<p>${q.y}</p>`:''}</div>`:''}<div class="act">${dn?`<button class="go" data-k="next">${n<3?'下一步':'自由探索'}</button>`:`<button class="go" data-k="save" ${pick.length!==q.c.length?'disabled':''}>儲存答案</button>`}${q.x?star():''}</div>`}
+ $('af').hidden=!(all()||D.sk);$('sk').hidden=!$('af').hidden;$('rp').value=report();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}
+}
+const L=loop(d=>{const o=M(),e=run??o.t[3];t=Math.min(e,t+d*(D.s?1:2.5));if(t>=e){run=null;play(false)}draw()}),play=p=>{L.set(p);$('pl').textContent=p?'暫停':'播放'};
+const go=(a,b)=>{t=a;run=b;play(false);play(true)},rest=()=>{const q=Q[D.s][D.n[D.s]];run=null;play(false);t=q?.go?done(D.n[D.s])?q.go[1]:q.go[0]+.001:M().t[3]*.1};
+$('pl').onclick=()=>{if(L.on)return play(false);run=null;if(t>=M().t[3])t=0;play(true)};$('t').oninput=()=>{run=null;play(false);t=$('t').value/1000*M().t[3];draw()};
+let clr=false;
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.id==='pl')return;const G=b.dataset,s=D.s,n=D.n[s];
+ if(G.s!=null){D.s=+G.s;down=false;pick=[];rest();if(b.closest('#pn'))scrollTo(0,0)}
+ if(G.o!=null){const i=+G.o,q=Q[s][n];pick=q.c.length===1?[i]:pick.includes(i)?pick.filter(x=>x!==i):[...pick,i].slice(-q.c.length)}
+ if(G.d!=null){down=G.d==='1';go(0,7)}if(G.g!=null){const o=M();go(o.t[+G.g],o.t[+G.g+1]-.01)}
+ if(G.k==='save'){D.a[s][n]=pick;pick=[];const q=Q[s][n];if(q.go)go(...q.go)}
+ if(G.k==='next'){D.n[s]++;rest()}if(G.k==='again'){D.n[s]=0;D.a[s]=[];down=false;pick=[];rest()}
+ if(G.k==='star')D.st[s+10]=!D.st[s+10];if(G.k==='sk')D.sk=true;
+ if(G.k==='clr'){if(!clr){clr=true;b.textContent='確定清除全部紀錄';return}D={s:0,n:[0,0,0],a:[[],[],[]],st:{},sk:true};b.textContent='清除紀錄';clr=false;rest()}
+ if(G.k==='copy'){let m='已複製，貼給老師即可。';try{await navigator.clipboard.writeText(report())}catch(x){$('rp').select();m='無法自動複製，請長按上方文字自行複製。'}$('cp').textContent=m;return}
+ panel();draw()});
+rest();panel();draw();keep(()=>D,d=>{if(d.a){D=d;rest();panel();draw()}});
+}</script>
+</body></html>
