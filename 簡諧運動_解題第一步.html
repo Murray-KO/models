@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>簡諧運動 解題第一步</title>
+<meta name="claude:search" content="簡諧運動解題決策訓練。第 1 部分有 10 題混合題，只選轉譯與工具，不計算；第 2 部分有 8 題，提示逐步減少。會統計錯在轉譯、選工具還是執行，並可複製結果給老師。SHM problem solving practice, faded worked examples.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f24);--ink:light-dark(#10282e,#eaf3f2);--sub:light-dark(#4b6066,#a9bfc1);--line:light-dark(#cfd9da,#2c484f);--x:light-dark(#0b7a58,#6fe0b8);--v:light-dark(#1767b0,#7cc4ff);--a:light-dark(#bf3f1a,#ff9270);--hl:light-dark(#fbe7b8,#1a3f47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,42px);line-height:1.15}h2{font-size:24px;line-height:1.35;margin-bottom:14px}h3{font-size:18px;margin-bottom:4px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.s{color:var(--sub);font-size:15px}
+button,select,input{font:inherit;color:inherit}button,select{min-height:44px;border-radius:8px;cursor:pointer;padding:0 10px;background:none;border:1px solid var(--line)}
+button[aria-pressed=true]{background:#f0b94a;color:#1d1605;border-color:#f0b94a;font-weight:700}
+:focus-visible{outline:3px solid #f0b94a;outline-offset:2px}
+.x{color:var(--x)}.v{color:var(--v)}.a{color:var(--a)}
+.lab{color-scheme:dark;background:#12343b;color:#f3f8f6;--ink:#f3f8f6;--sub:#b5cccd;--line:#4a747d;--x:#6fe0b8;--v:#7cc4ff;--a:#ff9270}
+.lab .g{display:grid;gap:16px 36px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+@media(min-width:680px){.lab .g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+svg{display:block;width:100%;max-width:560px;margin:auto;user-select:none;-webkit-user-select:none}svg text{font-size:13px;fill:var(--sub)}svg .b{font-size:17px;font-weight:700;fill:currentColor}
+.dr{cursor:grab;touch-action:none}.dr:focus{outline:none}.dr:focus-visible .hit{stroke:#f0b94a;stroke-width:2}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>*{flex:1 1 auto}.go{background:#f0b94a;color:#1d1605;border:0;font-weight:700}
+.msg{font-size:18px;font-weight:700;line-height:1.5;min-height:54px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.nums b{display:block;font-size:clamp(18px,2.4vw,23px);line-height:1.3;font-variant-numeric:tabular-nums}
+.sl{display:grid;grid-template-columns:auto 1fr;margin-top:10px}.sl output{text-align:right;font-weight:700}.sl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#f0b94a}
+.c3{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.hl{background:var(--hl)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}details p{padding-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-bottom:0!important}nav{display:flex;gap:4px;margin-top:18px}nav button{flex:1;border:0;border-radius:8px 8px 0 0;font-weight:700}
+:root{--ok:light-dark(#0b7a58,#6fe0b8);--no:light-dark(#bf3f1a,#ff9270)}
+#app{max-width:760px;margin:auto}.num{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}.num button{width:44px;padding:0;position:relative}.num .ok{border:2px solid var(--ok)}.num .no{border:2px solid var(--no)}.num .st::after{content:"★";position:absolute;top:-7px;right:-3px;color:#d18a00;font-size:15px}
+.num span{width:100%;font-size:15px;color:var(--sub)}
+.q{font-size:19px;line-height:1.6;font-weight:500;margin-bottom:20px}fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;padding:0;margin-bottom:8px}
+.op{display:block;width:100%;text-align:left;margin-bottom:8px;padding:10px 14px;line-height:1.45}.op.r{border:2px solid var(--ok);background:none;color:var(--ok);font-weight:700}.op.w{border:2px solid var(--no);background:none;color:var(--no);font-weight:700}.op:disabled{cursor:default}
+.fb{background:var(--hl);padding:16px 18px;margin:4px 0 18px;border-radius:8px}.fb p+p{margin-top:8px}.act{display:flex;flex-wrap:wrap;gap:8px}.act button{padding:0 16px}.act button:disabled{opacity:.45;cursor:default}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.step p{grid-column:1/-1;font-size:15px;color:var(--sub)}.step b{font-variant-numeric:tabular-nums}
+.step span input{width:92px;height:44px;border-radius:8px;border:1px solid var(--line);background:none;padding:0 10px;text-align:right}.step.r input{border:2px solid var(--ok)}.step.w input{border:2px solid var(--no)}
+.fig svg{max-width:420px;margin:8px auto 14px}.res{margin:0 0 20px}.res div{height:16px;background:var(--line);border-radius:4px;margin-top:4px}.res i{display:block;height:16px;border-radius:4px;background:var(--no)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--sub);margin-bottom:6px}textarea{width:100%;height:190px;font:inherit;font-size:15px;background:none;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:12px}
+</style>
+<header class="band lab"><div style="max-width:760px;margin:auto"><h1>簡諧運動：解題第一步</h1><p class="s" style="margin-top:6px">先看懂題目，再選工具，最後才計算。</p>
+<nav><button data-v="1">1 只選第一步</button><button data-v="2">2 逐步放手</button><button data-v="3">我的結果</button></nav></div></header>
+<main class="band"><div id="app"></div></main>
+<script>{
+const $=i=>document.getElementById(i),P=Math.PI;
+const TOOLS=['位置 ↔ 時間：參考圓轉過的角度','位置 ↔ 速率：v = ω√(R² − x²)，或參考圓的水平分量','位置 ↔ 加速度：a = ω²x（只看大小）','條件改變 → 週期：T 的公式，只比倍數','滑動或離開：找加速度最大的位置，列臨界條件'];
+// 第 1 部分：o 的第一項為正確答案，顯示時固定換位；d 為各錯誤選項的原因
+const A=[
+{q:'物體在 x = 0 與 x = 60 cm 之間作簡諧運動。通過 x = 20 cm 時，加速度量值為 40 cm/s²。求角頻率。',t:'通過 x = 20 cm 時，位移量值是多少？',o:['10 cm','20 cm','40 cm','30 cm'],d:['','20 cm 是坐標。位移要從平衡點 x = 30 cm 量起。','40 cm 是到右端點的距離。位移要從平衡點量起。','30 cm 是振幅，不是此時的位移。'],u:2,w:'題目把位置和加速度連在一起。',s:'平衡點在 30 cm，位移量值 10 cm。40 = ω² × 10，ω = 2 rad/s。'},
+{q:'水平彈簧上的木塊，由平衡點向右拉 R 後靜止釋放，週期為 T。第一次到達平衡點左側 R/2 處，需要多久？',t:'「靜止釋放」的位置是哪裡？',o:['右端點','平衡點','右側 R/2 處','題目資訊不足，無法判斷'],d:['','平衡點的速率最大，不可能靜止。','木塊拉了 R 才放手，不是 R/2。','靜止就是速度為 0，簡諧運動中只有端點符合。'],u:0,w:'題目問的是走到某個位置要多久。',s:'從右端點（0°）到左側 R/2（120°），轉 120°，所以 t = T/3。'},
+{q:'把一個小角度單擺搬到重力加速度為地球 1/4 的星球，同時把擺錘質量變為 2 倍。週期變為原來的幾倍？',t:'哪些改變真的會影響週期？',o:['只有重力加速度','只有擺錘質量','兩者都會','兩者都不會'],d:['','單擺的回復力與慣性都和質量成正比，質量會抵銷。','質量不影響單擺週期，它會在公式中抵銷。','單擺靠重力拉回來，重力改變一定影響週期。'],u:3,w:'題目改變條件，再問週期變成幾倍。',s:'T ∝ √(L/g)，g 變 1/4，T 變為 2 倍。'},
+{q:'物體作簡諧運動，通過平衡點時速率為 10 cm/s，距平衡點 8 cm 時速率為 6 cm/s。求振幅。',t:'10 cm/s 代表什麼？',o:['最大速率 Rω','全程的平均速率','端點的速率','角頻率 ω'],d:['','平均速率是 4R/T，比最大速率小。','端點的速率是 0。','角頻率的單位是 rad/s，不是 cm/s。'],u:1,w:'題目把位置和速率連在一起。',s:'6 是 10 的 3/5，所以 |x| = (4/5)R = 8，R = 10 cm。'},
+{q:'木塊放在水平板上，板子以角頻率 5 rad/s 作水平簡諧運動。靜摩擦係數 0.5，g = 10 m/s²。木塊不滑動時，板子的最大振幅是多少？',t:'木塊在哪裡最容易滑動？',o:['端點','平衡點','端點與平衡點的中間','每個位置都一樣'],d:['','平衡點速率最大，但加速度為 0，不需要摩擦力。滑不滑動看加速度。','中間位置的加速度只有端點的一半。','需要的摩擦力 = ma，加速度隨位置改變。'],u:4,w:'題目問「不滑動」的極限。',s:'端點加速度最大：Rω² = μg，R = 0.5 × 10 / 25 = 0.2 m。'},
+{q:'物體的振幅為 12 cm，週期為 6 s，由平衡點向右出發。0.5 s 後的位移量值是多少？',t:'0.5 s 內，參考圓轉了幾度？',o:['30°','60°','15°','45°'],d:['','60° 要花 1 s。0.5 s 是週期的 1/12。','360° × 0.5/6 = 30°，再算一次比例。','45° 是週期的 1/8，也就是 0.75 s。'],u:0,w:'題目給時間，要求位置。',s:'從平衡點轉 30°，位移 = 12 × sin30° = 6 cm。'},
+{q:'物體作簡諧運動，位移為振幅的 1/3 時，加速度量值為 a。求端點的加速度量值。',t:'端點的位移是此處位移的幾倍？',o:['3 倍','1/3 倍','0 倍','1.5 倍'],d:['','方向顛倒了：此處是端點的 1/3，端點就是此處的 3 倍。','位移為 0 的是平衡點，不是端點。','此處是 R/3，端點是 R，相除即可。'],u:2,w:'題目把位置和加速度連在一起。',s:'加速度與位移成正比，位移 3 倍，加速度就是 3a。'},
+{q:'光滑水平面上，同一條彈簧先接質量 m 的木塊，再換成 4m，並把拉長的距離也變為 2 倍，都由靜止釋放。木塊第一次回到原長的時間變為幾倍？',t:'從釋放到第一次回到原長，是幾個週期？',o:['T/4','T/2','T','T/8'],d:['','T/2 是走到另一個端點。','T 是回到原來的釋放點。','端點到平衡點轉 90°，是 1/4 圈。'],u:3,w:'題目改變質量與振幅，再比較時間。',s:'時間固定是 T/4，T ∝ √m，與振幅無關，所以變為 2 倍。'},
+{q:'物體作簡諧運動，兩個折返點相距 20 cm，角頻率為 2 rad/s。求距右側折返點 4 cm 處的速率。',t:'振幅與此處的位移量值各是多少？',o:['R = 10 cm，位移 6 cm','R = 20 cm，位移 4 cm','R = 10 cm，位移 4 cm','R = 20 cm，位移 16 cm'],d:['','兩折返點的距離是 2R，而且位移要從平衡點量。','4 cm 是到折返點的距離。位移是 10 − 4 = 6 cm。','兩折返點的距離是 2R，不是 R。'],u:1,w:'題目給位置，要求速率。',s:'v = 2 × √(10² − 6²) = 2 × 8 = 16 cm/s。'},
+{q:'物體放在水平板上，板子沿鉛直方向作簡諧運動，角頻率為 10 rad/s，g = 10 m/s²。物體不離開板子時，最大振幅是多少？',t:'物體在哪裡最容易離開板子？',o:['最高點','最低點','平衡點','每個位置都一樣'],d:['','最低點的加速度向上，物體會被板子壓得更緊。','平衡點加速度為 0，正向力等於重力，不會離開。','正向力隨加速度改變，每個位置不同。'],u:4,w:'題目問「不離開」的極限。',s:'最高點加速度向下且最大。剛好離開時正向力為 0：Rω² = g，R = 10/100 = 0.1 m。'}];
+const OR=[[1,0,3,2],[2,1,0,3],[3,1,0,2],[1,2,3,0],[1,0,2,3],[2,3,1,0],[1,2,0,3],[1,3,2,0],[1,2,0,3],[2,1,3,0]];
+// 第 2 部分：s 為步驟 [說明, 答案, 單位, 錯誤類型, 算式, 提示, {常見錯值:[類型,原因]}]；g 為直接給的步驟數；m 為模式
+const Y='轉譯',U='選工具',X='執行';
+const B=[
+{n:'A1',m:'完整示範',g:9,q:'物體在 x = 0 與 x = 40 cm 之間作簡諧運動，通過 x = 4 cm 時加速度量值為 64 cm/s²。求最大速率。',f:[0,40,4],s:[['振幅 R',20,'cm',Y,'(40 − 0) / 2 = 20'],['此時的位移量值',16,'cm',Y,'平衡點在 20 cm，|4 − 20| = 16'],['角頻率 ω',2,'rad/s',U,'位置連到加速度，用 a = ω²x：64 = ω² × 16'],['最大速率',40,'cm/s',X,'Rω = 20 × 2 = 40']],e:'第二步最容易錯。4 cm 是坐標，不是位移。如果用 4 去算，會得到 ω = 4，答案就錯了。'},
+{n:'A2',m:'後半自己算',g:2,q:'物體在 x = 10 cm 與 x = 70 cm 之間作簡諧運動，通過 x = 22 cm 時加速度量值為 162 cm/s²。求此時的速率。',f:[10,70,22],s:[['振幅 R',30,'cm',Y,'(70 − 10) / 2 = 30'],['此時的位移量值',18,'cm',Y,'平衡點在 40 cm，|22 − 40| = 18'],['角頻率 ω',3,'rad/s',U,'a = ω²x：162 = ω² × 18，ω² = 9','',{9:[X,'9 是 ω²，還要開根號。']}],['此時的速率',72,'cm/s',X,'v = ω√(R² − x²) = 3 × √(30² − 18²) = 3 × 24 = 72','',{90:[U,'90 是最大速率 Rω，題目問的是 x = 22 cm 時的速率。'],54:[U,'54 是 ωx。速率要用 ω√(R² − x²)。'],36:[X,'根號內是 R² − x²，不是 R − x。']}]]},
+{n:'A3',m:'只給提示',g:0,q:'物體作簡諧運動，兩個折返點相距 50 cm。距右側折返點 10 cm 處，加速度量值為 60 cm/s²。求此處的速率。',f:[-25,25,15],s:[['振幅 R',25,'cm',Y,'50 / 2 = 25','兩個折返點之間是幾個振幅？',{50:[Y,'兩個折返點之間的距離是 2R。']}],['此處的位移量值',15,'cm',Y,'25 − 10 = 15','位移從哪一點量起？',{10:[Y,'10 cm 是到折返點的距離，位移要從平衡點量起。'],40:[Y,'40 cm 是到左側折返點的距離。']}],['角頻率 ω',2,'rad/s',U,'60 = ω² × 15，ω² = 4','哪個式子把位移和加速度連起來？',{4:[X,'4 是 ω²，還要開根號。']}],['此處的速率',40,'cm/s',X,'v = 2 × √(25² − 15²) = 2 × 20 = 40','已經有 R、位移和 ω，哪個式子可以求速率？',{50:[U,'50 是最大速率 Rω。'],30:[U,'30 是 ωx。速率要用 ω√(R² − x²)。'],20:[X,'還要乘上 ω。']}]]},
+{n:'A4',m:'全部自己來',g:0,z:1,q:'物體在 x = −10 cm 與 x = 16 cm 之間作簡諧運動，通過 x = 8 cm 時加速度量值為 45 cm/s²。求此時的速率。',f:[-10,16,8],s:[['振幅 R',13,'cm',Y,'(16 − (−10)) / 2 = 13','',{26:[Y,'26 是兩端點的距離，等於 2R。'],16:[Y,'平衡點不在 x = 0，所以 16 不是振幅。']}],['此時的位移量值',5,'cm',Y,'平衡點在 3 cm，|8 − 3| = 5','',{8:[Y,'8 是坐標。平衡點在 x = 3 cm。']}],['角頻率 ω',3,'rad/s',U,'45 = ω² × 5，ω² = 9','',{9:[X,'9 是 ω²，還要開根號。']}],['此時的速率',36,'cm/s',X,'v = 3 × √(13² − 5²) = 3 × 12 = 36','',{39:[U,'39 是最大速率 Rω，題目問的是 x = 8 cm 時的速率。'],15:[U,'15 是 ωx。速率要用 ω√(R² − x²)。'],108:[X,'你可能把 ω² = 9 當成 ω 了。'],12:[X,'還要乘上 ω。']}]]},
+{n:'B1',m:'完整示範',g:9,q:'物體的振幅為 10 cm，週期為 6 s，由右端點靜止釋放。第一次到達 x = −5 cm 需要多久？',c:[[0,120]],s:[['起點在參考圓的角度',0,'°',Y,'右端點就是 0°'],['轉過的角度',120,'°',Y,'cosθ = −5/10，第一次到達時 θ = 120°'],['時間',2,'s',X,'120/360 × 6 = 2']],e:'不能用路程比例。走了 15 cm 是全程 40 cm 的 3/8，會算成 2.25 s，但物體不是等速，所以是錯的。'},
+{n:'B2',m:'後半自己算',g:1,q:'物體的振幅為 8 cm，週期為 12 s，由平衡點向右出發。第一次到達 x = +4 cm 需要多久？',c:[[270,300]],s:[['起點在參考圓的角度',270,'°',Y,'平衡點且向右走，在圓的最下方'],['轉過的角度',30,'°',Y,'x = 8 sin(轉角) = 4，轉角 30°','',{60:[Y,'60° 是從端點走到 R/2 的角度。這題從平衡點出發。'],45:[U,'位移一半不等於角度一半，要用三角函數。']}],['時間',1,'s',X,'30/360 × 12 = 1','',{2:[Y,'2 s 對應 60°，是從端點出發的情況。'],1.5:[U,'1.5 s 是用路程比例算的，物體不是等速。']}]]},
+{n:'B3',m:'只給提示',g:0,q:'物體的振幅為 10 cm，週期為 2.4 s。某時刻在 x = +5 cm 且正向右運動，之後第一次到達左端點需要多久？',c:[[300,540]],s:[['從 x = +5 cm 到右端點，轉過的角度',60,'°',Y,'cosθ = 5/10，離右端點 60°','它會先往哪裡走？x = R/2 離端點幾度？',{30:[Y,'30° 是平衡點到 R/2。R/2 到端點是 60°。']}],['到左端點，總共轉過的角度',240,'°',Y,'60° + 180° = 240°','到了右端點之後，還要再轉多少？',{120:[Y,'120° 是直接往左走。題目說它正向右運動。'],180:[Y,'180° 只是右端點到左端點，還要加上前面那段。']}],['時間',1.6,'s',X,'240/360 × 2.4 = 1.6','角度占一圈的多少？',{.8:[Y,'0.8 s 是直接往左走的時間，漏看了「向右運動」。'],1.2:[Y,'1.2 s 只是右端點到左端點。'],1.5:[U,'1.5 s 是用路程比例算的，物體不是等速。']}]]},
+{n:'B4',m:'全部自己來',g:0,z:1,q:'物體的振幅為 6 cm，週期為 3.6 s。一個週期內，它距離平衡點超過 3 cm 的時間總共多久？',c:[[-60,60],[120,240]],s:[['右側 x > 3 cm 對應的角度範圍',120,'°',Y,'x = 3 時離右端點 60°，去和回各 60°，共 120°','',{60:[Y,'去和回都要算，所以是 2 × 60°。']}],['左右兩側合計的角度',240,'°',Y,'120° × 2 = 240°','',{120:[Y,'左側 x < −3 cm 也符合「距離超過 3 cm」。']}],['總時間',2.4,'s',X,'240/360 × 3.6 = 2.4','',{1.2:[Y,'你可能只算了一側。左側 x < −3 cm 也符合。'],.6:[Y,'你可能只算了單趟，去和回、左和右都要算。'],1.8:[U,'1.8 s 是用距離比例算的。物體在端點附近較慢，停留較久。']}]]}];
+let D={v:1,i:0,j:0,a:{},st:{},b:{}};const KEY='shm-first-step-v1';try{D={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const hot=window.claude?.hot,save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}hot?.snapshot?.(()=>D)};
+let pt,pu,msg='';
+const ok1=r=>r&&r.t===0&&r.u===1,btn=(a,t,c='',x='')=>`<button data-a="${a}" class="${c}" ${x}>${t}</button>`;
+const star=k=>btn('star:'+k,D.st[k]?'★ 已標記':'☆ 標記星號','',`aria-pressed="${!!D.st[k]}"`);
+function part1(){
+ const q=A[D.i],r=D.a[D.i];if(r){pt=r.t;pu=r.p}
+ const c=(k,i,sel,right)=>`<button class="op ${r?(right?'r':sel?'w':''):''}" data-a="${k}:${i}" aria-pressed="${!r&&sel}" ${r?'disabled':''}>`;
+ return`<div class="num"><span>已完成 ${Object.keys(D.a).length} / 10 題。這裡不用計算。</span>${A.map((_,i)=>btn('i:'+i,i+1,(D.a[i]?ok1(D.a[i])?'ok':'no':'')+(D.st['a'+i]?' st':''),`aria-pressed="${i===D.i}" aria-label="第 ${i+1} 題"`)).join('')}</div>
+ <p class="q">${q.q}</p><fieldset><legend>第一步・轉譯：${q.t}</legend>${OR[D.i].map(i=>c('t',i,pt===i,i===0)+q.o[i]+'</button>').join('')}</fieldset>
+ <fieldset><legend>第二步・選工具：這題該用哪一個？</legend>${TOOLS.map((t,i)=>c('u',i,pu===i,i===q.u)+t+'</button>').join('')}</fieldset>
+ ${r?`<div class="fb" role="status"><p><b>${ok1(r)?'兩步都正確。':r.t&&!r.u?'轉譯與選工具都要再看。':r.t?'工具選對了，錯在轉譯。':'轉譯正確，錯在選工具。'}</b></p>${r.t?`<p>${q.d[r.t]}</p>`:''}<p>${q.w}所以用「${TOOLS[q.u].split('：')[0]}」。</p><p>接下來的計算：${q.s}</p></div>`:''}
+ <div class="act">${r?(D.i<9?btn('i:'+(D.i+1),'下一題','go'):btn('v:2','前往第 2 部分','go'))+btn('redo','重做這題'):btn('sv','儲存答案','go',pt==null||pu==null?'disabled':'')}${star('a'+D.i)}</div>`}
+const rad=d=>d*P/180;
+function fig(q){
+ if(q.f){const[a,b,x]=q.f,m=(a+b)/2,X=v=>40+(v-a)/(b-a)*300,rel=a===-25;const l=(v,t,y=76)=>`<text x="${X(v)}" y="${y}" text-anchor="middle">${t}</text>`;
+ return`<svg viewBox="0 0 380 104" role="img" aria-label="端點、平衡點與物體位置"><line x1="40" x2="340" y1="52" y2="52" stroke="var(--ink)" stroke-width="2"/>${[a,m,b].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="42" y2="60" stroke="var(--ink)" stroke-width="2"/>`).join('')}<path d="M${X(m)} 30H${X(x)}" stroke="var(--x)" stroke-width="4"/><circle cx="${X(x)}" cy="52" r="9" fill="#f0b94a" stroke="#7a4c0d"/><text x="${(X(m)+X(x))/2}" y="20" text-anchor="middle" style="fill:var(--x);font-weight:700">位移 ${Math.abs(x-m)}</text>${l(a,rel?'折返點':a)}${l(m,'平衡點'+(rel?'':' '+m))}${l(b,rel?'折返點':b)}${rel?'':l(x,x,96)}</svg>`}
+ const p=(d,r=80)=>[190+r*Math.cos(rad(d)),100-r*Math.sin(rad(d))];
+ return`<svg viewBox="0 0 380 200" role="img" aria-label="參考圓上轉過的角度"><circle cx="190" cy="100" r="80" fill="none" stroke="var(--line)" stroke-width="2"/><line x1="90" x2="290" y1="100" y2="100" stroke="var(--line)" stroke-width="2"/>${q.c.map(([a,b])=>{const[s,t]=p(a),[u,w]=p(b);return`<path d="M190 100L${s} ${t}A80 80 0 ${b-a>180?1:0} 0 ${u} ${w}Z" fill="#f0b94a" opacity=".35"/><path d="M${s} ${t}A80 80 0 ${b-a>180?1:0} 0 ${u} ${w}" fill="none" stroke="#d18a00" stroke-width="5"/>${q.c.length>1?'':`<circle cx="${s}" cy="${t}" r="6" fill="var(--ink)"/><circle cx="${u}" cy="${w}" r="8" fill="#f0b94a" stroke="#7a4c0d"/>`}<text x="${190+38*Math.cos(rad((a+b)/2))}" y="${105-38*Math.sin(rad((a+b)/2))}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${b-a}°</text>`}).join('')}<text x="296" y="104">右端點</text><text x="84" y="104" text-anchor="end">左端點</text></svg>`}
+function part2(){
+ const q=B[D.j],r=D.b[D.j]||{},all=q.g===9||r.done||r.show,last=q.s.length-1;
+ const nb=(i)=>btn('j:'+i,B[i].n,(D.b[i]?.done?(D.b[i].err?'no':'ok'):'')+(D.st['b'+i]?' st':''),`aria-pressed="${i===D.j}"`);
+ const steps=q.s.map((s,k)=>{if(q.z&&!r.open&&!all&&k<last)return'';const give=all||k<q.g,b=r.bad?.[k];
+  return`<div class="step ${b===undefined||all?'':b?'w':'r'}"><label for="f${k}">${s[0]}</label>${give?`<b>${s[1]} ${s[2]}</b><p>${s[4]}</p>`:`<span><input id="f${k}" inputmode="decimal" autocomplete="off" value="${String(r.val?.[k]??'').replace(/[^\d.\-−]/g,'')}"> ${s[2]}</span>${s[5]?`<p>提示：${s[5]}</p>`:''}`}</div>`}).join('');
+ return`<div class="num"><span>A 組：位置、加速度與速率。提示一題比一題少。</span>${[0,1,2,3].map(nb).join('')}<span style="margin-top:8px">B 組：位置與時間</span>${[4,5,6,7].map(nb).join('')}</div>
+ <span class="tag">${q.n}　${q.m}</span><p class="q">${q.q}</p>${all?`<div class="fig">${fig(q)}</div>`:''}${steps}
+ ${msg||(all&&!q.e)?`<div class="fb" role="status" style="margin-top:14px">${msg||`<p>${r.done?'<b>答對了。</b>':'先看懂每一步，再重做一次。'}</p>`}</div>`:''}${q.e?`<div class="fb" style="margin-top:14px"><p>${q.e}</p></div>`:''}
+ <div class="act" style="margin-top:16px">${all?(D.j<7?btn('j:'+(D.j+1),q.g===9?'看懂了，下一題':'下一題','go'):btn('v:3','看我的結果','go'))+(q.g===9?'':btn('redo2','重做這題')):btn('ck','儲存答案','go')+(r.n>1?btn('show','看完整解'):'')}${star('b'+D.j)}</div>`}
+const num=s=>{s=String(s).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace('−','-').trim();return s===''?NaN:+s};
+function check(){
+ const q=B[D.j],r=D.b[D.j]||(D.b[D.j]={n:0}),last=q.s.length-1,val={...r.val},bad={};let first=null,miss=false;
+ q.s.forEach((s,k)=>{const el=$('f'+k);if(!el)return;val[k]=el.value;const n=num(el.value);if(isNaN(n)){miss=true;return}bad[k]=Math.abs(n-s[1])>Math.abs(s[1])*.01+1e-9;if(bad[k]&&first===null)first=[k,n]});
+ r.val=val;if(miss){msg='<p>還有空格沒填，或填的不是數字。</p>';return}
+ r.n++;r.bad=bad;
+ if(first===null){r.done=true;msg=r.err?'<p><b>這次答對了。</b>對照圖再看一次剛才卡住的步驟。</p>':'<p><b>一次答對。</b></p>';return}
+ const[k,n]=first,s=q.s[k],hit=Object.entries(s[6]||{}).find(([v])=>Math.abs(n-v)<Math.abs(v)*.01+1e-9)?.[1];
+ // 只填最後答案且無法判斷原因時，先展開步驟再分類
+ if(q.z&&!r.open){r.open=true;r.bad={[last]:true};if(hit&&!r.err)r.err=hit[0];msg=`<p><b>答案不對。</b>${hit?hit[1]:''}</p><p>下面把步驟拆開，找出是哪一步出錯。</p>`;return}
+ const ty=hit?hit[0]:s[3];if(!r.err)r.err=ty;msg=`<p><b>「${s[0]}」不對，屬於${ty}的問題。</b></p><p>${hit?hit[1]:ty===Y?'回到題目，重新確認這個量是從哪裡量到哪裡。':ty===U?'確認題目把哪兩個量連在一起，再選式子。':'式子對的話，檢查代入的數字和計算。'}</p>`}
+function stats(){const c={[Y]:0,[U]:0,[X]:0};for(const r of Object.values(D.a)){if(r.t)c[Y]++;if(!r.u)c[U]++}for(const r of Object.values(D.b))if(r.err)c[r.err]++;return c}
+const ADV={[Y]:'解題前先畫一條線，標出兩個端點、平衡點和物體的位置，再開始寫式子。',[U]:'先圈出題目給什麼、問什麼，再判斷是位置連時間、速率還是加速度。',[X]:'觀念方向正確。代入前先寫出完整式子，留意開根號與單位。'};
+function report(){const c=stats(),n=Object.keys(D.a).length,m=[1,2,3,5,6,7].filter(i=>D.b[i]?.done).length;
+ const w=A.map((_,i)=>D.a[i]&&!ok1(D.a[i])?`第 ${i+1} 題（${[D.a[i].t?Y:'',D.a[i].u?'':U].filter(Boolean).join('、')}）`:'').filter(Boolean),z=B.map((q,i)=>D.b[i]?.err?`${q.n}（${D.b[i].err}）`:'').filter(Boolean),k=Object.keys(D.st).filter(s=>D.st[s]).map(s=>s[0]==='a'?'第 '+(+s.slice(1)+1)+' 題':B[s.slice(1)].n);
+ return`簡諧運動 解題第一步\n第 1 部分：完成 ${n}/10\n第 2 部分：完成 ${m}/6\n錯誤次數：轉譯 ${c[Y]}、選工具 ${c[U]}、執行 ${c[X]}\n第 1 部分錯題：${w.join('、')||'無'}\n第 2 部分曾卡住：${z.join('、')||'無'}\n標記星號：${k.join('、')||'無'}`}
+function part3(){const c=stats(),mx=Math.max(...Object.values(c)),done=Object.keys(D.a).length+Object.values(D.b).filter(r=>r.n).length,top=Object.keys(c).filter(k=>c[k]===mx);
+ return`<h2>${!done?'還沒有作答紀錄':!mx?'目前沒有錯誤':'最常卡在：'+top.join('、')}</h2><p style="margin-bottom:20px">${!done?'完成第 1 部分後，這裡會顯示你卡在哪一步。':!mx?'繼續完成其他題目。':top.map(k=>ADV[k]).join('')}</p>
+ ${Object.entries(c).map(([k,v])=>`<div class="res"><b>${k}</b>　錯 ${v} 次<div><i style="width:${mx?v/mx*100:0}%"></i></div></div>`).join('')}
+ <p class="s">第 1 部分算儲存時的答案；第 2 部分每題只算第一次卡住的步驟，示範題不計。</p>
+ <div class="act" style="margin-top:16px">${btn('copy','複製結果給老師','go')}${btn('clr',clr?'確定清除全部紀錄':'清除紀錄')}</div><textarea id="rp" readonly aria-label="結果文字">${report()}</textarea><p id="cp" class="s" role="status"></p>`}
+let clr=false;
+function draw(top){$('app').innerHTML=[part1,part2,part3][D.v-1]();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===D.v));save();if(top)scrollTo(0,0)}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.v){D.v=+b.dataset.v;msg='';clr=false;return draw()}
+ const[k,x]=(b.dataset.a||'').split(':');if(!k)return;
+ if(k==='star'&&D.v===2&&!(D.b[D.j]?.done||D.b[D.j]?.show))document.querySelectorAll('.step input').forEach(i=>{const r=D.b[D.j]||(D.b[D.j]={n:0});(r.val??={})[i.id.slice(1)]=i.value});
+ if(k!=='star'&&k!=='ck')msg='';if(k!=='clr')clr=false;let top=false;
+ if(k==='i'){D.i=+x;pt=pu=null;top=true}if(k==='j'){D.j=+x;top=true}if(k==='v'){D.v=+x;top=true}
+ if(k==='t')pt=+x;if(k==='u')pu=+x;
+ if(k==='sv')D.a[D.i]={t:pt,p:pu,u:+(pu===A[D.i].u)};
+ if(k==='redo'){delete D.a[D.i];pt=pu=null;top=true}if(k==='redo2'){delete D.b[D.j];top=true}
+ if(k==='ck')check();if(k==='show'){D.b[D.j].show=true}
+ if(k==='star')D.st[x]=!D.st[x];
+ if(k==='clr'){if(clr){D={v:3,i:0,j:0,a:{},st:{},b:{}};pt=pu=null;clr=false}else clr=true}
+ if(k==='copy'){let t='已複製，貼給老師即可。';try{await navigator.clipboard.writeText(report())}catch(e){$('rp').select();t='無法自動複製，請長按上方文字自行複製。'}$('cp').textContent=t;return}
+ draw(top)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.step input'))document.querySelector('[data-a=ck]')?.click()});
+draw();hot?.ready?.(d=>{if(d?.v){D=d;pt=pu=null;draw()}});
+}</script>
+</body></html>
