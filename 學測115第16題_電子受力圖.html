@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學測115第16題 電子受力圖</title>
+<meta name="claude:search" content="115 學測自然第 16 題互動模型。拖曳電子到質子左右兩側，判斷靜電力方向、正負與大小，再選出 F-x 圖並由模型畫出曲線驗證。Coulomb force versus position graph, proton and electron, prediction activity.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f24);--ink:light-dark(#10282e,#eaf3f2);--sub:light-dark(#4b6066,#a9bfc1);--line:light-dark(#cfd9da,#2c484f);--x:light-dark(#0b7a58,#6fe0b8);--v:light-dark(#1767b0,#7cc4ff);--a:light-dark(#bf3f1a,#ff9270);--hl:light-dark(#fbe7b8,#1a3f47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,42px);line-height:1.15}h2{font-size:24px;line-height:1.35;margin-bottom:14px}h3{font-size:18px;margin-bottom:4px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.s{color:var(--sub);font-size:15px}
+button,select,input{font:inherit;color:inherit}button,select{min-height:44px;border-radius:8px;cursor:pointer;padding:0 10px;background:none;border:1px solid var(--line)}
+button[aria-pressed=true]{background:#f0b94a;color:#1d1605;border-color:#f0b94a;font-weight:700}
+:focus-visible{outline:3px solid #f0b94a;outline-offset:2px}
+.x{color:var(--x)}.v{color:var(--v)}.a{color:var(--a)}
+.lab{color-scheme:dark;background:#12343b;color:#f3f8f6;--ink:#f3f8f6;--sub:#b5cccd;--line:#4a747d;--x:#6fe0b8;--v:#7cc4ff;--a:#ff9270}
+.lab .g{display:grid;gap:16px 36px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+@media(min-width:680px){.lab .g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+svg{display:block;width:100%;max-width:560px;margin:auto;user-select:none;-webkit-user-select:none}svg text{font-size:13px;fill:var(--sub)}svg .b{font-size:17px;font-weight:700;fill:currentColor}
+.dr{cursor:grab;touch-action:none}.dr:focus{outline:none}.dr:focus-visible .hit{stroke:#f0b94a;stroke-width:2}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>*{flex:1 1 auto}.go{background:#f0b94a;color:#1d1605;border:0;font-weight:700}
+.msg{font-size:18px;font-weight:700;line-height:1.5;min-height:54px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.nums b{display:block;font-size:clamp(18px,2.4vw,23px);line-height:1.3;font-variant-numeric:tabular-nums}
+.sl{display:grid;grid-template-columns:auto 1fr;margin-top:10px}.sl output{text-align:right;font-weight:700}.sl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#f0b94a}
+.c3{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.hl{background:var(--hl)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}details p{padding-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.st{display:flex;gap:6px;margin-bottom:12px}.st i{flex:1;height:6px;border-radius:3px;background:var(--line)}.st i.on{background:#f0b94a}
+.ask{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:10px}.op{display:block;width:100%;text-align:left;margin-bottom:8px;padding:8px 14px}.op.r{border:2px solid var(--x);color:var(--x);background:none;font-weight:700}.op.w{border:2px solid var(--a);color:var(--a);background:none;font-weight:700}
+.gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.gs .op{margin:0;padding:6px;text-align:center}.gs svg{max-width:150px;color:var(--ink)}
+.fb{background:#1d4750;padding:12px 16px;border-radius:8px;margin:12px 0}.fb p+p{margin-top:6px}button:disabled{cursor:default}.act button:disabled{opacity:.45}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.act button{padding:0 16px}
+.why{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.two{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.two svg{max-width:300px;margin:8px 0}
+</style>
+<main><section class="band lab"><div class="in"><h1>電子受力圖</h1><p class="s" style="margin-top:6px">115 學測自然第 16 題：質子固定在 x 軸原點，電子所受靜電力 F 隨位置 x 如何變化？F 朝 +x 為正。</p>
+<div class="g"><svg id="sc" viewBox="0 0 380 400" role="group" aria-label="質子、電子與受力圖">
+<text id="dg" x="4" y="16">拖曳電子</text><line x1="10" x2="366" y1="110" y2="110" stroke="#8fb0b5" stroke-width="2"/><path d="M366 104L378 110L366 116Z" fill="#8fb0b5"/><text x="372" y="98" text-anchor="end">+x</text>
+<g id="tk"></g><circle cx="190" cy="110" r="15" fill="#ff9270" stroke="#7a2c12"/><text x="190" y="116" text-anchor="middle" style="fill:#1d1605;font-size:18px;font-weight:700">+</text><text x="190" y="150" text-anchor="middle">質子</text>
+<path id="fa" fill="#f0d48a"/><text id="fl" class="b" text-anchor="middle" y="46" style="fill:#f0d48a"></text>
+<g id="el" class="dr" tabindex="0" role="slider" aria-label="電子位置，可用左右方向鍵移動" aria-valuemin="-2.5" aria-valuemax="2.5"><circle class="hit" r="30" fill="transparent"/><circle id="ec" r="11" stroke="#0c262c"/><text id="es" y="6" text-anchor="middle" style="fill:#0c262c;font-size:18px;font-weight:700"></text></g>
+<line id="dn" y1="122" y2="390" stroke="#5d858c" stroke-dasharray="4 4"/><line x1="10" x2="366" y1="280" y2="280" stroke="#8fb0b5" stroke-width="2"/><line x1="190" x2="190" y1="156" y2="392" stroke="#8fb0b5" stroke-width="2"/><text x="198" y="169" style="font-weight:700">F（向右為正）</text><text x="374" y="298" text-anchor="end" style="font-weight:700">x</text>
+<path id="tr" fill="none" stroke="#f0b94a" stroke-width="3.5"/><circle id="dt" r="7" fill="#f3f8f6" stroke="#0c262c"/><text id="hd" x="200" y="350"></text></svg>
+<div><div class="st" id="bar"></div><div id="pn"></div></div></div></div></section>
+<section class="band" id="sk"><div class="in"><p>完成四個步驟後，這裡會出現完整解說與變式題。</p><div class="act"><button data-k="sk">直接看解說</button></div></div></section>
+<div id="af" hidden><section class="band"><div class="in"><h2>這題其實是兩個問題</h2><div class="two">
+<div><h3>第一問：正或負？看方向</h3><p>質子與電子互相吸引，所以電子永遠被拉向原點。電子在右側，力向左，F &lt; 0；電子在左側，力向右，F &gt; 0。</p></div>
+<div><h3>第二問：多大？看距離</h3><p>靜電力與距離平方成反比。距離減半，力變 4 倍，所以圖形是越靠近原點越陡的曲線，不是直線。</p></div></div>
+<p style="margin-top:16px"><b>容易混淆的地方：</b>「吸引力」不代表 F 是負的。正負號只表示力朝哪個方向，與吸引或排斥沒有固定關係。</p></div></section>
+<section class="band hl"><div class="in"><h2>其他選項錯在哪裡？</h2><div id="wy"></div><p class="s" style="margin-top:10px">這題答對率 42%，成績前 33% 的考生也只有 54% 答對。</p></div></section>
+<section class="band"><div class="in"><h2>都指向原點，遠近的變化卻相反</h2><div class="two">
+<div><h3>彈簧的回復力 F = −kx</h3><svg id="m1" viewBox="0 0 150 100"></svg><p>離原點越遠，力越大。所以木塊會來回作簡諧運動。</p></div>
+<div><h3>電子受的靜電力</h3><svg id="m2" viewBox="0 0 150 100"></svg><p>離原點越遠，力越小。左正右負與彈簧相同，但大小變化相反，所以不是簡諧運動。</p></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>換個條件再想一次</h2>
+<details><summary>把電子換成帶正電的正電子，圖形會變成哪一個？</summary><p>兩者變成互相排斥。在右側時力向右，F &gt; 0；在左側時力向左，F &lt; 0，所以是 A。完成第 4 步後，可以在模型中切換驗證。</p></details>
+<details><summary>題目改問「質子所受的靜電力」，圖形會變嗎？</summary><p>會。質子受的力與電子受的力大小相等、方向相反。電子在右側時，質子被拉向右，F &gt; 0；電子在左側時，F &lt; 0，所以變成 A。讀題時要先圈出「誰受力」。</p></details>
+<details><summary>如果改成向左為正（x 與 F 都以向左為正），圖形會變嗎？</summary><p>不會。坐標和力的正負號同時反過來，「位置為正時，力為負」仍然成立，所以還是 B。</p></details>
+<details><summary>原點的電荷變成 2 倍，圖形怎麼變？</summary><p>每個位置的力都變成 2 倍，曲線離 x 軸更遠，但左正右負和形狀不變。</p></details></div></section></div></main>
+<script>{
+const $=i=>document.getElementById(i),P=Math.PI,S=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const f=(n,d=2)=>{const s=Math.abs(n).toFixed(d);return Number(s)===0?s:(n>0?'+':'−')+s};
+// 畫箭頭：太短時隱藏
+function arr(el,x1,y1,x2,y2){const L=Math.hypot(x2-x1,y2-y1);if(L<3){el.setAttribute('d','');return}
+ const u=(x2-x1)/L,w=(y2-y1)/L,h=Math.min(13,L*.7),bx=x2-u*h,by=y2-w*h;
+ el.setAttribute('d',`M${x1+w*2.5} ${y1-u*2.5}L${bx+w*2.5} ${by-u*2.5}L${bx+w*h*.54} ${by-u*h*.54}L${x2} ${y2}L${bx-w*h*.54} ${by+u*h*.54}L${bx-w*2.5} ${by+u*2.5}L${x1-w*2.5} ${y1+u*2.5}Z`)}
+// 彈簧：x1 到 x2，n 圈
+const spring=(x1,x2,y,n=11,h=9)=>{let d=`M${x1} ${y}L${x1+8} ${y}`;const w=(x2-x1-16)/n;for(let i=0;i<n;i++)d+=`L${x1+8+w*(i+.25)} ${y-h}L${x1+8+w*(i+.75)} ${y+h}`;return d+`L${x2-8} ${y}L${x2} ${y}`};
+const loop=fn=>{let on=false,last=0;const t=n=>{if(!on)return;const d=Math.max(0,Math.min(.05,(n-last)/1000));last=n;fn(d);requestAnimationFrame(t)};return{get on(){return on},set(p){if(p&&!on){on=true;last=performance.now();requestAnimationFrame(t)}else if(!p)on=false}}};
+const svgPos=(s,e)=>{const r=s.getBoundingClientRect(),v=s.viewBox.baseVal;return[(e.clientX-r.left)*v.width/r.width,(e.clientY-r.top)*v.height/r.height]};
+const press=(q,b)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('aria-pressed',e===b));
+// 頁面更新時保留操作狀態
+const hot=window.claude?.hot,keep=(get,set)=>{hot?.snapshot?.(get);const go=d=>set(d||{});if(hot?.ready)hot.ready(go);else go(hot?.data)};
+
+const K=2.307,X=x=>190+x*70,Q={e:-1,p:1};// F 以 10⁻⁸ N、x 以 10⁻¹⁰ m 為單位
+let x=1,q='e',seen=new Set,drag=false,pick=null,shown=0,anim=null;
+let D={n:0,a:[],st:false};const KEY='gsat115-16-v1';try{D={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const F=(x,c=q)=>Q[c]*K*Math.sign(x)/(x*x);
+$('tk').innerHTML=[-2,-1,1,2].map(i=>`<line x1="${X(i)}" x2="${X(i)}" y1="105" y2="115" stroke="#8fb0b5"/><text x="${X(i)}" y="132" text-anchor="middle">${i<0?'−'+-i:i}</text>`).join('');
+// 五個選項的示意圖
+function mini(k){const p=(s,m)=>{let d='';for(let i=0;i<=40;i++){const u=.13+i/40*.82,h=m==='l'?.88-.75*u:Math.min(1,.022/(u*u));d+=(i?'L':'M')+(75+s*u*70).toFixed(1)+' '+(50-h*42*(k==='E'?-1:'AD'.includes(k)?s:-s)).toFixed(1)}return d},m='CD'.includes(k)?'l':'q';
+ return`<line x1="4" x2="146" y1="50" y2="50" stroke="currentColor" opacity=".6"/><line x1="75" x2="75" y1="4" y2="96" stroke="currentColor" opacity=".6"/><path d="${p(-1,m)}${p(1,m)}" fill="none" stroke="#d18a00" stroke-width="3.5"/><text x="${'AD'.includes(k)?62:80}" y="14">F</text><text x="138" y="${'AD'.includes(k)?64:44}">x</text>`}
+const svg=k=>`<svg viewBox="0 0 150 100" role="img" aria-label="選項 ${k} 的圖形">${mini(k)}</svg>`;
+$('m2').innerHTML=mini('B');$('m1').innerHTML='<line x1="4" x2="146" y1="50" y2="50" stroke="currentColor" opacity=".6"/><line x1="75" x2="75" y1="4" y2="96" stroke="currentColor" opacity=".6"/><path d="M12 10L138 90" stroke="#d18a00" stroke-width="3.5"/><text x="80" y="14">F</text><text x="138" y="46">x</text>';
+const W={A:'方向相反了。右正左負代表力把電子推離原點，那是排斥。大小隨距離變化是對的。',B:'左正右負，力都指向原點；越靠近原點，力增加得越快。',C:'方向正確，但畫成直線。距離減半時力是 4 倍，不會是直線。',D:'方向相反，而且畫成直線，兩件事都不對。',E:'把「吸引力」當成「負」。電子在左側時力向右，F 應該是正的。'};
+$('wy').innerHTML='ACDE'.split('').map(k=>`<div class="why">${svg(k)}<p><b>${k}</b>　${W[k]}</p></div>`).join('');
+const T=[
+{x:1,q:'第 1 步・方向：電子在質子的右側，受力朝哪一邊？',o:['向左，朝向質子','向右，遠離質子'],c:0,y:'質子帶正電、電子帶負電，異性相吸，所以力向左。'},
+{x:-1,q:'第 2 步・正負：電子移到左側。F 朝 +x 為正，此時 F 是正還是負？',o:['正','負，因為是吸引力','負，因為 x 是負的'],c:0,y:'電子被拉向右邊的質子，力朝 +x，所以 F 是正的。',n:['','吸引或排斥不決定正負號，要看力實際朝哪個方向。','x 是負的只代表電子在左側。F 的正負要看力的方向。']},
+{x:2,q:'第 3 步・大小：電子從 x = 2 移到 x = 1，距離減半。力變成幾倍？',o:['2 倍','4 倍','1/2 倍','1/4 倍'],c:1,y:'力與距離平方成反比，距離變 1/2，力變 4 倍。看箭頭長度的變化。',n:['2 倍是反比的結果。靜電力是與距離「平方」成反比。','','距離變小，力應該變大。','距離變小，力應該變大。'],go:1},
+{x:2,q:'第 4 步・選圖：先拖曳電子走過左右兩側，觀察箭頭，再選出 F-x 圖。',o:'ABCDE'.split(''),c:1,g:1,y:'曲線已經畫出來了。'}];
+function panel(){
+ const n=D.n,t=T[n];$('bar').innerHTML=T.map((_,i)=>`<i class="${i<n||D.a[i]!=null?'on':''}"></i>`).join('');
+ if(!t){const e=T.map((s,i)=>D.a[i]!==s.c?i+1:0).filter(Boolean);
+  $('pn').innerHTML=`<p class="ask">自由探索</p><p>${e.length?`第 ${e.join('、')} 步第一次沒答對，回頭看下方對應的說明。`:'四步全部答對。'}</p><div class="nums"><div>位置 x<b id="ox"></b></div><div style="grid-column:span 2;color:#f0d48a">受力 F<b id="of"></b></div></div><p id="od" style="margin:8px 0;font-weight:700"></p><div class="row"><button data-q="e">電子 −</button><button data-q="p">正電子 +</button></div><div class="row">${[-2,-1,-.5,.5,1,2].map(v=>`<button data-x="${v}">${v<0?'−'+-v:v}</button>`).join('')}</div><p class="s" style="margin-top:8px">位置單位 10⁻¹⁰ m，力單位 10⁻⁸ N</p><div class="act"><button data-k="full" class="go">畫出完整曲線</button><button data-k="again">重做一次</button>${star()}</div>`;press('[data-q]',document.querySelector(`[data-q=${q}]`));return}
+ const a=D.a[n],dn=a!=null;
+ $('pn').innerHTML=`<p class="ask">${t.q}</p><div class="${t.g?'gs':''}">${t.o.map((o,i)=>`<button class="op ${dn?i===t.c?'r':i===a?'w':'':''}" data-o="${i}" aria-pressed="${!dn&&pick===i}" ${dn?'disabled':''}>${t.g?`${svg(o)}<b>${o}</b>`:o}</button>`).join('')}</div>${dn?`<div class="fb" role="status"><p><b>${a===t.c?'答對了。':t.g?`正確答案是 ${t.o[t.c]}。`:'再想一下。'}</b></p>${a!==t.c&&(t.g||t.n?.[a])?`<p>${t.g?W[t.o[a]]:t.n[a]}</p>`:''}<p>${t.g?(a===t.c?'':'B 的圖形：')+W.B+t.y:t.y}</p></div>`:''}<div class="act">${dn?`<button class="go" data-k="next">${n<3?'下一步':'自由探索'}</button>`:`<button class="go" data-k="save" ${pick==null?'disabled':''}>儲存答案</button>`}${n===3?star():''}</div>`}
+const star=()=>`<button data-k="star" aria-pressed="${D.st}">${D.st?'★ 已標記':'☆ 標記星號'}</button>`;
+function draw(){
+ const n=D.n,vis=n>=3||D.a[n]!=null,cur=n>3||(n===3&&D.a[3]!=null),f1=F(x),px=X(x);
+ S($('el'),{transform:`translate(${px} 110)`,'aria-valuenow':x.toFixed(2),'aria-valuetext':`x = ${x.toFixed(2)}`});S($('ec'),{fill:q==='e'?'#7cc4ff':'#ff9270'});$('es').textContent=q==='e'?'−':'+';S($('dn'),{x1:px,x2:px,visibility:cur?'visible':'hidden'});
+ if(vis){arr($('fa'),px,64,px+f1*14,64);$('fl').textContent='F';S($('fl'),{x:Math.max(14,Math.min(366,px+f1*7))})}else{$('fa').setAttribute('d','');$('fl').textContent='F 朝哪邊？';S($('fl'),{x:px})}
+ S($('dt'),{cx:px,cy:280-f1*9,visibility:cur?'visible':'hidden'});$('dg').textContent=n<3?'':'拖曳粒子';$('af').hidden=!(D.a[3]!=null||D.sk);$('sk').hidden=!$('af').hidden;$('hd').textContent=cur?'':'選完圖後才畫出曲線';
+ if(cur){let d='',on=false;for(let i=-50;i<=50;i++){const v=i/20;if(seen.has(i)&&Math.abs(v)>=.45){d+=(on?'L':'M')+X(v).toFixed(1)+' '+(280-F(v)*9).toFixed(1);on=true}else on=false}S($('tr'),{d})}else S($('tr'),{d:''});
+ if($('ox')){$('ox').textContent=f(x);$('of').textContent=f(f1);$('od').textContent=`在質子${x>0?'右':'左'}側，力向${f1>0?'右，F > 0':'左，F < 0'}`}
+ try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}
+}
+function move(v){const o=x;x=Math.max(-2.5,Math.min(2.5,v));if(Math.abs(x)<.45)x=.45*(Math.sign(v)||Math.sign(o));if(Math.sign(o)===Math.sign(x)){let a=Math.round(Math.min(o,x)*20),b=Math.round(Math.max(o,x)*20);for(;a<=b;a++)seen.add(a)}else seen.add(Math.round(x*20));draw()}
+const full=()=>{for(let i=-50;i<=50;i++)seen.add(i);draw()};
+const L=loop(d=>{if(anim==null)return L.set(false);const s=Math.sign(anim-x)*d*.8;if(Math.abs(anim-x)<=Math.abs(s)){move(anim);anim=null;L.set(false)}else move(x+s)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const G=b.dataset;
+ if(G.o!=null){pick=+G.o;panel()}if(G.x){anim=null;move(+G.x)}if(G.q){q=G.q;full();panel();draw()}
+ if(G.k==='save'){D.a[D.n]=pick;pick=null;const t=T[D.n];if(t.go){anim=t.go;L.set(true)}if(t.g)full();panel();draw()}
+ if(G.k==='next'){D.n++;anim=null;if(T[D.n])x=T[D.n].x;panel();draw()}
+ if(G.k==='again'){D={n:0,a:[],st:D.st};q='e';seen=new Set;x=1;pick=null;panel();draw()}
+ if(G.k==='star'){D.st=!D.st;panel();draw()}if(G.k==='full')full();if(G.k==='sk'){D.sk=true;draw()}});
+const el=$('el');el.onpointerdown=e=>{e.preventDefault();el.focus({preventScroll:true});if(D.n<3)return;anim=null;drag=true;el.setPointerCapture(e.pointerId)};
+el.onpointermove=e=>{if(drag)move((svgPos($('sc'),e)[0]-190)/70)};el.onpointerup=el.onpointercancel=()=>drag=false;
+el.onkeydown=e=>{const d={ArrowRight:.1,ArrowLeft:-.1}[e.key];if(!d||D.n<3)return;e.preventDefault();let v=x+d;if(Math.abs(v)<.45)v=.45*Math.sign(d);move(v)};
+const boot=()=>{if(T[D.n])x=D.n===2&&D.a[2]!=null?1:T[D.n].x;if(D.n>3||D.a[3]!=null)for(let i=-50;i<=50;i++)seen.add(i);panel();draw()};
+boot();keep(()=>D,d=>{if(d.a){D=d;boot()}});
+}</script>
+</body></html>
