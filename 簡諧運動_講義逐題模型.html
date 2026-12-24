@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>簡諧運動 講義逐題模型</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f24);--ink:light-dark(#10282e,#eaf3f2);--sub:light-dark(#4b6066,#a9bfc1);--line:light-dark(#cfd9da,#2c484f);--x:light-dark(#0b7a58,#6fe0b8);--v:light-dark(#1767b0,#7cc4ff);--a:light-dark(#bf3f1a,#ff9270);--hl:light-dark(#fbe7b8,#1a3f47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,42px);line-height:1.15}h2{font-size:24px;line-height:1.35;margin-bottom:14px}h3{font-size:18px;margin-bottom:4px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.s{color:var(--sub);font-size:15px}
+button,select,input{font:inherit;color:inherit}button,select{min-height:44px;border-radius:8px;cursor:pointer;padding:0 10px;background:none;border:1px solid var(--line)}
+button[aria-pressed=true]{background:#f0b94a;color:#1d1605;border-color:#f0b94a;font-weight:700}
+:focus-visible{outline:3px solid #f0b94a;outline-offset:2px}
+.x{color:var(--x)}.v{color:var(--v)}.a{color:var(--a)}
+.lab{color-scheme:dark;background:#12343b;color:#f3f8f6;--ink:#f3f8f6;--sub:#b5cccd;--line:#4a747d;--x:#6fe0b8;--v:#7cc4ff;--a:#ff9270}
+.lab .g{display:grid;gap:16px 36px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+@media(min-width:680px){.lab .g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+svg{display:block;width:100%;max-width:560px;margin:auto;user-select:none;-webkit-user-select:none}svg text{font-size:13px;fill:var(--sub)}svg .b{font-size:17px;font-weight:700;fill:currentColor}
+.dr{cursor:grab;touch-action:none}.dr:focus{outline:none}.dr:focus-visible .hit{stroke:#f0b94a;stroke-width:2}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>*{flex:1 1 auto}.go{background:#f0b94a;color:#1d1605;border:0;font-weight:700}
+.msg{font-size:18px;font-weight:700;line-height:1.5;min-height:54px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.nums b{display:block;font-size:clamp(18px,2.4vw,23px);line-height:1.3;font-variant-numeric:tabular-nums}
+.sl{display:grid;grid-template-columns:auto 1fr;margin-top:10px}.sl output{text-align:right;font-weight:700}.sl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#f0b94a}
+.c3{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.hl{background:var(--hl)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}details p{padding-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bar{position:sticky;top:0;z-index:2;background:#0c262c;color:#f3f8f6;color-scheme:dark;--line:#4a747d}.bar div{max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:6px max(2vw,10px)}.bar button{padding:0 12px;border:0}.bar button:last-child{justify-self:end}.bar button:first-child{justify-self:start}.bar button:disabled{opacity:.3}
+.lab{padding-top:22px}.lab h1{font-size:clamp(24px,4vw,32px)}.lab .tag{color:#f0d48a;font-weight:700;font-size:15px}.stem{margin-top:8px;max-width:760px;font-size:17px}
+.pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.pl button{border-radius:22px;padding:4px 14px;text-align:left;line-height:1.35;min-height:44px}
+.say{background:#1d4750;border-radius:8px;padding:12px 16px;margin:12px 0;min-height:76px}.say b{color:#f0d48a}
+.two{display:grid;gap:8px 40px;grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:6px}.ctl input{width:100%;height:44px;margin:0;accent-color:#f0b94a}.ctl button{padding:0 14px}
+.sl{margin-top:6px}.sl input{height:44px}.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.seg span{width:100%;font-size:15px;color:var(--sub)}.seg button{flex:1 1 auto}
+.op{display:block;width:100%;text-align:left;margin-bottom:8px;padding:8px 14px;line-height:1.45}.ops{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--w,300px)),1fr))}.ops .op{margin:0}
+.op.r{border:2px solid var(--x);color:var(--x);background:none;font-weight:700}.op.w{border:2px solid var(--a);color:var(--a);background:none;font-weight:700}button:disabled{cursor:default}.act button:disabled{opacity:.45}
+.ans{max-width:760px;margin:0 auto 34px}.ans h2{font-size:20px;margin-bottom:10px}.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.act button{padding:0 16px}.sol{background:var(--hl);border-radius:8px;padding:14px 18px;margin-top:12px}.sol p+p{margin-top:8px}
+.note{max-width:760px;margin:0 auto;font-size:15px;color:var(--sub)}
+.li{list-style:none;padding:0;margin:0 0 36px;display:grid;gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.li a{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;align-items:baseline}.li a:hover{color:var(--x)}.li b{font-size:15px}.li i{font-style:normal;color:#d18a00}
+#sv .hd{cursor:grab;touch-action:none}#sv .hd:focus{outline:none}#sv .hd:focus-visible{stroke:#f0b94a;stroke-width:2}
+</style></head><body>
+<main id="app"></main>
+<script>{
+// 小工具：以下函式都回傳 SVG 字串
+const $=i=>document.getElementById(i),P=Math.PI,sin=d=>Math.sin(d*P/180),cos=d=>Math.cos(d*P/180);
+const CX='#6fe0b8',CV='#7cc4ff',CA='#ff9270',CY='#f0b94a',CW='#e8efee',CG='#8fb0b5',CD='#5d858c';
+const f=(n,d=2)=>{const s=Math.abs(n).toFixed(d);return Number(s)===0?s:(n>0?'+':'−')+s},n1=x=>x.toFixed(1),n2=x=>x.toFixed(2);
+const tx=(x,y,s,a='',c='',b='')=>`<text x="${n1(x)}" y="${n1(y)}" ${a==='m'?'text-anchor="middle"':a==='e'?'text-anchor="end"':''} style="${c?'fill:'+c+';':''}${b?`font-weight:700;font-size:${b===1?15:b}px`:''}">${s}</text>`;
+const ln=(a,b,c,d,k=CG,w=2,da='')=>`<line x1="${n1(a)}" y1="${n1(b)}" x2="${n1(c)}" y2="${n1(d)}" stroke="${k}" stroke-width="${w}" ${da?`stroke-dasharray="${da}"`:''}/>`;
+const ci=(x,y,r,k,s='#0c262c',w=1.5)=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${k}" stroke="${s}" stroke-width="${w}"/>`;
+const bx=(x,y,w,h,k=CY,r=3)=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" rx="${r}" fill="${k}"/>`;
+function ar(x1,y1,x2,y2,k){const L=Math.hypot(x2-x1,y2-y1);if(L<3)return'';const u=(x2-x1)/L,w=(y2-y1)/L,h=Math.min(13,L*.7),X=x2-u*h,Y=y2-w*h,q=h*.54,p=(a,b)=>n1(a)+' '+n1(b);return`<path fill="${k}" d="M${p(x1+w*2.4,y1-u*2.4)}L${p(X+w*2.4,Y-u*2.4)}L${p(X+w*q,Y-u*q)}L${p(x2,y2)}L${p(X-w*q,Y+u*q)}L${p(X-w*2.4,Y+u*2.4)}L${p(x1-w*2.4,y1+u*2.4)}Z"/>`}
+function spr(x1,x2,y,n=10,h=8,k=CW){let d=`M${n1(x1)} ${y}l8 0`;const w=(x2-x1-16)/n;for(let i=0;i<n;i++)d+=`L${n1(x1+8+w*(i+.25))} ${n1(y-h)}L${n1(x1+8+w*(i+.75))} ${n1(y+h)}`;return`<path d="${d}L${n1(x2-8)} ${y}L${n1(x2)} ${y}" fill="none" stroke="${k}" stroke-width="2.2" stroke-linejoin="round"/>`}
+function sprv(x,y1,y2,n=10,h=8,k=CW){let d=`M${n1(x)} ${n1(y1)}l0 6`;const w=(y2-y1-12)/n;for(let i=0;i<n;i++)d+=`L${n1(x-h)} ${n1(y1+6+w*(i+.25))}L${n1(x+h)} ${n1(y1+6+w*(i+.75))}`;return`<path d="${d}L${n1(x)} ${n1(y2-6)}L${n1(x)} ${n1(y2)}" fill="none" stroke="${k}" stroke-width="2.2" stroke-linejoin="round"/>`}
+const crv=(fn,a,b,n,k,w=3,da='')=>{let d='';for(let i=0;i<=n;i++){const[x,y]=fn(a+(b-a)*i/n);d+=(i?'L':'M')+n1(x)+' '+n1(y)}return`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" ${da?`stroke-dasharray="${da}"`:''}/>`};
+// 量表：值與上限比較
+const gauge=(x,y,w,v,max,lim,lab,txt,over)=>{const W=u=>Math.min(1,u/max)*w;return tx(x,y-8,lab)+bx(x,y,w,16,'#1a444d')+bx(x,y,W(v),16,over?CA:CX)+(lim?ln(x+W(lim),y-5,x+W(lim),y+21,CY,3)+tx(x+W(lim),y+37,txt,'m',CY,1):'')};
+// 參考圓：c 圓心、r 半徑(px)、from 起始角、th 目前角
+function circ(o){const{cx,cy,r,from,th,vec,ya}=o,X=cx+r*cos(th),Y=cy-r*sin(th),sw=th-from,m=((sw%360)+360)%360;let h=ci(cx,cy,r,'#1a444d',CG,2)+ln(cx-r,cy,cx+r,cy,CD,1.5)+ln(cx,cy-r,cx,cy+r,CD,1.5);
+ if(sw>0){const a=[cx+r*cos(from),cy-r*sin(from)];if(m>.5&&m<359.5)h+=`<path d="M${cx} ${cy}L${n1(a[0])} ${n1(a[1])}A${n1(r)} ${n1(r)} 0 ${m>180?1:0} 0 ${n1(X)} ${n1(Y)}Z" fill="${CY}" opacity=".3"/>`;else if(sw>300)h+=ci(cx,cy,r,CY+'44',CY,2)}
+ h+=ln(cx,cy,X,Y,CW)+(o.v?ln(X,Y,cx+r+26,Y,'#f0d48a',2,'5 4'):ln(X,Y,X,ya,'#f0d48a',2,'5 4'));
+ const L=o.vl||62,V=vec==='v'?[-L*sin(th),-L*cos(th),CV]:vec==='a'?[-L*cos(th),L*sin(th),CA]:null;
+ if(V){h+=ar(X,Y,X+V[0],Y+V[1],V[2]);if(o.v)h+=ln(X+V[0],Y+V[1],X,Y+V[1],V[2],2,'4 3')+ar(X,Y,X,Y+V[1],V[2]);else h+=ln(X+V[0],Y+V[1],X+V[0],Y,V[2],2,'4 3')+ar(X,Y,X+V[0],Y,V[2])}
+ return{h:h+ci(X,Y,11,CY,'#7a4c0d'),X,Y,V}}
+// 工廠一：參考圓＋水平簡諧運動。R/T/ph 皆為函式或常數
+const val=(v,s)=>typeof v==='function'?v(s):v;
+function ref(o){const cx=o.block?212:190,cy=108,ya=o.block?262:246,g=s=>{const R=val(o.R,s),T=val(o.T,s),ph=val(o.ph??0,s);return{R,T,ph,w:2*P/T,r:94*R/(o.Rm||R),th:ph+360*s.t/T}};
+ return{H:o.H||(o.block?316:300),end:s=>val(o.T,s)*(o.laps||1),vis:o.vis||6,
+ D(s){const q=g(s),vec=val(o.vec??'x',s),c=circ({cx,cy,r:q.r,from:q.ph,th:q.th,vec,ya:o.block?ya-19:ya}),X=c.X,K=vec==='v'?CV:vec==='a'?CA:CX,off=o.off||0,u=o.u||'';let h=c.h;
+  h+=tx(6,20,'參考圓');const sw=360*s.t/q.T;h+=tx(374,20,`轉過 ${Math.round(sw)}°`,'e','#f0d48a',1);
+  if(o.block)h+=bx(8,ya-42,10,46,'#a8683a',0)+bx(8,ya,366,5,CG,0)+spr(18,X-17,ya-19)+bx(X-17,ya-36,34,36);else h+=bx(cx-q.r-14,ya-2,2*q.r+28,4,CG,0);
+  h+=ln(cx,cy+q.r,cx,ya+(o.block?5:8),CD,1.5,'4 4');
+  const lb=o.lab||((x,R)=>(x>0?'+':x<0?'−':'')+(x?(+Math.abs(x*R).toFixed(1)):'0')+' '+u),yt=ya+(o.block?24:26);for(const k of[-1,0,1])h+=tx(cx+k*q.r,yt,lb(k,q.R,s),'m');
+  for(const[x,t,k]of(o.marks?.(s,q)||[]))h+=ln(cx+x/q.R*q.r,ya-6,cx+x/q.R*q.r,ya+6,k||CY,3)+tx(cx+x/q.R*q.r,yt+17,t,'m',k||CY,1);
+  if(!o.block)h+=ci(X,ya,9,'#06181c','#f3f8f6',2);
+  const yv=o.block?ya-48:ya;if(vec==='x')h+=ar(cx,yv,X,yv,K);else if(c.V){h+=ar(X,yv,X+c.V[0],yv,K);if(Math.abs(c.V[0])>14)h+=(o.block?tx(X+c.V[0]+Math.sign(c.V[0])*10,yv+5,vec,'m',K,1):tx(X+c.V[0],yv-9,vec,'m',K,1))}
+  return h+(o.extra?.(s,{...q,X,Y:c.Y,cx,cy,ya})||'')},
+ h(s){const q=g(s);return[cx+q.r*cos(q.th),cy-q.r*sin(q.th)]},
+ m(s,x,y){const q=g(s),a=Math.atan2(cy-y,x-cx)*180/P;s.t=(((a-q.ph)%360+360)%360)/360*q.T},key:s=>val(o.T,s)/72,
+ R(s){const q=g(s),u=o.u||'',d=o.d??2,x=q.R*cos(q.th),v=-q.R*q.w*sin(q.th),a=-q.R*q.w**2*cos(q.th),vec=val(o.vec??'x',s);return[['時間 t',o.tf?o.tf(s.t,q):n2(s.t)+' s'],['位移 x',f(x,d)+' '+u,'x'],vec==='a'?['加速度 a',f(a,d)+` ${u}/s²`,'a']:['速度 v',f(v,d)+` ${u}/s`,'v']]}}}
+// 工廠二：函數圖＋水平軌道上的物體。fx/fv/fa 為時間函數
+function gr(o){const x0=46,w=318,yb=190,A=74;return{H:304,end:()=>o.tm,vis:o.vis||8,
+ D(s){const X=t=>x0+t/o.tm*w,Y=v=>yb-v/o.max*A,t=s.t,px=190+o.x(t)/o.R*120,hl=s.hl||'';let h=bx(56,46,268,4,CG,0)+ln(190,38,190,58,CD)+tx(190,76,'平衡點','m')+tx(70,76,'端點','m')+tx(310,76,'端點','m');
+  h+=ci(px,48,11,CY,'#7a4c0d');const v=o.v(t)/o.vm,a=o.a(t)/o.am;if(hl!=='a')h+=ar(px,26,px+v*56,26,CV)+(Math.abs(v)>.15?tx(px+v*56+Math.sign(v)*9,31,'v','m',CV,1):'');if(hl!=='v')h+=ar(px,10,px+a*56,10,CA)+(Math.abs(a)>.15?tx(px+a*56+Math.sign(a)*9,15,o.F&&hl==='F'?'F':'a','m',CA,1):'');
+  h+=ln(x0,yb,372,yb,CG)+ln(x0,yb-A-14,x0,yb+A+10,CG)+tx(x0+6,yb-A-8,o.yl,'','#f3f8f6',1)+tx(372,yb-6,'t','e','#f3f8f6',1);
+  for(const k of[1,-1])h+=ln(x0,Y(k*o.max),364,Y(k*o.max),CD,1,'4 4')+tx(x0-5,Y(k*o.max)+5,(k<0?'−':'')+o.max,'e');h+=tx(x0-5,yb+5,'0','e');
+  for(const[k,l]of o.tk)h+=ln(X(k),yb-3,X(k),yb+3)+tx(X(k),yb+A+27,l,'m');
+  h+=crv(u=>[X(u),Y(o.y(u))],0,o.tm,120,o.c||CX);
+  if(hl==='R')h+=ar(X(t)+16,yb,X(t)+16,Y(o.max),CY)+tx(X(t)+24,yb-A/2,o.Rt,'',CY,1);if(hl==='T')h+=ar(X(o.T0),Y(o.max)-6,X(o.T0+o.T),Y(o.max)-6,CY)+tx(X(o.T0+o.T/2),Y(o.max)+16,'一個週期','m',CY,1);
+  if(s.tan){const e=o.T/200,m=(Y(o.y(t+e))-Y(o.y(t-e)))/(X(e)-X(-e)),d=34/Math.hypot(1,m);h+=ln(X(t)-d,Y(o.y(t))-m*d,X(t)+d,Y(o.y(t))+m*d,CY,4)}
+  return h+ln(X(t),yb-A-4,X(t),yb+A+8,CD,1.5,'4 4')+ci(X(t),Y(o.y(t)),7,CY)},
+ h:s=>[x0+s.t/o.tm*w,yb-o.y(s.t)/o.max*A],m(s,x){s.t=Math.max(0,Math.min(o.tm,(x-x0)/w*o.tm))},key:()=>o.tm/80,
+ R:s=>[['時間 t',o.tf?o.tf(s.t):n2(s.t)+' s'],['速度 v',f(o.v(s.t),o.d??2)+' '+o.u+'/s','v'],['加速度 a',f(o.a(s.t),o.d??2)+' '+o.u+'/s²','a']]}}
+// 工廠三：兩個系統並排，同時放手比週期。side 描述：{k:'p'|'s'|'b', T, len, ms, amp, n}
+function side(x0,q,t){const c=x0+95,fr=t/q.T,ph=q.ph||0;let h=tx(c,18,q.n,'m','#f3f8f6',1);
+ if(q.k==='p'){const L=q.len,th=(q.amp||16)*Math.cos(2*P*fr),X=c+L*sin(th),Y=34+L*cos(th);h+=bx(c-34,28,68,6,'#a8683a',0)+ln(c,34,c,34+L+10,CD,1.5,'4 4')+ln(c,34,X,Y,CW)+ci(X,Y,q.ms||12,q.c||CY,'#7a4c0d')}
+ else if(q.k==='s'){const A=q.amp||34,X=c+22+A*Math.cos(2*P*fr),z=q.ms||26;h+=bx(x0+6,96,8,54,'#a8683a',0)+bx(x0+6,148,178,4,CG,0)+spr(x0+14,X-z/2,134,9,7,q.c2||CW)+bx(X-z/2,148-z,z,z,q.c||CV)+ln(c+22,92,c+22,158,CD,1.5,'4 4')}
+ else{const A=q.amp||18,Y=q.len+A*Math.cos(2*P*fr);h+=bx(c-40,28,80,6,'#a8683a',0)+sprv(c,34,Y-14,11,8)+ci(c,Y-8,q.ms*.62,q.c||CY,'#7a4c0d')+`<path d="M${c-q.ms*.7} ${n1(Y+q.ms*.6-6)}h${q.ms*1.4}v${q.ms*1.3}h${-q.ms*1.4}z" fill="${q.c||CY}"/>`+ln(c-46,q.len,c+46,q.len,CD,1.5,'4 4')}
+ const a=(fr%1)*360,Y=236,R=22;h+=ci(c-48,Y,R,'#1a444d',CG,2)+(a>1?`<path d="M${c-48} ${Y}L${c-48} ${Y-R}A${R} ${R} 0 ${a>180?1:0} 1 ${n1(c-48+R*sin(a))} ${n1(Y-R*cos(a))}Z" fill="${CY}"/>`:'');
+ return h+tx(c-16,Y-4,'完成 '+Math.floor(fr+1e-6)+' 次','','#f3f8f6',1)+tx(c-16,Y+16,q.tt)}
+function duo(o){return{H:272,end:s=>o.end?val(o.end,s):8,vis:o.vis||8,D(s){const[a,b]=o.s(s);return side(0,a,s.t)+side(190,b,s.t)+ln(190,8,190,262,CD,1.5)},R:o.R}}
+// 滑動模擬：地面 x=R cos wt，摩擦上限加速度 lim；回傳物體位置
+const memo={};function slide(R,w,lim,tm){const k=['s',R,w,lim,tm].join();if(memo[k])return memo[k];const n=3000,d=tm/n,z=[];let x=R,v=0,st=true;for(let i=0;i<=n;i++){const t=i*d,gx=R*Math.cos(w*t),gv=-R*w*Math.sin(w*t),ga=-R*w*w*Math.cos(w*t);if(st&&Math.abs(ga)>lim*(1+1e-9))st=false;if(st){x=gx+(z.off||0);v=gv}else{const rv=gv-v,s=Math.sign(rv)||Math.sign(ga),nv=v+s*lim*d;if((gv-nv)*rv<0&&Math.abs(ga)<=lim){st=true;z.off=x-gx;v=gv}else v=nv;x+=v*d}z.push(x)}return memo[k]=z}
+// 板上物體：板 y=R cos wt（向上為正），離板後自由落體；回傳物體高度與是否接觸
+function hop(R,w,g,tm){const k=['h',R,w,g,tm].join();if(memo[k])return memo[k];const n=4000,d=tm/n,z=[];let y=R,v=0,on=true;for(let i=0;i<=n;i++){const t=i*d,by=R*Math.cos(w*t),bv=-R*w*Math.sin(w*t),ba=-R*w*w*Math.cos(w*t);if(on){y=by;v=bv;if(ba<-g*(1+1e-6))on=false}else{v-=g*d;y+=v*d;if(y<=by){y=by;v=bv;on=true}}z.push([y,on])}return memo[k]=z}
+const M=[];const add=(...a)=>M.push(...a);
+
+// ===== 範例與類題 =====
+add(
+{id:'ex1',n:'範例 1',g:0,t:'從 x-t 圖讀出五個量',s:'x-t 圖在 +6 m 與 −6 m 之間來回，第 0 秒在最高點，第 8 秒回到最高點。求振幅、週期、角頻率、最大速度、最大加速度。',
+...gr({R:6,x:t=>6*Math.cos(P*t/4),v:t=>-1.5*P*Math.sin(P*t/4),a:t=>-.375*P*P*Math.cos(P*t/4),vm:1.5*P,am:.375*P*P,y:t=>6*Math.cos(P*t/4),max:6,tm:16,T:8,T0:0,yl:'x（m）',Rt:'R = 6 m',tk:[[4,'4'],[8,'8'],[12,'12'],[16,'16 s']],u:'m',vis:12}),
+go:'播放，看上方物體的位置如何變成下方的曲線。',
+K:[['最高到 6','從平衡點到端點的距離就是<b>振幅 R = 6 m</b>，不是 12 m。',{t:0,hl:'R'}],['第 0 秒與第 8 秒都在最高點','完成一次來回要 8 秒，<b>週期 T = 8 s</b>。角頻率 ω = 2π/T = π/4 rad/s。',{t:8,hl:'T'}],['最大速度','曲線<b>最陡</b>的地方速度最大，物體正通過平衡點。v = Rω = 6 × π/4。',{t:2,hl:'v',tan:1}],['最大加速度','物體在<b>端點</b>時加速度最大，此時曲線是平的，速度為 0。a = Rω²。',{t:4,hl:'a',tan:1}]],
+e:'<p>(1) R = 6 m　(2) T = 8 s　(3) ω = 2π/8 = π/4 rad/s</p><p>(4) v = Rω = 3π/2 ≈ 4.71 m/s　(5) a = Rω² = 3π²/8 ≈ 3.70 m/s²</p>'},
+{id:'ex1b',n:'範例 1 類題',g:0,t:'由 x-t 圖找最大回復力',s:'質量 10 kg 的質點，x-t 圖的最高點為 0.3 m，在 t = 0、π、2π 秒通過平衡點。哪個敘述正確？',P:{m:10},
+...gr({R:.3,x:t=>.3*Math.sin(t),v:t=>.3*Math.cos(t),a:t=>-.3*Math.sin(t),vm:.3,am:.3,y:t=>.3*Math.sin(t),max:.3,tm:3*P,T:2*P,T0:P/2,yl:'x（m）',Rt:'R = 0.3 m',tk:[[P,'π'],[2*P,'2π'],[3*P,'3π s']],u:'m',tf:t=>n2(t/P)+'π s',vis:10,F:1}),
+C:[{id:'m',l:'質量 m',a:2,b:20,s:1,u:'kg'}],
+R:s=>[['時間 t',n2(s.t/P)+'π s'],['加速度 a',f(-.3*Math.sin(s.t))+' m/s²','a'],['回復力 F = ma',f(-.3*s.m*Math.sin(s.t))+' N','a']],go:'橘色箭頭是加速度，回復力和它同方向。',
+K:[['0、π、2π 都通過平衡點','相鄰兩次通過平衡點只差<b>半個週期</b>，所以 T = 2π s，不是 π。ω = 1 rad/s，f = 1/(2π) Hz。',{t:2.5*P,hl:'T'}],['回復力的最大值','端點加速度最大：a = Rω² = 0.3 m/s²，F = 10 × 0.3 = <b>3 N</b>。',{t:P/2,hl:'F',m:10}],['通過平衡點時','此時加速度是 <b>0</b>，速率才是最大。',{t:P,hl:'v'}]],
+o:['回復力最大值為 3 N','振幅為 π m','頻率為 1/π Hz','通過平衡點時加速度為 0.3 m/s²','在平衡點時速率為 0'],c:[0],w:300,e:'<p>R = 0.3 m，T = 2π s，ω = 1 rad/s。最大回復力 F = mRω² = 10 × 0.3 × 1² = 3 N。</p><p>B 把時間當振幅；C 應為 1/(2π)；D、E 把平衡點和端點弄反了。</p>'},
+{id:'ex2',n:'範例 2',g:0,t:'由函數式求某位置的 v 與 a',s:'質點的位置函數為 x = 10 cos(πt/4)，單位 MKS。求振幅、週期，以及 x = 5 m 時速度和加速度的量值。',P:{vec:'v'},t0:.6,
+...ref({R:10,T:8,u:'m',vec:s=>s.vec,marks:()=>[[5,'5']]}),C:[{id:'vec',l:'箭頭顯示',o:[['速度','v'],['加速度','a'],['位移','x']]}],go:'拖曳圓上的金球。圓上的箭頭只有水平分量會傳給下方的影子。',
+K:[['cos 前面的 10','對照 x = R cos ωt，<b>R = 10 m</b>。',{t:0,vec:'x'}],['括號裡的 π/4','<b>ω = π/4 rad/s</b>，轉一圈 T = 2π/ω = 8 s。',{from:0,t:8,vec:'x'}],['x = 5 m 時的速度','5 = 10 cosθ，θ = <b>60°</b>。速度取水平分量：Rω sin60°。',{t:4/3,vec:'v'}],['x = 5 m 時的加速度','同一個位置，加速度的水平分量是 Rω² <b>cos60°</b>。',{t:4/3,vec:'a'}]],
+e:'<p>(1) R = 10 m　(2) T = 8 s</p><p>(3) v = 10 × (π/4) × (√3/2) = 5√3π/4 ≈ 6.80 m/s</p><p>(4) a = 10 × (π/4)² × (1/2) = 5π²/16 ≈ 3.08 m/s²</p>'},
+{id:'ex2b',n:'範例 2 類題',g:0,t:'第 7 秒的速度',s:'質點的位置函數為 x = 30 cos(πt/6)，單位 cm、s。求 t = 7 s 時的速度量值。',P:{vec:'v'},
+...ref({R:30,T:12,u:'cm',vec:s=>s.vec,d:1}),C:[{id:'vec',l:'箭頭顯示',o:[['速度','v'],['加速度','a'],['位移','x']]}],go:'拖動時間到第 7 秒，看金球轉到哪裡。',
+K:[['30 與 π/6','R = 30 cm，ω = π/6 rad/s，T = 12 s，每秒轉 <b>30°</b>。',{t:1}],['t = 7 s','轉了 7 × 30° = <b>210°</b>，影子在左側，正往右走。',{from:0,t:7,vec:'v'}],['速度量值','金球速率 Rω = 5π cm/s，水平分量是 5π × sin30° = <b>5π/2</b>。',{t:7,vec:'v'}]],
+o:['5π','10π','5π/2','5√3π/2','10√3π/3'],c:[2],e:'<p>|v| = 30 × (π/6) × |sin210°| = 5π × 1/2 = 5π/2 ≈ 7.85 cm/s。</p><p>選 D 的同學，多半把 sin 和 cos 用反了，那是求加速度時的分量。</p>'});
+// 地面搖晃場景：R 振幅(m)、w、lim 上限加速度；obj 'house' 建築、'box' 可滑動物體、'fix' 固定物體
+function quake(o){const X=x=>190+x/o.Rm*120;return{H:270,vis:o.vis||6,end:s=>o.laps*2*P/val(o.w,s),
+ D(s){const R=val(o.R,s),w=val(o.w,s),x=R*Math.cos(w*s.t),a=-R*w*w*Math.cos(w*s.t),am=R*w*w,L=o.lim?val(o.lim,s):0,over=L&&am>L*(1+1e-6),gx=X(x)-190;let ox=X(x),h='';
+  if(o.obj==='box'){const z=slide(R,w,L,o.laps*2*P/w),i=Math.min(z.length-1,Math.round(s.t/(o.laps*2*P/w)*(z.length-1)));ox=X(z[i])}
+  h+=ln(190,24,190,172,CD,1.5,'4 4')+tx(190,17,'平衡點','m');
+  h+=`<path d="M${n1(gx-150)} 150H${n1(gx+530)}V172H${n1(gx-150)}z" fill="#8a6a45"/>`+[-2,-1,0,1,2,3,4,5,6,7,8,9].map(i=>ln(gx+i*52-20,150,gx+i*52-32,172,'#5f4730',2)).join('');
+  if(o.obj==='house')h+=bx(ox-26,82,52,68,over&&Math.abs(a)>L?CA:CY)+`<path d="M${n1(ox-34)} 84L${n1(ox)} 58L${n1(ox+34)} 84z" fill="#c98f4f"/>`+[-14,6].map(d=>bx(ox+d,96,9,12,'#12343b',1)+bx(ox+d,120,9,12,'#12343b',1)).join('')+(over?`<path d="M${n1(ox-8)} 84l8 16l-10 14l12 16l-6 20" fill="none" stroke="#0c262c" stroke-width="3"/>`:'');
+  else h+=bx(ox-20,114,40,36,over?CA:CY)+(o.obj==='fix'?bx(ox-26,144,8,10,CG,1)+bx(ox+18,144,8,10,CG,1):'');
+  const y=o.obj==='house'?46:96;h+=ar(ox,y,ox+Math.max(-1,Math.min(1,a/(o.am||am)))*70,y,CA)+(Math.abs(a/(o.am||am))>.12?tx(ox+Math.max(-1,Math.min(1,a/(o.am||am)))*70+Math.sign(a)*9,y+5,'a','m',CA,1):'');
+  const k=R/o.Rm*120;h+=ln(190-k,180,190+k,180,CX,3)+tx(190-k,196,'端點','m')+tx(190+k,196,'端點','m');
+  h+=L?gauge(30,218,300,Math.abs(a),o.gm,L,'目前加速度',o.lt,Math.abs(a)>L*(1+1e-6)):'';return h},
+ h(s){const R=val(o.R,s);return[X(R*Math.cos(val(o.w,s)*s.t)),130]},m(s,x){const R=val(o.R,s),w=val(o.w,s);s.t=Math.acos(Math.max(-1,Math.min(1,(x-190)/120*o.Rm/R)))/w},key:s=>2*P/val(o.w,s)/60,
+ R(s){const R=val(o.R,s),w=val(o.w,s),x=R*Math.cos(w*s.t);return[['位移 x',f(x*100,1)+' cm','x'],['加速度 a',f(-w*w*x)+' m/s²','a'],['最大加速度',n2(R*w*w)+' m/s²','a']]}}}
+add(
+{id:'ex3',n:'範例 3',g:0,t:'地震多大，房子撐不住',s:'建築物最多能承受 0.32g 的水平加速度（g = 9.8 m/s²）。地震以角頻率 5.6 rad/s 作水平簡諧運動，最大能承受多大的振幅？',P:{R:5,w:5.6},
+...quake({R:s=>s.R/100,w:s=>s.w,Rm:.17,am:6,lim:3.136,gm:5,lt:'上限 0.32g',obj:'house',laps:2}),C:[{id:'R',l:'地震振幅 R',a:2,b:16,s:.5,u:'cm'},{id:'w',l:'角頻率 ω',a:3,b:8,s:.1,u:'rad/s'}],
+M:s=>{const a=s.R/100*s.w**2;return Math.abs(a-3.136)<.004?'剛好到達上限：這就是能承受的最大振幅。':a>3.136?'<b>超過上限</b>，建築物受損。把振幅調小。':'還在安全範圍。慢慢加大振幅，找出剛好到達上限的值。'},
+K:[['最多承受 0.32g','上限 = 0.32 × 9.8 = <b>3.136 m/s²</b>，就是量表上的黃線。',{t:0}],['角頻率 5.6','這是地震的 ω。ω 固定，振幅越大，加速度越大。',{w:5.6}],['哪裡最危險','簡諧運動在<b>端點</b>加速度最大：a = Rω²。所以只要端點不超過上限就安全。',{t:0}],['最大振幅','R = 3.136 / 5.6² = 0.1 m = <b>10 cm</b>。',{R:10,w:5.6,t:0}]],
+e:'<p>端點加速度最大，令 Rω² = 0.32g：R = 0.32 × 9.8 / 5.6² = 0.1 m = 10 cm。</p>'},
+{id:'ex3b',n:'範例 3 類題',g:0,t:'地面搖晃時的最大加速度',s:'地面作水平簡諧運動，振幅 0.1 m、週期 π 秒。固定在地面的物體，最大加速度是多少？',P:{R:10,T:3.14},
+...quake({R:s=>s.R/100,w:s=>2*P/(Math.abs(s.T-3.14)<.005?P:s.T),Rm:.17,am:1,obj:'fix',laps:2}),C:[{id:'R',l:'振幅 R',a:2,b:16,s:1,u:'cm'},{id:'T',l:'週期 T',a:1.5,b:6,s:.02,f:v=>Math.abs(v-3.14)<.005?'π s（3.14）':n2(v)+' s'}],
+go:'物體固定在地面上，地面怎麼動，物體就怎麼動。',K:[['固定於地面','物體跟著地面一起動，所以<b>物體的運動就是地面的運動</b>。',{}],['週期 π 秒','ω = 2π / π = <b>2 rad/s</b>。',{T:3.14}],['最大加速度','在端點：a = Rω² = 0.1 × 2² = <b>0.4 m/s²</b>。',{R:10,T:3.14,t:0}],['如果週期減半','ω 變 2 倍，加速度變 <b>4 倍</b>。搖得越快，破壞力增加得越多。',{T:1.58,t:0}]],
+e:'<p>a = Rω² = 4π²R / T² = 4π² × 0.1 / π² = 0.4 m/s²。</p>'},
+{id:'ex4',n:'範例 4',g:0,t:'拉長 10 cm 後放手',s:'k = 100 N/m 的彈簧接 1 kg 物體，向右拉 10 cm 後放手，桌面光滑。求振幅、週期、自端點向左移動 5 cm 的最短時間，以及振幅變大時週期會不會改變。',P:{R:10,k:100,m:1},
+...ref({R:s=>s.R,Rm:16,T:s=>2*P*Math.sqrt(s.m/s.k),u:'cm',block:1,vec:'v',d:1,marks:s=>s.R===10?[[5,'5']]:[]}),C:[{id:'R',l:'拉長距離',a:5,b:16,s:1,u:'cm'},{id:'k',l:'力常數 k',a:25,b:200,s:25,u:'N/m'},{id:'m',l:'質量 m',a:.5,b:4,s:.5,u:'kg'}],
+R(s){const w=Math.sqrt(s.k/s.m);return[['時間 t',s.t.toFixed(3)+' s'],['位移 x',f(s.R*Math.cos(w*s.t),1)+' cm','x'],['週期 T',(2*P/w).toFixed(3)+' s']]},go:'播放是慢動作。實際一次來回只要 0.63 秒。',
+K:[['拉 10 cm 後放手','放手瞬間速度為 0，所以放手點就是<b>端點</b>，R = 10 cm。',{t:0,R:10}],['完成一次來回','T = 2π√(m/k) = 2π√(1/100) = <b>π/5 s</b>。',{from:0,t:.6283,R:10,k:100,m:1}],['自端點向左移動 5 cm','走到 x = +5，參考圓轉 <b>60°</b>，時間是 T/6 = π/30 s。',{from:0,t:.10472,R:10,k:100,m:1}],['僅將振幅變大','圓變大了，但轉一圈的時間<b>沒有變</b>。',{R:16,t:0}]],
+e:'<p>(1) 10 cm　(2) T = 2π√(1/100) = π/5 ≈ 0.628 s</p><p>(3) 端點到 x = 5 cm 轉 60°，t = T/6 = π/30 ≈ 0.105 s</p><p>(4) 不改變。T 只和 m、k 有關。</p>'},
+{id:'ex4b',n:'範例 4 類題',g:0,t:'由 A 點到 B 點要多久',s:'物體接在力常數 k 的彈簧上，質量 m，振幅 R。A 點在平衡點左側 4R/5，B 點在右側 3R/5。由 A 到 B 至少需要多久？',
+...ref({R:1,T:1,ph:216.87,u:'R',block:1,vec:'x',lab:x=>x>0?'+R':x<0?'−R':'0',marks:()=>[[-.8,'A',CA],[.6,'B',CX]]}),
+R:s=>[['時間 t',s.t.toFixed(3)+' T'],['位移 x',f(Math.cos((216.87+360*s.t)*P/180))+' R','x'],['轉過角度',Math.round(360*s.t)+'°']],go:'物體從 A 點開始向右走。',
+K:[['A 點：左側 4R/5','參考圓上離左端點 <b>37°</b>（cos37° = 4/5）。',{t:0}],['B 點：右側 3R/5','參考圓上離右端點 <b>53°</b>（cos53° = 3/5）。',{t:.25}],['至少','有很多種走法會經過 B，選<b>直接往右、不折返</b>的那一趟。',{from:0,t:.25}],['轉過幾度','180° − 37° − 53° = <b>90°</b>，剛好 1/4 圈。',{t:.25}]],
+e:'<p>轉過 90°，t = T/4 = (1/4) × 2π√(m/k) = (π/2)√(m/k)。</p><p>不必把 A、B 的角度分別算出時間，直接看總共轉多少。</p>'},
+{id:'ex5',n:'範例 5',g:0,tag:'104 指考・得分率 63%',t:'改變哪個條件，週期會變長？',s:'比較小角度單擺與彈簧振子，忽略空氣阻力與摩擦。每次只改變一個條件，哪些會讓週期變長？',P:{q:0},
+...duo({end:8,vis:8,s(s){const p={k:'p',T:2,len:100,ms:11,n:'原來'},r={k:'s',T:2,n:'原來'},q=s.q,S=Math.SQRT2;return[[p,{...p,n:'擺長 2 倍',len:150,T:2*S}],[p,{...p,n:'質量 2 倍',ms:16}],[r,{...r,n:'振幅 2 倍',amp:58}],[r,{...r,n:'力常數 2 倍',T:2/S,c2:CA}],[r,{...r,n:'物體質量 2 倍',ms:37,T:2*S}]][q].map(x=>({...x,tt:'T = '+n2(x.T)+' s'}))}}),
+C:[{id:'q',z:1,l:'右邊這一組改變什麼？',o:[['A 擺長',0],['B 擺錘質量',1],['C 彈簧振幅',2],['D 力常數',3],['E 物體質量',4]]}],go:'選一個條件，按播放。兩邊同時放手，看誰先完成一次。',
+K:[['細繩變長','繩長變 2 倍，右邊<b>比較慢</b>，T 變 √2 倍。',{q:0,from:0,t:8}],['擺錘質量變大','兩邊<b>完全同步</b>。重的擺錘受力大，但也比較難加速，剛好抵銷。',{q:1,from:0,t:8}],['彈簧振幅變大','路比較長，但跑得也比較快，<b>同時</b>回來。',{q:2,from:0,t:8}],['力常數變大','彈簧較硬，拉回來的力較大，右邊<b>比較快</b>。',{q:3,from:0,t:8}]],
+o:['單擺的繩長變長','單擺的擺錘質量變大','彈簧的振幅變大','彈簧的力常數變大','彈簧上的物體質量變大'],c:[0,4],w:260,e:'<p>單擺 T = 2π√(L/g)：L 變大，T 變長；與質量無關。</p><p>彈簧 T = 2π√(m/k)：m 變大，T 變長；k 變大，T 變短；與振幅無關。</p>'},
+{id:'ex5b',n:'範例 5 類題',g:0,tag:'110 指考・答對率 68%',t:'兩種計時器搬到別的星球',s:'甲計時器用單擺，乙計時器用水平彈簧。搬到重力加速度為地球 4 倍的星球，兩者的週期如何改變？',P:{g:1},
+...duo({end:8,s(s){const T=2/Math.sqrt(s.g);return[{k:'p',T,len:120,n:'甲：單擺',tt:'T = '+n2(T)+' s'},{k:'s',T:2,n:'乙：彈簧',tt:'T = 2.00 s'}]}}),C:[{id:'g',z:1,l:'所在位置',o:[['地球',1],['重力 4 倍的星球',4],['月球（1/6）',1/6]]}],go:'先在地球播放，再換星球比較。',
+K:[['在地球','兩個計時器一起走。',{g:1,from:0,t:8}],['重力變 4 倍','單擺靠重力拉回來，重力變大就擺得快，週期變 <b>1/2</b>。',{g:4,from:0,t:8}],['乙用水平彈簧','彈簧靠<b>彈力</b>拉回來，換星球不影響，週期不變。',{g:4,from:0,t:8}]],
+o:['兩者都變為 4 倍','兩者都變為 1/2','甲變 2 倍，乙不變','甲變 1/2，乙不變','兩者都不變'],c:[3],w:220,e:'<p>甲：T ∝ 1/√g，g 變 4 倍，T 變 1/2。乙：T = 2π√(m/k)，沒有 g，不變。</p>'});
+// ===== 單元練習 1–8 =====
+add(
+{id:'q1',n:'第 1 題',g:1,t:'力和速度的方向一定相反嗎？',s:'是非題：簡諧運動的物體必受力，而且這個力和速度的方向相反。',t0:.12,
+...ref({R:1,T:1,u:'R',block:1,vec:'none',lab:x=>x>0?'端點':x<0?'端點':'平衡點',extra(s,g){const c=cos(g.th),v=-sin(g.th),y=g.ya-48;return ar(g.X,y,g.X-c*56,y,CA)+(Math.abs(c)>.15?tx(g.X-c*56-Math.sign(c)*9,y+5,'F','m',CA,1):'')+ar(g.X,y-20,g.X+v*56,y-20,CV)+(Math.abs(v)>.15?tx(g.X+v*56+Math.sign(v)*9,y-15,'v','m',CV,1):'')}}),
+R(s){const c=Math.cos(2*P*s.t),v=-Math.sin(2*P*s.t);return[['力的方向',Math.abs(c)<.02?'0':c>0?'向左':'向右','a'],['速度方向',Math.abs(v)<.02?'0':v>0?'向右':'向左','v'],['比較',Math.abs(c*v)<.02?'有一個為 0':c*v<0?'同方向':'反方向']]},
+M:s=>{const q=Math.cos(2*P*s.t)*Math.sin(2*P*s.t);return Math.abs(q)<.02?'拖曳金球，比較兩個箭頭的方向。':q>0?'正<b>靠近</b>平衡點：力和速度<b>同方向</b>，越來越快。':'正<b>離開</b>平衡點：力和速度<b>反方向</b>，越來越慢。'},
+K:[['靠近平衡點時','力和速度<b>同方向</b>，物體加速。',{t:.12}],['離開平衡點時','力和速度<b>反方向</b>，物體減速。',{t:.38}],['力和什麼一定相反','力永遠指向平衡點，所以一定和<b>位移</b>相反。',{t:.6}]],
+o:['○','×'],c:[1],w:90,e:'<p>力一定和「位移」相反，和速度則有時同向、有時反向。</p><p>另外，通過平衡點的瞬間，合力是 0。</p>'},
+{id:'q2',n:'第 2 題',g:1,t:'三個物理量都是投影',s:'是非題：簡諧運動的力學物理量，可以看成等速圓周運動的投影。',P:{vec:'x'},t0:.13,
+...ref({R:1,T:1,u:'R',vec:s=>s.vec,lab:x=>x>0?'+R':x<0?'−R':'0'}),R:null,C:[{id:'vec',l:'看哪一個量',o:[['位移','x'],['速度','v'],['加速度','a']]}],go:'切換三個量，看圓上的箭頭如何投影到下方的影子。',
+K:[['位移','半徑的水平分量，就是影子的<b>位移</b>。',{vec:'x',t:.13}],['速度','切線速度的水平分量，就是影子的<b>速度</b>。',{vec:'v',t:.13}],['加速度','向心加速度的水平分量，就是影子的<b>加速度</b>。',{vec:'a',t:.13}]],
+o:['○','×'],c:[0],w:90,e:'<p>位移、速度、加速度都能由參考圓投影得到。</p>'},
+{id:'q3',n:'第 3 題',g:1,t:'平衡點的速率等於參考圓的速率？',s:'是非題：簡諧運動在平衡點的速率，等於參考圓的速率。',t0:.08,
+...ref({R:1,T:1,u:'R',vec:'v',lab:x=>x>0?'端點':x<0?'端點':'平衡點'}),R:s=>[['參考圓速率','1.00 v'],['影子速率',n2(Math.abs(Math.sin(2*P*s.t)))+' v','v'],['轉過角度',Math.round(360*s.t)+'°']],go:'拖曳金球，找出兩個速率相等的位置。',
+K:[['在平衡點','切線速度<b>完全水平</b>，全部傳給影子，兩者相等。',{t:.25}],['在其他位置','切線速度是斜的，只有水平分量傳給影子，所以影子<b>比較慢</b>。',{t:.1}],['在端點','切線速度完全鉛直，影子速率為 <b>0</b>。',{t:0}]],
+o:['○','×'],c:[0],w:90,e:'<p>平衡點對應圓的最高點與最低點，切線速度水平，所以影子速率 = 參考圓速率 Rω。</p>'},
+{id:'q4',n:'第 4 題',g:1,t:'單擺擺得越大，週期越長？',s:'是非題：單擺的擺幅越大，擺動的週期也越大。（課本討論的是小角度）',P:{q:5},
+...duo({end:20,vis:16,s(s){const a=s.q*P/180,T=2*(1+a*a/16+11*a**4/3072);return[{k:'p',T:2,len:140,amp:2,n:'擺角 2°',tt:'T = 2.000 s'},{k:'p',T,len:140,amp:s.q,n:'擺角 '+s.q+'°',tt:'T = '+T.toFixed(3)+' s'}]}}),C:[{id:'q',l:'右邊的擺角',a:2,b:60,s:1,u:'°'}],
+M:s=>s.q<=5?'小角度內，兩邊的週期<b>幾乎完全相同</b>。':s.q<=20?'差距仍小於 1%，肉眼很難看出來。':'角度很大時，右邊真的會慢一點。這時單擺已經<b>不是簡諧運動</b>，公式不適用。',
+K:[['小角度（5° 內）','擺幅從 2° 變 5°，路程變長、速度也變快，週期<b>不變</b>。',{q:5,from:0,t:20}],['超出小角度','拉到 60°，週期會多約 7%。高中題目都假設小角度，不考慮這個差異。',{q:60,from:0,t:20}]],
+o:['○','×'],c:[1],w:90,e:'<p>小角度時 T = 2π√(L/g)，只和擺長、重力加速度有關，與擺幅無關。</p>',note:'右邊的週期依大角度修正公式計算，超過 5° 時會略長於 2 秒。'},
+{id:'q5',n:'第 5 題',g:1,t:'單擺走圓弧，算簡諧運動嗎？',s:'是非題：單擺作圓弧運動，所以簡諧運動可以不是直線運動。',P:{q:45},still:1,H:270,
+D(s){const L=190,c=190,y=26,q=s.q;let h=bx(c-40,20,80,6,'#a8683a',0);const p=a=>[c+L*sin(a),y+L*cos(a)];h+=crv(p,-q,q,40,CY,3)+ln(...p(-q),...p(q),CX,3,'6 4');for(const a of[-q,0,q])h+=ln(c,y,...p(a),a?CD:CW,a?1.5:2)+ci(...p(a),a?8:11,CY,'#7a4c0d');const[X,Y]=p(q);h+=ln(X,Y,X,y+L,CA,2)+(q>12?tx(X-6,(Y+y+L)/2+5,'高低差','e',CA,1):'');return h+tx(c,252,'黃線：實際圓弧　綠虛線：直線','m')},
+C:[{id:'q',l:'最大擺角',a:3,b:60,s:1,u:'°'}],R:s=>[['水平位移',n1(100*sin(s.q))+' %L','x'],['高低差',n1(100*(1-cos(s.q)))+' %L','a'],['兩者的比',n1(100*Math.tan(s.q*P/360))+' %']],
+M:s=>s.q<=5?'圓弧和直線<b>幾乎重疊</b>，所以可以當成直線的簡諧運動。':'圓弧明顯偏離直線。把擺角調到 5° 以下看看。',
+K:[['擺角很大','圓弧和直線差很多，<b>不能</b>當成簡諧運動。',{q:45}],['小角度（5°）','高低差只有水平位移的 4%，擺錘<b>近似</b>走直線。',{q:5}]],
+o:['○','×'],c:[1],w:90,e:'<p>簡諧運動必為直線運動。單擺是因為小角度時幾乎走直線，才「近似」看成簡諧運動。</p>'},
+{id:'q6',n:'第 6 題',g:1,t:'比較等速圓周運動與簡諧運動',s:'哪些關於等速圓周運動與簡諧運動的敘述正確？',P:{vec:'v'},t0:.1,
+...ref({R:1,T:1,u:'R',vec:s=>s.vec,lab:x=>x>0?'端點':x<0?'端點':'平衡點'}),C:[{id:'vec',l:'箭頭顯示',o:[['速度','v'],['加速度','a']]}],
+R:s=>[['圓上：大小','不變'],['影子：'+(s.vec==='v'?'速度':'加速度'),n2(Math.abs(s.vec==='v'?Math.sin(2*P*s.t):Math.cos(2*P*s.t)))+(s.vec==='v'?' v':' a'),s.vec],['圓上：方向','一直改變']],go:'播放，同時觀察圓上的金球和下方的影子。',
+K:[['圓周運動是等速嗎','速率不變，但<b>方向一直改變</b>，所以是變速度運動。',{vec:'v',from:0,t:.4}],['等角速','每秒轉過的角度固定，所以是<b>等角速</b>。',{vec:'v',from:0,t:.5}],['切向加速度','加速度永遠指向圓心，沒有切線方向的分量，<b>切向加速度為 0</b>。',{vec:'a',t:.1}],['簡諧運動的加速度','影子的加速度大小一直在變，是<b>變加速</b>運動。',{vec:'a',from:0,t:.5}],['簡諧運動的速度','影子離開平衡點時，速度就<b>不指向</b>平衡點。',{vec:'v',t:.35}]],
+o:['等速圓周運動是等速度運動','等速圓周運動是等角速運動','等速圓周運動的切向加速度為 0','簡諧運動是變加速運動','簡諧運動的速度必指向平衡點'],c:[1,2,3],w:260,e:'<p>A：方向改變，是變速度。E：永遠指向平衡點的是<b>加速度</b>，不是速度。</p>'},
+{id:'q7',n:'第 7 題',g:1,t:'力、速度、位移誰大誰小？',s:'哪些關於簡諧運動的敘述正確？',t0:.08,
+...ref({R:1,T:1,u:'R',H:392,block:1,vec:'x',lab:x=>x>0?'端點':x<0?'端點':'平衡點',extra(s,g){const v=[['位移 |x| / R',Math.abs(cos(g.th)),CX],['速率 |v| / v最大',Math.abs(sin(g.th)),CV],['淨力 |F| / F最大',Math.abs(cos(g.th)),CA]];return v.map(([l,a,k],i)=>tx(6,g.ya+54+i*26,l)+bx(140,g.ya+42+i*26,180,14,'#1a444d')+bx(140,g.ya+42+i*26,a*180,14,k)+tx(374,g.ya+54+i*26,n2(a),'e','#f3f8f6',1)).join('')}}),R:null,go:'拖曳金球，比較三條長條的變化。',
+K:[['淨力最大時','在端點，此時速率為 <b>0</b>。',{t:0}],['加速度與位移','兩條長條永遠<b>一樣長</b>，所以是正比，不是反比。',{t:.12}],['速度最大時','在平衡點，此時位移為 <b>0</b>。',{t:.25}],['位移是振幅的一半','速率是最大值的 <b>0.87（√3/2）</b> 倍。',{t:1/6}],['加速度是最大值的一半','位移也是振幅的<b>一半</b>。',{t:1/6}]],
+o:['淨力最大時，速度量值最小','加速度與位移的量值成反比','速度量值最大時，位移量值也最大','位移為振幅一半時，速率為最大速率的 √3/2 倍','加速度為最大值一半時，位移為振幅的一半'],c:[0,3,4],w:280,e:'<p>F 和 a 都與 x 成正比，同大同小；v 則相反，x 最大時 v 為 0，x 為 0 時 v 最大。</p>'},
+{id:'q8',n:'第 8 題',g:1,t:'x、v、a 的比例關係',s:'填空：(1) x = R/2；(2) v = (3/5)v最大；(3) a = (3/5)a最大。分別求另外兩個量的比例。',t0:1/6,
+...ref({R:1,T:1,u:'R',H:392,vec:'x',lab:x=>x>0?'+R':x<0?'−R':'0',extra(s,g){const v=[['|x| / R',Math.abs(cos(g.th)),CX],['|v| / v最大',Math.abs(sin(g.th)),CV],['|a| / a最大',Math.abs(cos(g.th)),CA]];return v.map(([l,a,k],i)=>tx(6,g.ya+64+i*26,l)+bx(120,g.ya+52+i*26,200,14,'#1a444d')+bx(120,g.ya+52+i*26,a*200,14,k)+tx(374,g.ya+64+i*26,n2(a),'e','#f3f8f6',1)).join('')}}),
+R:s=>{const d=Math.round(360*s.t);return[['轉過角度',d+'°'],['x 與 a 用','cos','x'],['v 用','sin','v']]},go:'拖曳金球，讓其中一條等於題目給的比例，再讀另外兩條。',
+K:[['x = R/2','cosθ = 1/2，θ = <b>60°</b>。v 是 √3/2 ≈ 0.87，a 是 1/2。',{t:1/6}],['v = 3/5 v最大','sinθ = 3/5，θ = <b>37°</b>。x 和 a 都是 4/5。',{t:36.87/360}],['a = 3/5 a最大','cosθ = 3/5，θ = <b>53°</b>。x 是 3/5，v 是 4/5。',{t:53.13/360}]],
+e:'<p>(1) v = (√3/2)v最大，a = (1/2)a最大</p><p>(2) x = (4/5)R，a = (4/5)a最大</p><p>(3) x = (3/5)R，v = (4/5)v最大</p><p>記法：x 和 a 的比例永遠相同，而且 (x/R)² + (v/v最大)² = 1。</p>'});
+
+// ===== 單元練習 9–27 =====
+const EQ=x=>x>0?'端點':x<0?'端點':'平衡點';
+add(
+{id:'q9',n:'第 9 題',g:2,t:'由振幅和最大速率求最大加速度',s:'質點作簡諧運動，振幅 2 m，最大速率 10 m/s。求最大加速度。',P:{w:3,vec:'v'},t0:.1,
+...ref({R:2,T:s=>2*P/s.w,u:'m',vec:s=>s.vec,vl:62}),C:[{id:'w',l:'角頻率 ω',a:1,b:8,s:.5,u:'rad/s'},{id:'vec',l:'箭頭顯示',o:[['速度','v'],['加速度','a']]}],R:s=>[['振幅 R','2 m','x'],['最大速率 Rω',n1(2*s.w)+' m/s','v'],['最大加速度 Rω²',n1(2*s.w*s.w)+' m/s²','a']],
+M:s=>s.w===5?'最大速率剛好是 10 m/s，符合題目。再看最大加速度是多少。':'調整 ω，讓最大速率變成題目說的 <b>10 m/s</b>。',
+K:[['振幅 2 m','圓的半徑 R = 2 m。',{t:0}],['最大速率 10 m/s','在平衡點。Rω = 10，所以 ω = <b>5 rad/s</b>。',{w:5,vec:'v',t:2*P/5/4}],['最大加速度','在端點。Rω² = 2 × 5² = <b>50 m/s²</b>。',{w:5,vec:'a',t:0}]],
+o:['20','40','50','100','200'],c:[2],w:90,e:'<p>v最大 = Rω，10 = 2ω，ω = 5 rad/s。a最大 = Rω² = 2 × 25 = 50 m/s²。</p><p>也可以直接用 a最大 = v最大 × ω = 10 × 5。</p>'});
+{const b=ref({R:s=>s.R,Rm:20,T:s=>2*P*s.R/5,u:'cm',vec:'v',vl:75,marks:()=>[[12,'12']]});
+add({id:'q10',n:'第 10 題',g:2,t:'由兩處的速率找振幅',s:'質點通過平衡點時速率 5 cm/s，距平衡點 12 cm 時速率 3 cm/s。求振幅。',P:{R:19},...b,still:1,h:null,D(s){s.t=Math.acos(12/s.R)*s.R/5;return b.D(s)},C:[{id:'R',l:'猜一個振幅 R',a:12,b:20,s:.5,u:'cm'}],
+R:s=>{const v=5*Math.sqrt(1-(12/s.R)**2);return[['平衡點速率','5.0 cm/s','v'],['x = 12 處速率',n2(v)+' cm/s','v'],['佔最大速率',n2(v/5)+' 倍']]},
+M:s=>s.R===15?'<b>找到了！</b>x = 12 cm 處的速率剛好是 3 cm/s。':s.R>15?'x = 12 處的速率太大了。把振幅調小。':'x = 12 處的速率太小了。把振幅調大。',
+K:[['平衡點 5 cm/s','這就是<b>最大速率</b>，也是參考圓的速率。',{}],['距平衡點 12 cm','影子固定在 x = 12 cm，圓的大小由你調整。',{}],['速率 3 cm/s','3 是 5 的 3/5，所以 sinθ = 3/5，cosθ = 4/5。12 = (4/5)R，<b>R = 15 cm</b>。',{R:15}]],
+o:['5','9','10','12','15'],c:[4],w:90,e:'<p>v = (3/5)v最大，由 3：4：5 得 x = (4/5)R = 12，R = 15 cm。</p>'})}
+add(
+{id:'q11',n:'第 11 題',g:2,t:'坐標不等於位移',s:'物體在 x = 0 與 x = 40 cm 之間作簡諧運動。通過 x = 10 cm 時，加速度量值為 40 cm/s²。求最大速率、通過 x = 10 cm 的速率，以及週期。',P:{vec:'x'},
+...ref({R:20,T:P,u:'cm',vec:s=>s.vec,lab:x=>['0','20','40 cm'][x+1],marks:()=>[[-10,'10',CA]]}),C:[{id:'vec',l:'箭頭顯示',o:[['位移','x'],['速度','v'],['加速度','a']]}],
+R:s=>{const c=Math.cos(2*s.t),k=Math.sin(2*s.t);return[['坐標',n1(20+20*c)+' cm'],['位移',f(20*c,1)+' cm','x'],s.vec==='v'?['速度',f(-40*k,1)+' cm/s','v']:['加速度',f(-80*c,1)+' cm/s²','a']]},go:'注意下方的刻度：平衡點在 20 cm，不在 0。',
+K:[['在 0 與 40 cm 之間','平衡點在正中間 <b>20 cm</b>，振幅 R = 20 cm。',{vec:'x',t:0}],['通過 x = 10 cm','位移要從平衡點量：10 − 20 = <b>−10 cm</b>。',{vec:'x',t:P/3}],['加速度 40 cm/s²','a = ω²|x|，40 = ω² × 10，<b>ω = 2 rad/s</b>。',{vec:'a',t:P/3}],['最大速率','在平衡點（坐標 20 cm）：Rω = <b>40 cm/s</b>。',{vec:'v',t:P/4}]],
+e:'<p>(1) v最大 = Rω = 20 × 2 = 40 cm/s</p><p>(2) 位移 10 cm 是 R/2，v = 40 × √3/2 = 20√3 ≈ 34.6 cm/s</p><p>(3) T = 2π/ω = π s</p><p>這題剛好坐標和位移的大小都是 10，弄錯也會算對。請確認自己用的是位移。</p>'},
+{id:'q12',n:'第 12–14 題',g:2,t:'巨大摩天輪的影子',s:'半徑 75 m 的直立摩天輪等速旋轉，角速率 1/300 rad/s。日光鉛直向下照，座艙的影子在地面上來回移動。座艙在最高點時，影子速率 0.25 m/s。',P:{vec:'v'},
+...ref({R:75,T:600*P,ph:90,u:'m',vec:s=>s.vec,vis:9,extra(s,g){let h='';for(let k=1;k<8;k++){const a=g.th+45*k;h+=ln(g.cx,g.cy,g.cx+g.r*cos(a),g.cy-g.r*sin(a),CD,1.5)+ci(g.cx+g.r*cos(a),g.cy-g.r*sin(a),6,'#c79be0','#5b3a73')}return`<path d="M${g.cx-24} ${g.ya}L${g.cx} ${g.cy}L${g.cx+24} ${g.ya}z" fill="${CG}" opacity=".35"/>`+h}}),C:[{id:'vec',l:'箭頭顯示',o:[['速度','v'],['加速度','a']]}],
+R:s=>{const a=90*P/180+s.t/300;return[['時間 t',Math.round(s.t)+' s'],['影子速率',Math.abs(.25*Math.sin(a)).toFixed(3)+' m/s','v'],['影子加速度',Math.abs(Math.cos(a)/1200).toFixed(5)+' m/s²','a']]},go:'黃色座艙從最高點出發。實際轉一圈約 31 分鐘，這裡加速播放。',
+K:[['日光鉛直照射','影子只記錄座艙的<b>水平</b>位置，所以影子作簡諧運動。',{t:0}],['座艙在最高點','影子在平衡點，速率最大 = Rω = 75/300 = <b>1/4 m/s</b>。',{t:0,vec:'v'}],['影子的最大加速度','座艙轉到最左或最右，影子在端點：Rω² = <b>1/1200 m/s²</b>。',{t:150*P,vec:'a'}],['由最高點轉 45° 到 P','座艙速率不變，水平分量是 (1/4)cos45°。',{from:0,t:75*P,vec:'v'}]],
+qs:[{q:'第 12 題：影子的最大加速度（m/s²）',o:['1/300','1/360','1/1200','1/3600','1/7200'],c:[2],w:100,e:'<p>a最大 = Rω² = 75 × (1/300)² = 1/1200 m/s²。</p>'},{q:'第 13 題：影子的最大速率（m/s）',o:['1/3','1/4','1/120','1/300','1/375'],c:[1],w:100,e:'<p>v最大 = Rω = 75 × 1/300 = 1/4 m/s，和題目給的 0.25 相同。</p>'},{q:'第 14 題：座艙由最高點轉 45° 時，影子的速率（m/s）',o:['√2/2','√2/4','√2/8','√2/16','√2/32'],c:[2],w:100,e:'<p>v = (1/4) × cos45° = √2/8 ≈ 0.177 m/s。角度從<b>最高點</b>量起，所以用 cos。</p>'}]},
+{id:'q15',n:'第 15 題',g:2,t:'走 R/2 要多久？過 T/8 走多遠？',s:'物體作簡諧運動，振幅 R、週期 T。分別從端點、平衡點出發，比較所需時間與移動距離。',P:{ph:0},
+...ref({R:1,T:1,ph:s=>s.ph,u:'R',vec:'none',lab:x=>x>0?'+R':x<0?'−R':'0',marks:()=>[[.5,'R/2']],extra(s,g){const x0=g.cx+g.r*cos(s.ph);return ar(x0,g.ya-14,g.X,g.ya-14,CX)}}),C:[{id:'ph',z:1,l:'從哪裡出發',o:[['端點',0],['平衡點（向右）',270]]}],
+R:s=>[['經過時間',s.t.toFixed(3)+' T'],['轉過角度',Math.round(360*s.t)+'°'],['離起點',n2(Math.abs(cos(s.ph+360*s.t)-cos(s.ph)))+' R','x']],go:'先選出發點，再播放或拖曳。',
+K:[['由端點移動 R/2','起步慢，要轉 <b>60°</b>，花 T/6。',{ph:0,from:0,t:1/6}],['由平衡點移動 R/2','一開始就很快，只轉 <b>30°</b>，花 T/12。',{ph:270,from:0,t:1/12}],['由端點經過 T/8','轉 45°，走了 (1 − √2/2)R ≈ <b>0.29R</b>。',{ph:0,from:0,t:1/8}],['由平衡點經過 T/8','同樣轉 45°，走了 (√2/2)R ≈ <b>0.71R</b>。',{ph:270,from:0,t:1/8}]],
+e:'<p>(1) T/6　(2) T/12　(3) (1 − √2/2)R　(4) (√2/2)R</p><p>時間相同時，在平衡點附近走得比較遠；距離相同時，在端點附近花的時間比較久。</p>'},
+{id:'q16',n:'第 16 題',g:2,t:'從 v-t 圖讀出振幅和加速度',s:'v-t 圖從 0 開始先往下，第 2 秒到 −6 m/s，第 4 秒回到 0，第 8 秒完成一次。求週期、角頻率、最大速度、振幅，以及 t = 4 s 時的加速度。',
+...gr({R:24/P,x:t=>24/P*Math.cos(P*t/4),v:t=>-6*Math.sin(P*t/4),a:t=>-1.5*P*Math.cos(P*t/4),vm:6,am:1.5*P,y:t=>-6*Math.sin(P*t/4),max:6,tm:16,T:8,T0:6,yl:'v（m/s）',Rt:'6 m/s',c:CV,tk:[[4,'4'],[8,'8'],[12,'12'],[16,'16 s']],u:'m',vis:12}),go:'這張是<b>速度</b>圖，不是位置圖。對照上方物體的實際位置。',
+K:[['第 0 秒與第 8 秒','完成一次的時間 <b>T = 8 s</b>，ω = π/4 rad/s。',{t:8,hl:'T'}],['最高到 6','這是<b>最大速度</b> 6 m/s，不是振幅。',{t:6,hl:'v'}],['振幅','v最大 = Rω，R = 6 ÷ (π/4) = <b>24/π m</b>。',{t:8}],['t = 4 s 的加速度','速度為 0，物體在<b>端點</b>，所以加速度最大，等於此處切線斜率 3π/2。',{t:4,hl:'a',tan:1}]],
+e:'<p>(1) 8 s　(2) π/4 rad/s　(3) 6 m/s　(4) R = 6/(π/4) = 24/π ≈ 7.64 m</p><p>(5) a = v最大 × ω = 6 × π/4 = 3π/2 ≈ 4.71 m/s²</p>'},
+{id:'q17',n:'第 17–19 題',g:2,t:'地震時，地上的物體會滑動嗎？',s:'地震使物體的位置為 x = 0.05 cos 10t（SI 制），g = 10 m/s²。求最大加速度、x = 0.02 m 時的加速度，以及靜摩擦係數 0.6 時會不會滑動。',P:{R:5,mu:.6},
+...quake({R:s=>s.R/100,w:10,Rm:.09,am:8,lim:s=>s.mu*10,gm:10,lt:'摩擦上限 μg',obj:'box',laps:3,vis:12}),C:[{id:'R',l:'地震振幅 R',a:2,b:8,s:1,u:'cm'},{id:'mu',l:'靜摩擦係數 μ',a:.2,b:1,s:.05,f:n2}],
+M:s=>s.R>s.mu*10+1e-9?'最大加速度超過摩擦能提供的上限，物體<b>會滑動</b>。播放看它和地面錯開。':'靜摩擦力足夠，物體<b>跟著地面一起動</b>，不會滑動。',
+K:[['x = 0.05 cos 10t','對照 R cos ωt：<b>R = 0.05 m，ω = 10 rad/s</b>。',{R:5,mu:.6,t:0}],['最大加速度','在端點：Rω² = 0.05 × 10² = <b>5 m/s²</b>。',{R:5,mu:.6,t:0}],['x = 0.02 m','a = −ω²x = −100 × 0.02 = <b>−2 m/s²</b>，方向向左，指向平衡點。',{R:5,mu:.6,t:Math.acos(.4)/10}],['靜摩擦係數 0.6','摩擦力最多讓物體有 μg = <b>6 m/s²</b> 的加速度，大於 5，所以不滑動。',{R:5,mu:.6,t:0}],['如果 μ 只有 0.4','上限變 4 m/s²，不夠用，物體會<b>滑動</b>。',{R:5,mu:.4,from:0,t:1.2}]],
+qs:[{q:'第 17 題：最大加速度（m/s²）',o:['1','2','3','4','5'],c:[4],w:90,e:'<p>R = 0.05，ω = 10，a最大 = 0.05 × 10² = 5 m/s²。</p>'},{q:'第 18 題：x = 0.02 m 時的加速度（m/s²，向右為正）',o:['−20','−2','0','2','20'],c:[1],w:90,e:'<p>a = −ω²x = −10² × 0.02 = −2 m/s²。負號表示向左。</p>'},{q:'第 19 題：μ = 0.6 時，物體會不會滑動？',o:['會滑動','不會滑動'],c:[1],w:140,e:'<p>需要的加速度最大 5 m/s²，靜摩擦力最多提供 μg = 6 m/s²。5 &lt; 6，所以不滑動。質量會約掉。</p>'}],note:'滑動時假設動摩擦係數等於靜摩擦係數，講義沒有給這個值，只用來示意。'},
+{id:'q20',n:'第 20–21 題',g:2,t:'彈簧振子的週期與最大速度',s:'力常數 4 N/m 的彈簧接 4 kg 物體，放在光滑水平桌面，振幅 10 cm。求週期與最大速度。',P:{R:10,k:4,m:4},
+...ref({R:s=>s.R,Rm:16,T:s=>2*P*Math.sqrt(s.m/s.k),u:'cm',block:1,vec:'v',d:1}),C:[{id:'k',l:'力常數 k',a:1,b:16,s:1,u:'N/m'},{id:'m',l:'質量 m',a:1,b:8,s:1,u:'kg'},{id:'R',l:'振幅 R',a:5,b:16,s:1,u:'cm'}],
+R(s){const w=Math.sqrt(s.k/s.m);return[['週期 T',n2(2*P/w)+' s'],['速度 v',f(-s.R*w*Math.sin(w*s.t),1)+' cm/s','v'],['最大速度 Rω',n1(s.R*w)+' cm/s','v']]},go:'改變 k、m、R，看哪些會影響週期。',
+K:[['k = 4、m = 4','ω = √(k/m) = <b>1 rad/s</b>，T = 2π s。',{k:4,m:4,R:10,from:0,t:2*P}],['最大速度','在平衡點：Rω = 0.1 × 1 = <b>0.1 m/s</b>。',{k:4,m:4,R:10,t:P/2}],['振幅 10 公分','振幅影響最大速度，但<b>不影響週期</b>。算速度時要先換成 0.1 m。',{R:16,k:4,m:4}]],
+qs:[{q:'第 20 題：週期（s）',o:['π','2π','3π','4π','6π'],c:[1],w:90,e:'<p>T = 2π√(m/k) = 2π√(4/4) = 2π s。</p>'},{q:'第 21 題：最大速度（m/s）',o:['0.01','0.1','1','10','12'],c:[1],w:90,e:'<p>v最大 = Rω = 0.1 × 1 = 0.1 m/s。</p>'}]});
+{const K4=[['m','R',1,36],['m','3R',1,108],['2m','R',2,36],['2m','3R',2,108]];
+add({id:'q22',n:'第 22 題',g:2,t:'四個木塊，誰先回到原長？',s:'彈簧力常數都相同。木塊質量分別為 m、m、2m、2m，拉長距離分別為 R、3R、R、3R，同時靜止釋放。比較首次回到原長的時間 t₁ 到 t₄。',H:326,once:1,vis:5,end:()=>.37,
+D:s=>ln(215,6,215,304,'#f0d48a',2,'5 4')+tx(215,322,'原長（終點）','m')+K4.map(([n,l,m,r],i)=>{const te=Math.sqrt(m)/4,t=Math.min(s.t,te),x=215+r*Math.cos(2*P*t/Math.sqrt(m)),y=76+i*74,h=m>1?44:29,d=s.t>=te;return bx(4,y-52,10,56,'#a8683a',0)+bx(4,y,372,3,CG,0)+spr(14,x-17,y-16,11,7)+bx(x-17,y-h,34,h,d?CX:CY)+tx(x,y-9,n,'m','#1d1605',1)+tx(20,y-44,`t${'₁₂₃₄'[i]}　拉長 ${l}${d?`　${te.toFixed(3)} T`:''}`)}).join(''),
+R:s=>[['經過時間',s.t.toFixed(3)+' T'],['已到達',K4.filter(k=>s.t>=Math.sqrt(k[2])/4).length+' 個']],M:s=>s.t<=0?'先猜順序，再按播放。':s.t<.25?'拉長 3R 的木塊跑得比較快，但路也比較長。':s.t<Math.SQRT2/4?'兩個 m <b>同時</b>到達，和拉長多少無關。':'t₁ = t₂ &lt; t₃ = t₄。質量大的比較慢，花的時間是 √2 倍。',
+K:[['拉長 R 和 3R','距離變 3 倍，彈力也變 3 倍，速度處處是 3 倍，所以時間<b>一樣</b>。',{from:0,t:.25}],['質量 m 和 2m','相同的力推較重的木塊，加速比較慢，時間變 <b>√2 倍</b>。',{t:.354}],['首次回到原長','從端點到平衡點，轉 90°，是 <b>T/4</b>。',{t:.25}]],
+o:['t₁ = t₂ = t₃ = t₄','t₁ &lt; t₂ = t₃ &lt; t₄','t₁ = t₂ &gt; t₃ = t₄','t₁ &lt; t₃ &lt; t₂ &lt; t₄','t₁ = t₂ &lt; t₃ = t₄'],c:[4],w:220,e:'<p>t = T/4 = (π/2)√(m/k)，只看質量，與拉長距離無關。</p>',note:'時間單位 T 是質量 m 的週期。'})}
+add(
+{id:'q23',n:'第 23 題',g:2,t:'把單擺搬到月球',s:'單擺的擺長變為 1.5 倍、擺錘質量變為 0.2 倍，並移到月球（重力加速度為地球 1/6）。週期變為幾倍？',P:{q:0},
+...duo({end:12,vis:12,s(s){const L=s.q===0||s.q===3?1.5:1,g=s.q===2||s.q===3?1/6:1,T=2*Math.sqrt(L/g);return[{k:'p',T:2,len:85,ms:13,n:'原來（地球）',tt:'T₀'},{k:'p',T,len:85*L,ms:s.q===1||s.q===3?8:13,n:['擺長 1.5 倍','質量 0.2 倍','搬到月球','三個都改'][s.q],tt:'T = '+(T/2).toFixed(2)+' T₀'}]}}),C:[{id:'q',z:1,l:'改變什麼？',o:[['擺長',0],['質量',1],['月球',2],['三個都改',3]]}],go:'一次改一個條件，看週期變幾倍，最後再三個一起改。',
+K:[['擺長 1.5 倍','T ∝ √L，變 √1.5 ≈ <b>1.22 倍</b>。',{q:0,from:0,t:12}],['質量 0.2 倍','<b>沒有影響</b>。這是題目放的干擾條件。',{q:1,from:0,t:12}],['重力變 1/6','T ∝ 1/√g，變 √6 ≈ <b>2.45 倍</b>。',{q:2,from:0,t:12}],['全部一起','√(1.5 × 6) = √9 = <b>3 倍</b>。原來擺 3 次，它才擺 1 次。',{q:3,from:0,t:12}]],
+o:['3','2','1','0.5','0.25'],c:[0],w:90,e:'<p>T′/T = √(1.5) × √6 = √9 = 3。質量不影響。</p>'},
+{id:'q24',n:'第 24 題',g:2,t:'擺動次數是 2 倍，擺長是幾倍？',s:'甲、乙兩單擺在同一地點。相同時間內，甲擺動的次數是乙的 2 倍。甲的擺長是乙的幾倍？',P:{q:1},
+...duo({end:8,vis:10,s:s=>[{k:'p',T:2*Math.sqrt(s.q),len:150*s.q,ms:11,amp:14,n:'甲',tt:'擺長 '+n2(s.q)+' L'},{k:'p',T:2,len:150,ms:11,amp:14,c:CV,n:'乙',tt:'擺長 1.00 L'}]}),C:[{id:'q',l:'甲的擺長',a:.15,b:1.2,s:.05,f:v=>n2(v)+' L'}],
+M:s=>s.q===.25?'<b>找到了！</b>播放看看：乙完成 1 次，甲剛好完成 2 次。':'調整甲的擺長，再播放，讓甲的次數是乙的 <b>2 倍</b>。',R:s=>[['甲完成',n1(s.t/2/Math.sqrt(s.q))+' 次'],['乙完成',n1(s.t/2)+' 次','v'],['甲 ÷ 乙',n2(1/Math.sqrt(s.q))+' 倍']],
+K:[['相同時間內','同時放手，比較兩邊下方的次數。',{q:1,from:0,t:8}],['次數是 2 倍','次數多，代表每次花的時間少：甲的週期是乙的 <b>1/2</b>。',{}],['擺長','L ∝ T²，週期變 1/2，擺長變 <b>1/4</b>。',{q:.25,from:0,t:8}]],
+o:['√2','1/√2','2','1/4','1'],c:[3],w:90,e:'<p>f甲 = 2f乙，所以 T甲 = T乙/2。L ∝ T²，L甲 = L乙/4。</p><p>選 B 的同學，把開根號和平方弄反了。</p>'});
+{const Y0=26,LL=200,T1=l=>2*P*Math.sqrt(l/9.8),A=16,st=s=>{const d=s.q,a=T1(1),b=T1(1-d),t=s.t;if(t<a/4)return{th:A*Math.cos(2*P*t/a),r:1};if(t<a/4+b/2)return{th:-A/Math.sqrt(1-d)*Math.sin(2*P*(t-a/4)/b),r:0};return{th:A*Math.sin(2*P*(t-a/4-b/2)/a),r:1}};
+add({id:'q25',n:'第 25 題',g:2,t:'被細釘擋住的單擺',s:'擺長 ℓ 的小角度單擺，在懸點正下方 ℓ/2 處有一根細釘。擺到左側時，擺長變成 ℓ/2。求這個單擺的週期。',P:{q:.5},H:270,vis:6,end:s=>T1(1)/2+T1(1-s.q)/2,
+D(s){const k=st(s),d=s.q*LL,c=190;let X,Y,h=bx(c-46,20,92,6,'#a8683a',0)+ln(c,Y0,c,Y0+LL+16,CD,1.5,'4 4');const C=[c+LL*sin(A),Y0+LL*cos(A)],B=A/Math.sqrt(1-s.q),E=[c-(LL-d)*sin(B),Y0+d+(LL-d)*cos(B)];h+=ci(...C,9,'none',CD)+tx(C[0]+16,C[1]+5,'C')+ci(...E,9,'none',CD)+tx(E[0]-24,E[1]+5,'A')+tx(c+14,Y0+LL+26,'B')+ln(...E,...C,CD,1.5,'3 5');
+ if(k.r){X=c+LL*sin(k.th);Y=Y0+LL*cos(k.th);h+=ln(c,Y0,X,Y,CW)}else{X=c+(LL-d)*sin(k.th);Y=Y0+d+(LL-d)*cos(k.th);h+=ln(c,Y0,c,Y0+d,CW)+ln(c,Y0+d,X,Y,CX,3)}
+ return h+ci(c-5,Y0+d,4,CA)+tx(c-16,Y0+d+5,'細釘','e',CA)+ci(X,Y,12,CY,'#7a4c0d')+tx(20,60,k.r?'右側：擺長 ℓ':'左側：擺長 '+n2(1-s.q)+' ℓ','',k.r?CW:CX,1)},
+C:[{id:'q',l:'細釘距懸點',a:.2,b:.8,s:.05,f:v=>n2(v)+' ℓ'}],R:s=>[['右半邊花',n2(T1(1)/2)+' s'],['左半邊花',n2(T1(1-s.q)/2)+' s','x'],['週期',n2(T1(1)/2+T1(1-s.q)/2)+' s']],go:'播放，比較右側和左側哪一邊比較快。',
+K:[['在右側','擺長 ℓ，只走<b>半個</b>週期：π√(ℓ/g)。',s=>({q:.5,t:T1(1)/4*.6})],['碰到細釘後','擺長變 ℓ/2，擺得比較快，也走<b>半個</b>週期：π√(ℓ/2g)。',{q:.5,t:T1(1)/4+T1(.5)/4}],['週期','兩個半週期<b>相加</b>，不是平均擺長。',{q:.5,from:0,t:T1(1)/2+T1(.5)/2}]],
+e:'<p>T = ½ × 2π√(ℓ/g) + ½ × 2π√(ℓ/2g) = 2π√(ℓ/g) × (1/2 + 1/(2√2)) ≈ 0.854 × 2π√(ℓ/g)</p>',note:'為了看清楚，擺角放大到 16° 以上，時間仍依小角度公式計算。數值以 ℓ = 1 m、g = 9.8 m/s² 示範。A 與 C 等高。'})}
+add(
+{id:'q26',n:'第 26 題',g:2,t:'從平衡點移動一半振幅',s:'攀在大樓外牆的人隨地震作簡諧運動，振幅 50 cm、角頻率 5.0 rad/s。由平衡點移動 25 cm 需要多久？',
+...ref({R:50,T:2*P/5,ph:270,u:'cm',vec:'x',d:1,marks:()=>[[25,'25']]}),R:s=>[['時間 t',s.t.toFixed(3)+' s'],['位移 x',f(50*Math.sin(5*s.t),1)+' cm','x'],['轉過角度',Math.round(5*s.t*180/P)+'°']],go:'從平衡點出發，拖曳到 x = 25 cm。',
+K:[['由平衡點出發','金球在圓的<b>最低點</b>，影子在正中央，正往右。',{t:0}],['移動 25 cm','25 是 50 的一半：sinθ = 1/2，只轉 <b>30°</b>，不是 60°。',{from:0,t:P/30}],['角頻率 5.0','每秒轉 5 rad。30° = π/6 rad，t = (π/6) ÷ 5 = <b>π/30 s</b>。',{t:P/30}]],
+o:['5/12','π/30','5π/6','5/6','π/15'],c:[1],w:90,e:'<p>θ = 30° = π/6 rad，t = θ/ω = π/30 ≈ 0.105 s。</p><p>選 E（π/15）的同學，用了從端點出發的 60°。</p>'},
+{id:'q27',n:'第 27 題',g:2,t:'由 x-t 圖推算繩子長度',s:'擺盪可視為小角度單擺，x-t 圖的振幅 0.3 m，在 t = 0、π、2π 秒通過平衡點。g = 9.8 m/s²，求繩長。',P:{L:4},H:330,vis:12,end:()=>3*P,
+D(s){const w=Math.sqrt(9.8/s.L),X=t=>46+t/(3*P)*318,c=190,l=24+s.L*8.6,th=16*Math.sin(w*s.t);let h=bx(c-46,12,92,6,'#a8683a',0)+ln(c,18,c,18+l+10,CD,1.5,'4 4')+ln(c,18,c+l*sin(th),18+l*cos(th),CW)+ci(c+l*sin(th),18+l*cos(th),10,CY,'#7a4c0d')+tx(20,40,'L = '+n1(s.L)+' m','',CY,1);const y=256;h+=ln(46,y,372,y)+ln(46,y-56,46,y+56)+tx(52,y-50,'x','','#f3f8f6',1)+[1,2,3].map(k=>ln(X(k*P),y-3,X(k*P),y+3)+tx(X(k*P),y+54,k>1?k+'π s':'π s','m')).join('');
+ return h+crv(t=>[X(t),y-40*Math.sin(t)],0,3*P,90,CX,6)+crv(t=>[X(t),y-40*Math.sin(w*t)],0,3*P,140,CY,2.5)+tx(200,324,'綠：題目的圖　黃：你的單擺','m')+ln(X(s.t),y-52,X(s.t),y+52,CD,1.5,'4 4')+ci(X(s.t),y-40*Math.sin(w*s.t),6,CY)},
+C:[{id:'L',l:'繩長 L',a:2,b:16,s:.2,f:v=>n1(v)+' m'}],R:s=>[['你的週期',n2(2*P*Math.sqrt(s.L/9.8))+' s'],['題目週期','2π = 6.28 s','x']],M:s=>Math.abs(s.L-9.8)<.05?'<b>兩條曲線重合了！</b>繩長 9.8 m。':s.L<9.8?'黃線太密，擺得太快。把繩子調長。':'黃線太疏，擺得太慢。把繩子調短。',
+K:[['在 0、π、2π 通過平衡點','完成一次是 0 到 2π，<b>T = 2π s</b>。',{t:2*P}],['振幅 0.3 m','小角度單擺的週期和振幅<b>無關</b>，0.3 用不到。',{}],['繩長','2π√(L/9.8) = 2π，所以 <b>L = 9.8 m</b>。',{L:9.8,from:0,t:3*P}]],
+o:['0.3','0.6','9.8','π','2π'],c:[2],w:90,e:'<p>T = 2π s，2π√(L/9.8) = 2π，L = 9.8 m。</p>'});
+
+// ===== 單元練習 28–39 =====
+const dial=(x,y,fr,l,k)=>{const a=(fr%1)*360,R=24;return ci(x,y,R,'#1a444d',CG,2)+(a>1?`<path d="M${x} ${y}L${x} ${y-R}A${R} ${R} 0 ${a>180?1:0} 1 ${n1(x+R*sin(a))} ${n1(y-R*cos(a))}Z" fill="${k}"/>`:'')+tx(x+34,y-4,l,'',k,1)+tx(x+34,y+15,'完成 '+Math.floor(fr+1e-6)+' 次')};
+const BASIC={block:1,u:'R',lab:x=>x>0?'端點':x<0?'端點':'平衡點',marks:()=>[[.5,'R/2']]};
+add(
+{id:'q28',n:'第 28 題',g:3,t:'太陽表面的振動',s:'太陽表面的振動可視為簡諧運動，最大速率約 0.31 km/s，振幅約 20 km。週期約多少秒？',P:{T:200},H:250,vis:5,end:s=>s.T,
+D(s){const c=Math.cos(2*P*s.t/s.T),v=-Math.sin(2*P*s.t/s.T),y=130-40*c,vm=2*P*20/s.T;return`<circle cx="190" cy="${n1(y+330)}" r="330" fill="#f0a23a"/><circle cx="190" cy="${n1(y+345)}" r="330" fill="#ffd27a"/>`+ln(20,90,360,90,CX,1.5,'4 4')+ln(20,130,360,130,CW,1.5,'4 4')+ln(20,170,360,170,CX,1.5,'4 4')+tx(24,84,'+20 km')+tx(24,124,'平衡位置')+tx(24,186,'−20 km','','#4a2a00')+ar(190,y,190,y-v*Math.min(80,vm*130),CV)+(Math.abs(v)>.2?tx(204,y-v*Math.min(80,vm*130)*.6+5,'v','',CV,1):'')},
+C:[{id:'T',l:'猜一個週期 T',a:100,b:700,s:5,u:'s'}],R:s=>[['振幅','20 km','x'],['最大速率 2πR/T',(2*P*20/s.T).toFixed(3)+' km/s','v'],['題目','0.31 km/s']],
+M:s=>{const v=2*P*20/s.T;return Math.abs(v-.31)<.006?'<b>符合題目！</b>最大速率約 0.31 km/s，週期約 400 秒。':v>.31?'太快了。週期要<b>長</b>一點，速度才會慢下來。':'太慢了。週期要<b>短</b>一點。'},
+K:[['振幅 20 km','表面上下移動，離平衡位置最遠 20 km。',{t:0}],['最大速率 0.31 km/s','通過平衡位置時最快：v最大 = Rω = 2πR/T。',s=>({t:s.T/4})],['週期','T = 2πR/v最大 = 2π × 20 / 0.31 ≈ <b>405 s</b>。單位都是 km，不必換算。',{T:405}]],
+o:['30','60','150','400','600'],c:[3],w:90,e:'<p>v最大 = 2πR/T，T = 2π × 20 / 0.31 ≈ 405 s，約 400 s。</p>',note:'太陽的弧度與移動幅度經過誇大，不是實際比例。'},
+{id:'q29',n:'第 29 題',g:3,t:'大樓阻尼器的擺長',s:'大樓裡的調諧質量阻尼器類似單擺，自然擺動週期 6.8 秒，g = 10 m/s²。擺長約多少公尺？',P:{L:7},H:290,vis:9,end:()=>20.4,
+D(s){const T=2*P*Math.sqrt(s.L/10),l=20+s.L*9,th=11*Math.cos(2*P*s.t/T),c=190;return`<path d="M96 12H284V236H96z" fill="#1a444d" stroke="${CG}" stroke-width="3"/>`+[60,110,160,210].map(y=>ln(96,y,112,y,CG)+ln(268,y,284,y,CG)).join('')+ln(c,14,c,14+l+16,CD,1.5,'4 4')+ln(c,14,c+l*sin(th),14+l*cos(th),CW,3)+ci(c+l*sin(th),14+l*cos(th),17,CY,'#7a4c0d')+tx(300,40,'L =','',CY,1)+tx(300,60,n1(s.L)+' m','',CY,1)+dial(40,264,s.t/6.8,'題目 6.8 s',CX)+dial(220,264,s.t/T,'你的 '+n1(T)+' s',CY)},
+C:[{id:'L',l:'擺長 L',a:5,b:18,s:.1,f:v=>n1(v)+' m'}],R:s=>[['擺長',n1(s.L)+' m'],['你的週期',n2(2*P*Math.sqrt(s.L/10))+' s'],['題目週期','6.80 s','x']],M:s=>Math.abs(s.L-11.7)<.06?'<b>週期符合了！</b>兩個計時圓盤同步轉動。':s.L<11.7?'擺得太快。把擺長加長。':'擺得太慢。把擺長縮短。',
+K:[['類似單擺','所以用 T = 2π√(L/g)，和球的質量無關。',{}],['週期 6.8 秒','看左邊的圓盤，每 6.8 秒完成一次。',{from:0,t:6.8}],['擺長','L = g(T/2π)² = 10 × (6.8/6.28)² ≈ <b>11.7 m</b>。',{L:11.7,from:0,t:20.4}]],
+o:['8.3','10','11.7','14.6','16.8'],c:[2],w:90,e:'<p>L = gT²/(4π²) = 10 × 6.8² / 39.5 ≈ 11.7 m。</p>'},
+{id:'q30',n:'第 30 題',g:3,t:'阻尼器能承受的最大振幅',s:'阻尼器作水平簡諧運動。某次地震使振幅達 160 cm，受力是所能承受最大力的 80%。最大振幅約多少？',P:{R:160},H:270,vis:6,end:()=>1,
+D(s){const X=x=>190+x*.6,c=Math.cos(2*P*s.t),x=X(s.R*c),F=s.R/200*Math.abs(c),ov=F>1.0001;return`<path d="M44 14H336V170H44z" fill="#1a444d" stroke="${CG}" stroke-width="3"/>`+ln(190,16,190,176,CD,1.5,'4 4')+ln(190+(x-190)*.7,16,x,104,CW,3)+ci(x,112,26,ov?CA:CY,'#7a4c0d')+ar(x,112,x-c*s.R/200*70,112,CA)+ln(X(-s.R),180,X(s.R),180,CX,3)+tx(X(-s.R),196,'−'+s.R,'m')+tx(X(s.R),196,'+'+s.R+' cm','m')+gauge(40,224,270,F,1.25,1,'目前受力',`承受上限 100%`,ov)+tx(322,238,Math.round(F*100)+'%','',ov?CA:CX,1)},
+C:[{id:'R',l:'振幅 R',a:40,b:240,s:10,u:'cm'}],R:s=>[['振幅',s.R+' cm','x'],['端點受力',Math.round(s.R/2)+'%','a'],['受力 ÷ 振幅','固定']],M:s=>s.R===200?'剛好 <b>100%</b>，這就是能承受的最大振幅。':s.R>200?'<b>超過上限</b>，把振幅調小。':'端點的受力是 '+Math.round(s.R/2)+'%。加大振幅，找出剛好 100% 的值。',
+K:[['振幅 160 cm 時是 80%','端點受力最大，此時到上限的 <b>80%</b>。',{R:160,t:0}],['簡諧運動','最大力 F = mRω²。同一個阻尼器，m 和 ω 不變，所以 <b>F 與 R 成正比</b>。',{R:80,t:0}],['最大振幅','160 ÷ 0.8 = <b>200 cm</b>。',{R:200,t:0}]],
+o:['160','200','250','300','350'],c:[1],w:90,e:'<p>F ∝ R，160 / R最大 = 0.8，R最大 = 200 cm。</p>'},
+{id:'q31',n:'第 31 題',g:3,t:'太空中怎麼量體重',s:'太空中用彈簧椅的振盪週期量質量。60 kg 的人固定在 20 kg 的椅子上，週期 2.0 s。求力常數。',P:{m:60,k:500},H:250,vis:9,end:()=>6,
+D(s){const T=2*P*Math.sqrt((s.m+20)/s.k),x=150+34*Math.cos(2*P*s.t/T),z=.75+s.m/240;return bx(6,176,368,6,CG,0)+bx(350,60,14,118,'#a8683a',0)+spr(x+38,350,150,12,10)+`<path d="M${n1(x-38)} 176V96h10v44h56V120h10V176z" fill="${CV}"/>`+ci(x-4,72,14*z,CY,'#7a4c0d')+`<path d="M${n1(x-4-15*z)} 140V${n1(90)}q${n1(15*z)} -8 ${n1(30*z)} 0V140z" fill="${CY}"/>`+ln(x-20,112,x+14,112,'#12343b',4)+ln(150,60,150,184,CD,1.5,'4 4')+tx(150,50,'平衡點','m')+tx(20,40,`人 ${s.m} kg`,'',CY,1)+tx(20,60,'椅 20 kg','',CV,1)+dial(60,220,s.t/2,'題目 2.0 s',CX)+dial(230,220,s.t/T,'你的 '+n2(T)+' s',CY)},
+C:[{id:'k',l:'力常數 k',a:400,b:1000,s:10,u:'N/m'},{id:'m',l:'人的質量',a:40,b:100,s:5,u:'kg'}],R:s=>[['總質量',s.m+20+' kg'],['週期 T',n2(2*P*Math.sqrt((s.m+20)/s.k))+' s']],
+M:s=>{const T=2*P*Math.sqrt((s.m+20)/s.k);return s.m!==60?'人越重，振盪越慢。太空人就是這樣由週期反推質量。':Math.abs(T-2)<.008?'<b>週期 2.0 秒</b>，符合題目。k ≈ 790，最接近 800 N/m。':T>2?'擺得太慢。彈簧要<b>硬</b>一點，把 k 調大。':'擺得太快，把 k 調小。'},
+K:[['人被固定在椅子上','人和椅子一起動，質量要<b>相加</b>：60 + 20 = 80 kg。',{m:60}],['太空中','彈簧振盪和重力<b>無關</b>，所以失重時也能量質量。',{}],['週期 2.0 s','k = 4π²m/T² = 39.5 × 80 / 4 ≈ <b>790 N/m</b>。',{m:60,k:790,from:0,t:6}]],
+o:['80','240','360','600','800'],c:[4],w:90,e:'<p>T = 2π√(m/k)，k = 4π² × 80 / 2² ≈ 790，約 800 N/m。</p><p>選 D（600）的同學，多半忘了加上椅子的質量。</p>'});
+{const TT=2*P*Math.sqrt(.2/9.8),N=['向右，變慢','向左，變快','向左，變慢','向右，變快'];
+add({id:'q32',n:'第 32 題',g:3,tag:'114 分科・答對率 42%',t:'1.5 秒後，擺錘往哪走？',s:'擺長 0.20 m 的小角度單擺，擺錘由左向右經過平衡位置時開始計時，g = 9.8 m/s²。1.5 秒後，擺錘的運動方向和快慢變化為何？',H:300,vis:6,once:1,end:()=>1.5,
+D(s){const p=2*P*s.t/TT,th=30*Math.sin(p),c=Math.cos(p),X=190+165*sin(th),Y=20+165*cos(th),l=c*70,i=Math.floor((s.t/TT%1)*4+1e-9)%4,nx=sin(th)*27,ny=cos(th)*27;let h=bx(130,12,120,8,'#a8683a',0)+ln(190,20,190,204,CD,1.5,'4 4')+crv(a=>[190+165*sin(a),20+165*cos(a)],-30,30,30,CD,1.5,'4 4')+ln(190,20,X,Y,CW)+ci(X,Y,14,CY,'#7a4c0d')+ar(X+nx,Y+ny,X+nx+cos(th)*l,Y+ny-sin(th)*l,CV)+tx(60,160,'左端點','m')+tx(320,160,'右端點','m')+tx(190,232,'平衡點','m');
+ h+=N.map((n,j)=>bx(8+j*92,246,88,46,j===i?CY:'#1a444d',6)+tx(52+j*92,265,['平衡→右','右→平衡','平衡→左','左→平衡'][j],'m',j===i?'#1d1605':'')+tx(52+j*92,283,n,'m',j===i?'#1d1605':'')).join('');return h+tx(20,40,(s.t/TT).toFixed(2)+' T','',CY,17)},
+R:s=>[['時間 t',n2(s.t)+' s'],['幾個週期',(s.t/TT).toFixed(2)+' T'],['完整次數',Math.floor(s.t/TT)+' 次']],go:'下方四格是一次擺動的四個階段，亮起的就是目前的階段。',
+K:[['由左向右經過平衡位置','從<b>平衡點</b>開始，向右走。不是從端點開始。',{t:0}],['先求週期','T = 2π√(0.20/9.8) ≈ <b>0.90 s</b>。',{from:0,t:TT}],['1.5 秒後','1.5 ÷ 0.90 = 1.67 次。去掉完整 1 次，剩 <b>0.67 T</b>，落在第三格。',{t:1.5}]],
+o:['向左，速率增加','向左，速率減少','向右，速率減少','向右，速率增加','向左，等速'],c:[1],w:200,e:'<p>T ≈ 0.898 s，1.5 s ≈ 1.67T。剩下的 0.67T 在 T/2 與 3T/4 之間：已向左通過平衡點，正往左端點走，所以向左、變慢。</p>',note:'擺角放大到 30° 以方便觀察。'})}
+add(
+{id:'q33',n:'第 33 題',g:3,tag:'113 分科・答對率 66%',t:'阻尼器如何替大樓減振',s:'把減振系統視為擺長 12.1 m 的單擺，頻率設計成接近大樓的基頻，g = 10 m/s²。大樓以基頻振動的週期約多少？',P:{L:9},H:290,vis:12,end:()=>41.5,
+D(s){const T0=2*P*Math.sqrt(1.21),T=2*P*Math.sqrt(s.L/10),b=14*Math.cos(2*P*s.t/T0),x=-34*Math.cos(2*P*s.t/T),t=[190+b,16],l=30+s.L*8;return bx(60,262,260,6,CG,0)+`<path d="M${n1(110+b)} 16H${n1(270+b)}L270 262H110z" fill="#1a444d" stroke="${CG}" stroke-width="4"/>`+ln(110+b*.12,232,270+b*.12,232,CG,3)+ln(t[0],16,190+b*.4+x,16+l,CW,3)+ci(190+b*.4+x,16+l,18,CY,'#7a4c0d')+ln(190,6,190,262,CD,1.5,'4 4')+(Math.abs(b)>3?ar(300,40,300+b*2.4,40,CV):'')+tx(320,62,'大樓','m',CV,1)+(Math.abs(x)>6?ar(60,16+l,60+x,16+l,CY):'')+tx(50,16+l+22,'質量塊','m',CY,1)},
+C:[{id:'L',l:'擺長 L',a:7,b:17,s:.1,f:v=>n1(v)+' m'}],R:s=>[['擺長',n1(s.L)+' m'],['單擺週期',n2(2*P*Math.sqrt(s.L/10))+' s']],M:s=>Math.abs(s.L-12.1)<.06?'<b>配合得剛好！</b>質量塊一直和大樓反方向移動，能持續吸收能量。':'播放一段時間：兩者的步調會<b>錯開</b>，有時反向、有時同向。調整擺長，讓它們一直反向。',
+K:[['有效擺長 12.1 m','單擺週期 T = 2π√(12.1/10) = 2π × 1.1 ≈ <b>6.9 s</b>。',{L:12.1,from:0,t:6.91}],['頻率接近大樓的基頻','所以<b>大樓的週期 ≈ 單擺的週期</b>。算出單擺，就得到大樓。',{L:12.1,from:0,t:20}],['朝相反方向移動','質量塊和大樓反向，拉動阻尼器，把振動能量消耗掉。',{L:12.1,t:0}]],
+o:['1.1 秒','5.6 秒','6.9 秒','9.8 秒','14.0 秒'],c:[2],w:110,e:'<p>T = 2π√(12.1/10) = 2π × 1.1 ≈ 6.9 s。660 公噸是用不到的資訊。</p><p>選 A 的同學，忘了乘 2π。</p>',note:'大樓的傾斜程度大幅誇大，也沒有畫出振動逐漸變小的過程。'},
+{id:'q34',n:'第 34 題',g:3,tag:'112 分科・答對率 54%',t:'不用計時器測重力加速度',s:'水平彈簧（力常數 k、質點質量 m）與單擺（擺長 L、擺錘質量 M）。調整 L 使兩者週期相同，求重力加速度。',P:{L:.3},
+...duo({end:8.43,vis:12,s(s){const T=2*P*Math.sqrt(1/20),U=2*P*Math.sqrt(s.L/9.8);return[{k:'s',T,n:'彈簧：m = 1，k = 20',tt:'週期固定'},{k:'p',T:U,len:30+s.L*135,ms:11,n:'單擺：可調 L',tt:'L = '+n2(s.L)+' m'}]}}),C:[{id:'L',l:'擺長 L',a:.2,b:1,s:.01,f:v=>n2(v)+' m'}],
+R:s=>[['彈簧完成',n2(s.t/(2*P*Math.sqrt(1/20)))+' 次','v'],['單擺完成',n2(s.t/(2*P*Math.sqrt(s.L/9.8)))+' 次'],['Lk/m',Math.abs(s.L-.49)<.006?'9.8 m/s²':'尚未同步','x']],M:s=>Math.abs(s.L-.49)<.006?'<b>完全同步！</b>此時 g = Lk/m = 0.49 × 20 / 1 = 9.8 m/s²。':'不用碼錶，只要看兩邊有沒有<b>同時</b>擺回來。調整擺長試試。',
+K:[['不需計時器','兩邊同時放手，只要一直同步，就知道週期相同。',{L:.3,from:0,t:8.43}],['兩個週期相同','2π√(m/k) = 2π√(L/g)，所以 <b>m/k = L/g</b>。',{L:.49,from:0,t:8.43}],['自然長度與擺錘質量','ℓ 和 M 都不在公式裡，是<b>干擾條件</b>。',{}]],
+o:['ℓM/k','Lm/k','LM/k','ℓk/M','Lk/m'],c:[4],w:100,e:'<p>m/k = L/g，g = Lk/m。</p><p>含有 M 或 ℓ 的選項可以直接刪去；B 的單位也不是 m/s²。</p>'},
+{id:'q35',n:'第 35 題',g:3,tag:'107 指考・答對率 53%',t:'由半振幅的速率推平衡點的速率',s:'物體在光滑水平面作簡諧運動。位移為振幅一半時，速率為 v。通過平衡點時的速率是多少？',t0:.04,
+...ref({...BASIC,R:1,T:1,vec:'v',vl:70}),R:s=>[['位移',n2(Math.abs(Math.cos(2*P*s.t)))+' R','x'],['佔最大速率',n2(Math.abs(Math.sin(2*P*s.t)))+' 倍','v'],['轉過角度',Math.round(360*s.t)+'°']],go:'先拖到 R/2，記住速率箭頭的長度，再拖到平衡點比較。',
+K:[['位移為振幅一半','cosθ = 1/2，θ = <b>60°</b>。此時速率 v = (√3/2) v最大。',{t:1/6}],['平衡點的速率','就是<b>最大速率</b>。v最大 = v ÷ (√3/2) = 2√3 v/3 ≈ 1.15v。',{t:.25}]],
+o:['2v','2√3 v/3','v','√3 v/2','v/2'],c:[1],w:100,e:'<p>v = v最大 sin60° = (√3/2)v最大，v最大 = 2v/√3 = 2√3 v/3。</p><p>平衡點最快，答案一定大於 v，可以先刪去 C、D、E。A 是把位移的一半誤當成速率的一半。</p>'},
+{id:'q36',n:'第 36 題',g:3,tag:'107 指考修改',t:'由半振幅的加速度推端點的加速度',s:'物體在光滑水平面作簡諧運動。位移為振幅一半時，加速度量值為 a。端點的加速度量值是多少？',t0:.21,
+...ref({...BASIC,R:1,T:1,vec:'a',vl:70}),R:s=>[['位移',n2(Math.abs(Math.cos(2*P*s.t)))+' R','x'],['佔最大加速度',n2(Math.abs(Math.cos(2*P*s.t)))+' 倍','a'],['兩者的比例','永遠相同']],go:'拖曳金球，看位移和加速度的比例。',
+K:[['位移為振幅一半','加速度與位移成<b>正比</b>，所以這裡是最大值的一半。',{t:1/6}],['兩端點','位移變 2 倍，加速度也變 <b>2 倍</b>：2a。',{t:0}]],
+o:['2a','2√3 a/3','a','a/2','√3 a/2'],c:[0],w:100,e:'<p>a ∝ x。x = R/2 時為 a，x = R 時為 2a。</p><p>和第 35 題比較：加速度用正比，速率不是正比。</p>'},
+{id:'q37',n:'第 37 題',g:3,tag:'100 指考・答對率 57%',t:'比較重的人彈得快還是慢？',s:'彈跳繩可視為理想彈簧。甲最後以頻率 f 上下振盪；體重為甲 2 倍的乙用同一條繩，振盪頻率是多少？',P:{q:2},
+...duo({end:8,vis:10,s:s=>[{k:'b',T:2,len:80,ms:13,n:'甲：質量 m',tt:'頻率 f'},{k:'b',T:2*Math.sqrt(s.q),len:50+30*s.q,ms:11+3*s.q,c:CV,n:`乙：質量 ${s.q} m`,tt:'頻率 '+n2(1/Math.sqrt(s.q))+' f'}]}),C:[{id:'q',z:1,l:'乙的質量',o:[['m',1],['2m',2],['3m',3]]}],go:'播放，數一數相同時間內兩人各上下幾次。',
+K:[['同一條繩','力常數 k 相同。',{q:1,from:0,t:8}],['體重是 2 倍','平衡位置較低，而且上下振盪<b>比較慢</b>。',{q:2,from:0,t:8}],['頻率','T ∝ √m，T 變 √2 倍，所以 f 變 <b>1/√2 倍</b>。',{q:2,t:8}]],
+o:['2f','√2 f','f','f/√2','f/2'],c:[3],w:100,e:'<p>f = (1/2π)√(k/m)，m 變 2 倍，f 變 1/√2 倍。</p><p>平衡位置會變低，但不影響週期。</p>',note:'只表現最後的小幅振盪，沒有畫出剛跳下時繩子鬆弛的階段。'});
+{const FN=[t=>4*t*t-20,t=>Math.sqrt(900*t+100)-20,t=>35*Math.sin(2.1*t),t=>22*t-30,t=>32*Math.log(Math.max(.02,2*t))];
+add({id:'q38',n:'第 38 題',g:3,tag:'99 學測・答對率 41%',t:'哪個方程式像手臂的自然擺動？',s:'動畫角色的手臂要來回自然擺動。哪個方程式最符合手臂角度 θ 隨時間 t 的變化？（α、β 為定值）',P:{q:3},H:270,vis:7,end:()=>6,
+D(s){const F=FN[s.q],th=F(s.t),X=t=>206+t/6*160,Y=a=>134-Math.max(-75,Math.min(115,a))*.95,sx=96,sy=88,a=Math.max(-179,Math.min(179,th));return ci(sx,46,20,CW)+ln(sx,66,sx,164,CW,10)+ln(sx,162,sx-22,236,CW,8)+ln(sx,162,sx+22,236,CW,8)+ln(sx,sy,sx,sy+80,CD,1.5,'4 4')+ln(sx,sy,sx+70*sin(a),sy+70*cos(a),CY,9)+ci(sx+70*sin(a),sy+70*cos(a),8,CY,'#7a4c0d')+bx(20,238,160,4,CG,0)+ln(206,134,372,134)+ln(206,20,206,216)+tx(212,26,'θ','','#f3f8f6',1)+tx(372,152,'t','e','#f3f8f6',1)+crv(t=>[X(t),Y(F(t))],0,6,120,CD,2,'4 4')+crv(t=>[X(t),Y(F(t))],0,Math.max(.01,s.t),90,CX,3.5)+ci(X(s.t),Y(th),6,CY)},
+C:[{id:'q',z:1,l:'選一個方程式，讓手臂照著動',o:[['A ½αt² + β',0],['B √(αt + β)',1],['C α sin(βt)',2],['D αt + β',3],['E α log(βt)',4]]}],
+M:s=>['角度越變越快，手臂會<b>一直轉上去</b>，不會回來。','角度一直變大，只是越來越慢，也<b>不會回來</b>。','角度在正負之間<b>來回</b>，手臂前後擺動。','角度等速增加，手臂像時針一樣<b>一直轉</b>。','一開始變化劇烈，之後一直增加，<b>不會回來</b>。'][s.q],
+K:[['來回','角度要能變大再變小，<b>重複出現</b>，也就是週期性。',{q:2,from:0,t:6}],['自然擺動','像單擺一樣，在兩端慢、中間快。',{q:2,from:0,t:6}]],
+o:['½αt² + β','√(αt + β)','α sin(βt)','αt + β','α log(βt)'],c:[2],w:130,e:'<p>五個函數中只有正弦函數會週期性重複。</p>'})}
+add(
+{id:'q39',n:'第 39 題',g:3,t:'由 sin 函數求最大加速度',s:'物體的位置為 x = 0.25 sin(0.50t)，x 的單位為 cm、t 為 s。求最大加速度量值。',
+...gr({R:.25,x:t=>.25*Math.sin(t/2),v:t=>.125*Math.cos(t/2),a:t=>-.0625*Math.sin(t/2),vm:.125,am:.0625,y:t=>.25*Math.sin(t/2),max:.25,tm:6*P,T:4*P,T0:P,yl:'x（cm）',Rt:'0.25',tk:[[2*P,'2π'],[4*P,'4π'],[6*P,'6π s']],u:'cm',d:4,tf:t=>n2(t/P)+'π s',vis:12}),go:'用 sin 表示，代表 t = 0 時從平衡點出發。',
+K:[['sin 前面的 0.25','振幅 <b>R = 0.25 cm</b>。',{t:P,hl:'R'}],['t 前面的 0.50','<b>ω = 0.50 rad/s</b>，週期 T = 4π s。不是頻率。',{t:3*P,hl:'T'}],['最大加速度','在端點：Rω² = 0.25 × 0.50² = <b>0.0625 cm/s²</b>。',{t:P,hl:'a'}]],
+e:'<p>a最大 = Rω² = 0.25 × 0.50² = 0.0625 cm/s²。記得 ω 要平方。</p>'});
+// ===== 分科頂標與大考進階 =====
+{const w=Math.sqrt(10),E=4*P/w,X=x=>218+x/.6*88;
+add({id:'a1',n:'進階 1',g:4,t:'疊在上面的木塊何時滑動？',s:'2 kg 的振子 A 接在 30 N/m 的彈簧上，上面放 1 kg 的木塊 B，桌面光滑。A、B 間靜摩擦係數 0.5，g = 9.8 m/s²。要讓 B 不滑動，振幅最大多少？',P:{R:35},H:290,vis:9,end:()=>E,
+D(s){const R=s.R/100,c=Math.cos(w*s.t),x=X(R*c),z=slide(R,w,4.9,E),b=x+Math.max(-34,Math.min(34,X(z[Math.min(z.length-1,Math.round(s.t/E*(z.length-1)))])-x)),a=-R*w*w*c,ov=R*10>4.9+1e-9;return bx(4,84,10,92,'#a8683a',0)+bx(4,172,372,5,CG,0)+spr(14,x-34,146)+bx(x-34,122,68,50,CV)+tx(x,154,'A','m','#0c262c',17)+bx(b-20,90,40,32,ov?CA:CY)+tx(b,112,'B','m','#1d1605',17)+ar(b,74,b+Math.max(-1,Math.min(1,a/4.9))*52,74,CA)+(Math.abs(a)>.8?tx(b,60,'A 給 B 的摩擦力','m',CA,1):'')+ln(218,56,218,182,CD,1.5,'4 4')+ln(X(-R),190,X(R),190,CX,3)+tx(X(-R),207,'端點','m')+tx(X(R),207,'端點','m')+gauge(30,234,300,Math.abs(a),7,4.9,'B 需要的加速度','摩擦上限 μg = 4.9',Math.abs(a)>4.9001)},
+h:s=>[X(s.R/100*Math.cos(w*s.t)),146],m(s,x){s.t=Math.acos(Math.max(-1,Math.min(1,(x-218)/88*.6/(s.R/100))))/w},key:()=>.02,
+C:[{id:'R',l:'振幅 R',a:20,b:60,s:1,u:'cm'}],R:s=>[['角頻率 ω','√10 rad/s'],['端點加速度',n2(s.R/10)+' m/s²','a'],['上限 μg','4.90 m/s²']],M:s=>s.R===49?'剛好到達上限，<b>49 cm</b> 就是最大振幅。':s.R>49?'<b>B 會滑動</b>。播放看看 B 和 A 錯開。':'B 跟著 A 一起動。加大振幅，找出剛好不滑動的極限。',
+K:[['一起運動','不滑動時 A、B 是一個整體，質量 3 kg：ω² = k/m = 30/3 = <b>10</b>。',{t:0}],['靜摩擦係數 0.5','B 沒有接彈簧，水平方向<b>只靠摩擦力</b>帶動。摩擦力最多讓它有 μg = 4.9 m/s²。',{t:.1}],['哪裡最容易滑動','<b>端點</b>的加速度最大：Rω² = 10R。',{t:0}],['最大振幅','10R = 4.9，<b>R = 0.49 m</b>。',{R:49,t:0}]],
+o:['35 cm','39 cm','42 cm','46 cm','49 cm'],c:[4],w:100,e:'<p>整體：ω² = k/(m_A + m_B) = 30/3 = 10。對 B：m_B Rω² ≤ μ m_B g，R ≤ 0.5 × 9.8 / 10 = 0.49 m。</p>',note:'滑動後的畫面是示意：實際上 B 一滑動，A 的運動也會改變。'})}
+{const w=4*P,E=1;
+add({id:'a2',n:'進階 2',g:4,t:'木板上下動，物體何時離開？',s:'物體放在水平木板上，靜摩擦係數 0.4。木板沿<b>鉛直方向</b>以頻率 2 Hz 作簡諧運動，g = 9.8 m/s²。要讓物體不離開木板，最大振幅約多少？',P:{R:40},H:290,vis:7,end:()=>E,
+D(s){const R=s.R/1000,z=hop(R,w,9.8,E),[y,on]=z[Math.min(z.length-1,Math.round(s.t*(z.length-1)))],Yb=170-R*Math.cos(w*s.t)*800,Yo=170-y*800,N=on?Math.max(0,1-R*w*w*Math.cos(w*s.t)/9.8):0;return ln(60,170,320,170,CD,1.5,'4 4')+tx(56,175,'平衡點','e')+ln(60,170-R*800,320,170-R*800,CX,1.5,'4 4')+tx(56,175-R*800,'最高點','e')+ln(60,170+R*800,320,170+R*800,CX,1.5,'4 4')+tx(56,175+R*800,'最低點','e')+bx(120,Yb,140,10,CG)+bx(170,Yo-34,40,34,on?CY:CA)+ar(222,Yo-17,222,Yo-17+42,'#c9b6ff')+tx(232,Yo+20,'mg','','#c9b6ff',1)+(N>.05?ar(158,Yo-2,158,Yo-2-42*N,CX)+tx(148,Yo-20*N-2,'N','e',CX,1):'')+tx(374,24,on?'':'離開木板！','e',CA,17)},
+C:[{id:'R',l:'振幅 R',a:20,b:90,s:1,f:v=>(v/1000).toFixed(3)+' m'}],R:s=>[['端點加速度',n2(s.R/1000*w*w)+' m/s²','a'],['重力加速度','9.80 m/s²'],['最高點 N',s.R>62?'0（會離開）':n2(1-s.R/1000*w*w/9.8)+' mg','x']],
+M:s=>s.R>62?'最高點需要的向下加速度<b>超過 g</b>，重力來不及把物體拉下來，物體離開木板。':s.R===62?'最高點的正向力<b>幾乎為 0</b>，這就是極限。':'物體一直貼著木板。加大振幅，看最高點的 N 怎麼變小。',
+K:[['靜摩擦係數 0.4','木板只上下動，水平方向不需要力，摩擦力<b>用不到</b>。這是干擾條件。',{}],['頻率 2 Hz','ω = 2πf = <b>4π rad/s</b>。',{from:0,t:.5}],['哪裡最容易離開','<b>最高點</b>：加速度向下，正向力 N 最小。',{t:0}],['不離開的條件','最高點 N ≥ 0，也就是 Rω² ≤ g。R = 9.8/(4π)² ≈ <b>0.062 m</b>。',{R:62,t:0}]],
+o:['0.025','0.0375','0.05','0.0625','0.075'],c:[3],w:100,e:'<p>最高點：mg − N = mRω²，N ≥ 0 得 R ≤ g/ω² = 9.8/(4π)² ≈ 0.062 m，最接近 0.0625 m。</p>'})}
+{const X=x=>40+x*33.5,Y=y=>126-y*21,XP=P+P/6,W=(s,x,t)=>4*Math.sin(x+s.d*2*P*t);
+add({id:'a3',n:'進階 3',g:4,t:'波往哪邊傳？質點 P 怎麼動？',s:'繩上的橫波，振幅 4 m、週期 T。此刻質點 P 在 y = −2 m，速度鉛直向下。求波的傳遞方向、P 到最低點的時間，以及 P 此刻的速率與加速度。',P:{d:-1},H:250,vis:8,end:()=>1,
+D(s){let h=ln(40,126,372,126)+ln(40,24,40,226)+tx(46,30,'y（m）','','#f3f8f6',1)+tx(372,144,'x','e','#f3f8f6',1);for(const v of[4,2,-2,-4])h+=ln(40,Y(v),366,Y(v),CD,1,'3 5')+tx(34,Y(v)+5,(v<0?'−':'')+Math.abs(v),'e');const y=W(s,XP,s.t),v=s.d*Math.cos(XP+s.d*2*P*s.t);h+=crv(x=>[X(x),Y(W(s,x,0))],0,9.6,90,CD,2,'5 4')+crv(x=>[X(x),Y(W(s,x,s.t))],0,9.6,90,CV,3.5)+ln(X(XP),Y(4)-4,X(XP),Y(-4)+4,CY,1.5,'4 4')+ar(X(XP)+16,Y(y),X(XP)+16,Y(y)-v*44,CX)+ci(X(XP),Y(y),9,CY,'#7a4c0d')+tx(X(XP)-14,Y(y)+5,'P','e',CY,17);const d=s.d>0?-1:1;return h+ar(300,14,300+d*46,14,CV)+tx(d>0?290:310,19,'波向'+(d>0?'右':'左'),d>0?'e':'',CV,1)},
+C:[{id:'d',z:1,l:'假設波往哪邊傳',o:[['向左',1],['向右',-1]]}],R:s=>{const p=XP+s.d*2*P*s.t;return[['時間',n2(s.t)+' T'],['P 的位置',f(4*Math.sin(p),1)+' m','x'],['P 的速率',n2(Math.abs(Math.cos(p)))+' u','v']]},M:s=>s.d>0?'波向左傳：P 此刻<b>向下</b>走，符合題目。':'波向右傳：P 此刻<b>向上</b>走，和題目不符。換另一個方向。',
+K:[['P 的速度向下','P 接下來會變低，代表右邊的<b>波谷</b>要移過來，所以波向<b>左</b>傳。',{d:1,from:0,t:1/6}],['質點只上下動','波往旁邊傳，P 只沿著黃色虛線<b>上下</b>作簡諧運動。',{d:1,from:0,t:1}],['由 y = −2 到 y = −4','−2 是振幅的一半，離端點 60°，需要 <b>T/6</b>。',{d:1,from:0,t:1/6}],['P 此刻的速率','位移是振幅的一半：速率 <b>(√3/2)u</b>，加速度 <b>a/2</b>。',{d:1,t:0}]],
+e:'<p>(1) 向左　(2) T/6　(3) 速率 (√3/2)u，加速度量值 a/2</p><p>u 是平衡點的速率，a 是端點的加速度。</p>',note:'灰色虛線是 t = 0 的波形，也就是講義圖上的那一刻。'})}
+{const mi=k=>{const g=[t=>-Math.sin(t),t=>Math.cos(t),t=>-Math.cos(t),t=>-(t<P/2?t:t<1.5*P?P-t:t-2*P)*2/P,t=>(t<P/2?t:t<1.5*P?P-t:t-2*P)*2/P][k];return`<svg viewBox="0 0 120 64" style="max-width:130px;color:var(--ink)" role="img" aria-label="${['從 0 先往下的正弦曲線','從最大值開始的餘弦曲線','從最小值開始的曲線','從 0 先往下的折線','從 0 先往上的折線'][k]}"><path d="M10 4V60M10 32H116" stroke="currentColor" opacity=".5"/>${crv(t=>[10+t*15.5,32-g(t)*22],0,2*P,60,'#2b86c5',3)}</svg>`},X=t=>46+t/(2*P)*318;
+add({id:'a4',n:'進階 4',g:4,t:'由 a-t 圖找 v-t 圖',s:'簡諧運動的 a-t 圖從 0 開始，先變正、再變負，形狀為正弦曲線。對應的 v-t 圖是哪一個？',H:330,vis:9,once:1,end:()=>2*P,
+D(s){const t=s.t,a=Math.sin(t),v=-Math.cos(t),px=190-Math.sin(t)*110;let h=bx(66,44,248,4,CG,0)+ln(190,36,190,56,CD)+tx(190,72,'平衡點','m')+ci(px,46,10,CY,'#7a4c0d')+ar(px,26,px+v*46,26,CV)+ar(px,10,px+a*46,10,CA);for(const[y,l,k,fn,to]of[[136,'a',CA,Math.sin,2*P],[262,'v',CV,u=>-Math.cos(u),t]]){h+=ln(46,y,372,y)+ln(46,y-50,46,y+50)+tx(30,y-34,l,'m',k,17)+tx(372,y+17,'t','e');if(to>.01)h+=crv(u=>[X(u),y-fn(u)*40],0,to,90,k,3.5);h+=ci(X(t),y-fn(t)*40,6,CY)}return h+ln(X(t),86,X(t),314,CD,1.5,'4 4')},
+h:s=>[X(s.t),136-Math.sin(s.t)*40],m(s,x){s.t=Math.max(0,Math.min(2*P,(x-46)/318*2*P))},key:()=>.1,
+R:s=>[['時間',n2(s.t/2/P)+' T'],['加速度',n2(Math.sin(s.t))+' a₀','a'],['速度',f(-Math.cos(s.t))+' v₀','v']],go:'先猜 v-t 圖的樣子，再播放，讓模型把它畫出來。',
+K:[['t = 0 時 a = 0','物體在<b>平衡點</b>，速率最大，所以 v 不會是 0。A、D、E 刪去。',{t:0}],['接下來 a 為正','物體要往負的方向走，加速度才會變正，所以 v 一開始是<b>負的最大</b>。',{from:0,t:P/4}],['a 最大時','物體在端點，<b>v = 0</b>。a 就是 v-t 圖的斜率，此時斜率最大。',{t:P/2}],['a 為正的期間','v 一直<b>增加</b>：從負的最大，變成正的最大。',{from:0,t:P}]],
+o:[0,1,2,3,4].map(mi),c:[2],w:150,e:'<p>a = a₀ sin ωt 時，v = −v₀ cos ωt，從負的最大值開始。B 是 +cos，那時加速度一開始應為負。</p>'})}
+{const cx=120,cy=140,r=90,g=s=>360*s.t/12;
+add({id:'a5',n:'進階 5',g:4,t:'鉛直方向的簡諧運動',s:'質點沿鉛直方向運動，y = 30 sin(πt/6)，單位 cm、s。求 t = 7 s 時的速度量值。',P:{vec:'v'},H:270,vis:7,end:()=>12,
+D(s){const c=circ({cx,cy,r,from:0,th:g(s),vec:s.vec,v:1}),x=cx+r+70;let h=c.h+ln(x,cy-r-10,x,cy+r+10,CG,4)+ln(cx+r+26,c.Y,x,c.Y,'#f0d48a',2,'5 4');for(const[k,l]of[[1,'+30 cm'],[0,'平衡點 0'],[-1,'−30 cm']])h+=ln(x-6,cy-k*r,x+6,cy-k*r)+tx(x+34,cy-k*r+5,l);if(c.V)h+=ar(x+18,c.Y,x+18,c.Y+c.V[1],c.V[2]);return h+ci(x,c.Y,9,'#06181c','#f3f8f6',2)+tx(6,20,'參考圓')+tx(6,262,`轉過 ${Math.round(g(s))}°`,'','#f0d48a',1)},
+h:s=>[cx+r*cos(g(s)),cy-r*sin(g(s))],m(s,x,y){s.t=((Math.atan2(cy-y,x-cx)*180/P+360)%360)/30},key:()=>1/6,
+C:[{id:'vec',l:'箭頭顯示',o:[['速度','v'],['加速度','a']]}],R:s=>[['時間 t',n2(s.t)+' s'],['位移 y',f(30*sin(g(s)),1)+' cm','x'],['速度 v',f(5*P*cos(g(s)),1)+' cm/s','v']],go:'這次看的是<b>高度</b>：光從左邊水平照過來，影子在右邊的直線上下移動。',
+K:[['用 sin 表示','t = 0 時 y = 0，從<b>平衡點</b>開始向上。',{from:0,t:1}],['t = 7 s','轉了 7 × 30° = <b>210°</b>，在平衡點下方，正往下走。',{from:0,t:7,vec:'v'}],['速度量值','取<b>鉛直</b>分量：Rω × |cos210°| = 5π × √3/2。',{t:7,vec:'v'}]],
+o:['5π','10π','5π/2','5√3π/2','10√3π/3'],c:[3],w:100,e:'<p>|v| = 30 × (π/6) × |cos210°| = 5√3π/2 ≈ 13.6 cm/s。</p><p>和範例 2 類題比較：數字相同，但 cos 換成 sin，答案就不同。先看 t = 0 時從哪裡出發。</p>'})}
+
+let D={a:{},st:{}},cur=null,s=null,pick={},say='',on=false,last=0,tw=null,drag=false,act=-1;const KEY='shm-handbook-v1';try{D={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}},G=['範例與類題','單元練習：觀念','單元練習：計算與應用','單元練習：素養與大考題','分科頂標與大考進階'];
+const btn=(d,t,c='',x='')=>`<button data-k="${d}" class="${c}" ${x}>${t}</button>`;
+const init=m=>({t:m.t0??0,...m.P});
+function list(){document.title='簡諧運動 講義逐題模型';$('app').innerHTML=`<section class="band lab"><div class="in"><h1>簡諧運動：講義逐題模型</h1><p class="stem">依講義題目順序排列。每題先點「題目線索」，看題目的話在模型裡代表什麼，再自己拖曳、調整，最後作答。</p></div></section><section class="band"><div class="in">${G.map((g,i)=>`<h2>${g}</h2><ul class="li">${M.filter(m=>m.g===i).map(m=>`<li><a href="#${m.id}"><b>${m.n}</b><span>${m.t}</span><i>${D.st[m.id]?'★':''}${qs(m).some((_,j)=>D.a[m.id+'-'+j])?' <span style="color:var(--x)">已作答</span>':''}</i></a></li>`).join('')}</ul>`).join('')}<p class="note">題目依講義內容改寫成重點，完整題目請看講義。作答紀錄與星號只存在這台裝置的瀏覽器。</p></div></section>`}
+const qs=m=>m.qs||[{o:m.o,c:m.c,e:m.e,w:m.w}];
+function page(){const m=cur,i=M.indexOf(m);document.title=`${m.n} ${m.t}`;
+ $('app').innerHTML=`<nav class="bar"><div>${btn('prev','← 上一題','',i?'':'disabled')}${btn('home','題目列表')}${btn('next','下一題 →','',i<M.length-1?'':'disabled')}</div></nav>
+ <section class="band lab"><div class="in"><p class="tag">${m.n}${m.tag?'　'+m.tag:''}</p><h1>${m.t}</h1><p class="stem">${m.s}</p>
+ <p class="s" style="margin-top:14px">題目線索：點一下，看它在模型裡是什麼</p><div class="pl">${m.K.map((k,j)=>btn('c:'+j,k[0])).join('')}</div>
+ <div class="two"><div><div class="say" id="say" role="status"></div><svg id="sv" viewBox="0 0 380 ${m.H}" role="group" aria-label="${m.t}模型"><g id="art"></g>${m.h?`<circle class="hd" id="hd" r="26" fill="transparent" tabindex="0" role="slider" aria-label="拖曳物體，也可用左右方向鍵" aria-valuemin="0" aria-valuemax="100"/>`:''}</svg></div>
+ <div>${m.still?'':`<div class="ctl">${btn('play','播放','go')}<input id="t" type="range" min="0" max="1000" aria-label="時間">${btn('zero','歸零')}</div>`}<div class="nums" id="nm"></div><div id="cs">${(m.C||[]).map(c=>c.o?`<div class="seg"><span>${c.l}</span>${c.o.map((o,j)=>btn(`g:${c.id}:${j}`,o[0])).join('')}</div>`:`<div class="sl"><label for="c_${c.id}">${c.l}</label><output id="o_${c.id}"></output><input id="c_${c.id}" data-c="${c.id}" type="range" min="${c.a}" max="${c.b}" step="${c.s}"></div>`).join('')}</div>${m.C?`<div class="act">${btn('reset','回到一開始')}</div>`:''}</div></div></div></section>
+ <section class="band"><div id="an"></div>${m.note?`<p class="note"><b>模型說明：</b>${m.note}</p>`:''}</section>`;ans();draw()}
+function ans(){const m=cur;$('an').innerHTML=qs(m).map((q,j)=>{const id=m.id+'-'+j,a=D.a[id],dn=a!=null,p=pick[id]||[];if(!q.o)return`<div class="ans"><h2>${q.q||'看懂之後，核對答案'}</h2>${dn?`<div class="sol">${q.e}</div>`:''}<div class="act">${dn?btn('re:'+j,'收起答案'):btn('sh:'+j,'看答案與解法','go')}${j===0?star():''}</div></div>`;
+  const ok=dn&&String([...a].sort())===String(q.c),L=q.o.length===2?['','']:['(A) ','(B) ','(C) ','(D) ','(E) '];
+  return`<div class="ans"><h2>${q.q||'作答'}${q.c.length>1?'（多選）':''}</h2><div class="ops" style="--w:${q.w||140}px">${q.o.map((o,i)=>`<button class="op ${dn?q.c.includes(i)?'r':a.includes(i)?'w':'':''}" data-k="o:${j}:${i}" aria-pressed="${!dn&&p.includes(i)}" ${dn?'disabled':''}>${L[i]}${o}</button>`).join('')}</div>${dn?`<div class="sol" role="status"><p><b>${ok?'答對了。':'正確答案是 '+q.c.map(i=>q.o.length===2?q.o[i]:'ABCDE'[i]).join('')+'。'}</b></p>${q.e}</div>`:''}<div class="act">${dn?btn('re:'+j,'重做'):btn('sv:'+j,'儲存答案','go',p.length?'':'disabled')}${j===0?star():''}</div></div>`}).join('')}
+const star=()=>btn('star',D.st[cur.id]?'★ 已標記':'☆ 標記星號','',`aria-pressed="${!!D.st[cur.id]}"`);
+function draw(){const m=cur,e=m.end?.(s)||1;s.t=Math.max(0,Math.min(s.t,e));$('art').innerHTML=m.D(s);if(m.h){const[x,y]=m.h(s);$('hd').setAttribute('cx',x);$('hd').setAttribute('cy',y);$('hd').setAttribute('aria-valuenow',Math.round(s.t/e*100))}
+ if($('t'))$('t').value=s.t/e*1000;$('nm').innerHTML=(m.R?.(s)||[]).map(([l,v,c])=>`<div class="${c||''}">${l}<b>${v}</b></div>`).join('');
+ for(const c of m.C||[]){if(c.o)c.o.forEach((o,j)=>document.querySelector(`[data-k="g:${c.id}:${j}"]`).setAttribute('aria-pressed',s[c.id]===o[1]));else{$('c_'+c.id).value=s[c.id];$('o_'+c.id).textContent=c.f?c.f(s[c.id]):s[c.id]+' '+(c.u||'')}}
+ $('say').innerHTML=say||m.M?.(s)||m.go||'';document.querySelectorAll('.pl button').forEach((b,i)=>b.setAttribute('aria-pressed',i===act))}
+const play=p=>{if(p&&!on){on=true;last=performance.now();requestAnimationFrame(tick)}else if(!p)on=false;const b=document.querySelector('[data-k=play]');if(b)b.textContent=p?'暫停':'播放'};
+function tick(n){if(!on||!cur)return;const d=Math.max(0,Math.min(.05,(n-last)/1000)),e=cur.end(s);last=n;if(tw!=null){const v=e/Math.min(cur.vis,5)*d,k=Math.sign(tw-s.t);if(Math.abs(tw-s.t)<=v){s.t=tw;tw=null;play(false)}else s.t+=k*v}else{s.t+=e/cur.vis*d;if(s.t>=e){if(cur.once){s.t=e;play(false)}else s.t-=e}}draw();if(on)requestAnimationFrame(tick)}
+const free=()=>{say='';act=-1;tw=null};
+function route(){play(false);const id=location.hash.slice(1),m=M.find(x=>x.id===id);cur=m||null;pick={};free();if(m){s=init(m);page()}else list();scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const[k,x,y]=b.dataset.k.split(':'),i=M.indexOf(cur);
+ if(k==='home')location.hash='';if(k==='prev')location.hash=M[i-1].id;if(k==='next')location.hash=M[i+1].id;
+ if(k==='play'){const p=!on||tw!=null;free();play(false);if(p){if(cur.once&&s.t>=cur.end(s))s.t=0;play(true)}draw()}
+ if(k==='zero'){play(false);free();s.t=0;draw()}if(k==='reset'){play(false);free();s=init(cur);draw()}
+ if(k==='g'){free();const c=cur.C.find(c=>c.id===x);s[x]=c.o[+y][1];c.z&&(s.t=0);draw()}
+ if(k==='c'){const q=cur.K[+x];play(false);act=+x;say=q[1];const z=typeof q[2]==='function'?q[2](s):{...q[2]},t=z.t,fr=z.from;delete z.t;delete z.from;for(const h of['hl','tan'])delete s[h];Object.assign(s,z);if(fr!=null)s.t=fr;if(t!=null&&Math.abs(t-s.t)>1e-9&&!matchMedia('(prefers-reduced-motion:reduce)').matches){tw=t;play(true)}else if(t!=null)s.t=t;draw()}
+ if(k==='star'){D.st[cur.id]=!D.st[cur.id];save();ans()}
+ const q=qs(cur||{})[+x],id=cur?.id+'-'+x;
+ if(k==='o'){const p=pick[id]||[],v=+y;pick[id]=q.c.length===1?[v]:p.includes(v)?p.filter(z=>z!==v):[...p,v];ans()}
+ if(k==='sv'){D.a[id]=pick[id];save();ans()}if(k==='sh'){D.a[id]=[];save();ans()}if(k==='re'){delete D.a[id];pick[id]=[];save();ans()}});
+document.addEventListener('input',e=>{const c=e.target.dataset.c;if(c){free();s[c]=+e.target.value;draw()}else if(e.target.id==='t'){play(false);free();s.t=e.target.value/1000*cur.end(s);draw()}});
+const pos=e=>{const v=$('sv'),r=v.getBoundingClientRect();return[(e.clientX-r.left)*380/r.width,(e.clientY-r.top)*380/r.width]};
+document.addEventListener('pointerdown',e=>{if(e.target.id!=='hd')return;e.preventDefault();e.target.focus({preventScroll:true});play(false);free();drag=true;e.target.setPointerCapture(e.pointerId)});
+document.addEventListener('pointermove',e=>{if(drag){cur.m(s,...pos(e));draw()}});for(const n of['pointerup','pointercancel'])document.addEventListener(n,()=>drag=false);
+document.addEventListener('keydown',e=>{if(e.target.id!=='hd')return;const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();play(false);free();const E=cur.end(s);s.t=((s.t+d*cur.key(s))%E+E)%E;draw()});
+addEventListener('hashchange',route);route();
+
+}</script></body></html>
