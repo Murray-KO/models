@@ -28,10 +28,12 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 <main>
 <h1>互動教學模型</h1>
 <p>點選名稱即可開啟，手機與電腦都能使用。</p>
-{% comment %} 依檔名自動分區：含「學測115」→ 第 2 區；含「簡諧運動」→ 第 1 區；其餘 → 其他模型 {% endcomment %}
+{% comment %} 依檔名自動分區：含「學測115」→ 第 2 區；含「簡諧運動」→ 第 1 區；檔名含「歷屆考題」的 PDF → 第 3 區；其餘網頁 → 其他模型 {% endcomment %}
 {% capture shm %}{% for f in site.static_files %}{% if f.extname == ".html" %}{% unless f.basename contains "學測115" or f.basename contains "講義逐題" %}{% if f.basename contains "簡諧運動" %}<li><a href=".{{ f.path | uri_escape }}">{{ f.basename | replace: "_", " " | escape }}</a></li>
 {% endif %}{% endunless %}{% endif %}{% endfor %}{% endcapture %}
 {% capture gsat %}{% for f in site.static_files %}{% if f.extname == ".html" %}{% if f.basename contains "學測115" %}<li><a href=".{{ f.path | uri_escape }}">{{ f.basename | replace: "_", " " | escape }}</a></li>
+{% endif %}{% endif %}{% endfor %}{% endcapture %}
+{% capture exam %}{% for f in site.static_files %}{% if f.extname == ".pdf" %}{% if f.basename contains "歷屆考題" %}<li><a href=".{{ f.path | uri_escape }}">{{ f.basename | replace: "_", " " | escape }}<span>PDF，可直接開啟或下載列印</span></a></li>
 {% endif %}{% endif %}{% endfor %}{% endcapture %}
 {% capture other %}{% for f in site.static_files %}{% if f.extname == ".html" %}{% unless f.basename contains "學測115" %}{% unless f.basename contains "簡諧運動" %}<li><a href=".{{ f.path | uri_escape }}">{{ f.basename | replace: "_", " " | escape }}</a></li>
 {% endunless %}{% endunless %}{% endif %}{% endfor %}{% endcapture %}
@@ -42,6 +44,9 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 <h2>2. 115 學測自然科模型</h2>
 <ul>
 {{ gsat }}</ul>
+<h2>3. 學測自然科歷屆考題分析</h2>
+<ul>
+{{ exam }}</ul>
 {% assign rest = other | strip %}{% if rest != "" %}<h2>其他模型</h2>
 <ul>
 {{ other }}</ul>
