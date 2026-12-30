@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>靜電學 感應起電與接觸起電</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f24);--ink:light-dark(#10282e,#eaf3f2);--sub:light-dark(#4b6066,#a9bfc1);--line:light-dark(#cfd9da,#2c484f);--x:light-dark(#0b7a58,#6fe0b8);--v:light-dark(#1767b0,#7cc4ff);--a:light-dark(#bf3f1a,#ff9270);--hl:light-dark(#fbe7b8,#1a3f47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,42px);line-height:1.15}h2{font-size:24px;line-height:1.35;margin-bottom:14px}h3{font-size:18px;margin-bottom:4px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.s{color:var(--sub);font-size:15px}
+button,select,input{font:inherit;color:inherit}button,select{min-height:44px;border-radius:8px;cursor:pointer;padding:0 10px;background:none;border:1px solid var(--line)}
+button[aria-pressed=true]{background:#f0b94a;color:#1d1605;border-color:#f0b94a;font-weight:700}
+:focus-visible{outline:3px solid #f0b94a;outline-offset:2px}
+.x{color:var(--x)}.v{color:var(--v)}.a{color:var(--a)}
+.lab{color-scheme:dark;background:#12343b;color:#f3f8f6;--ink:#f3f8f6;--sub:#b5cccd;--line:#4a747d;--x:#6fe0b8;--v:#7cc4ff;--a:#ff9270}
+.lab .g{display:grid;gap:16px 36px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+@media(min-width:680px){.lab .g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+svg{display:block;width:100%;max-width:560px;margin:auto;user-select:none;-webkit-user-select:none}svg text{font-size:13px;fill:var(--sub)}svg .b{font-size:17px;font-weight:700;fill:currentColor}
+.dr{cursor:grab;touch-action:none}.dr:focus{outline:none}.dr:focus-visible .hit{stroke:#f0b94a;stroke-width:2}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>*{flex:1 1 auto}.go{background:#f0b94a;color:#1d1605;border:0;font-weight:700}
+.msg{font-size:18px;font-weight:700;line-height:1.5;min-height:54px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.nums b{display:block;font-size:clamp(18px,2.4vw,23px);line-height:1.3;font-variant-numeric:tabular-nums}
+.sl{display:grid;grid-template-columns:auto 1fr;margin-top:10px}.sl output{text-align:right;font-weight:700}.sl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#f0b94a}
+.c3{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.hl{background:var(--hl)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}details p{padding-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bar{position:sticky;top:0;z-index:2;background:#0c262c;color:#f3f8f6;color-scheme:dark;--line:#4a747d}.bar div{max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:6px max(2vw,10px)}.bar button{padding:0 12px;border:0}.bar button:last-child{justify-self:end}.bar button:first-child{justify-self:start}.bar button:disabled{opacity:.3}
+.lab{padding-top:22px}.lab h1{font-size:clamp(24px,4vw,32px)}.lab .tag{color:#f0d48a;font-weight:700;font-size:15px}.stem{margin-top:8px;max-width:760px;font-size:17px}
+.pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.pl button{border-radius:22px;padding:4px 14px;text-align:left;line-height:1.35;min-height:44px}
+.say{background:#1d4750;border-radius:8px;padding:12px 16px;margin:12px 0;min-height:76px}.say b{color:#f0d48a}
+.two{display:grid;gap:8px 40px;grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:6px}.ctl input{width:100%;height:44px;margin:0;accent-color:#f0b94a}.ctl button{padding:0 14px}
+.sl{margin-top:6px}.sl input{height:44px}.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.seg span{width:100%;font-size:15px;color:var(--sub)}.seg button{flex:1 1 auto}
+.op{display:block;width:100%;text-align:left;margin-bottom:8px;padding:8px 14px;line-height:1.45}.ops{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--w,300px)),1fr))}.ops .op{margin:0}
+.op.r{border:2px solid var(--x);color:var(--x);background:none;font-weight:700}.op.w{border:2px solid var(--a);color:var(--a);background:none;font-weight:700}button:disabled{cursor:default}.act button:disabled{opacity:.45}
+.ans{max-width:760px;margin:0 auto 34px}.ans h2{font-size:20px;margin-bottom:10px}.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.act button{padding:0 16px}.sol{background:var(--hl);border-radius:8px;padding:14px 18px;margin-top:12px}.sol p+p{margin-top:8px}
+.note{max-width:760px;margin:0 auto;font-size:15px;color:var(--sub)}
+.li{list-style:none;padding:0;margin:0 0 36px;display:grid;gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.li a{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;align-items:baseline}.li a:hover{color:var(--x)}.li b{font-size:15px}.li i{font-style:normal;color:#d18a00}
+#sv .hd{cursor:grab;touch-action:none}#sv .hd:focus{outline:none}#sv .hd:focus-visible{stroke:#f0b94a;stroke-width:2}
+
+#tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px}#tb button{padding:6px 4px;line-height:1.3;font-weight:700}#tb small{display:block;font-weight:400;font-size:14px}
+#sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.lab table{margin-top:4px}.lab th,.lab td{font-size:16px}.lb{font-size:15px;color:#f0d48a;font-weight:700;margin-top:14px}#say{min-height:102px}
+</style></head><body>
+<main><section class="band lab"><div class="in"><h1>感應起電與接觸起電</h1>
+<p class="stem">盯著看：<b style="color:#ff8f7a">紅色正電荷</b>有沒有移動？<b style="color:#7cc4ff">藍色電子</b>往哪裡跑？</p>
+<div id="tb"></div><div class="say" id="say" role="status"></div>
+<div class="two"><div><svg id="sv" viewBox="0 0 380 266" role="img" aria-label="金屬球上的正電荷與電子"><g id="art"></g></svg><table id="ta"></table></div>
+<div><p class="lb">一步一步做</p><div id="sp"></div><div class="act" id="dm"></div><p class="lb">自己操作</p><div id="ct"></div></div></div></div></section>
+<section class="band"><div class="in" style="max-width:760px"><h2>兩種起電，差在哪裡？</h2><table><thead><tr><th></th><th>感應起電</th><th>接觸起電</th></tr></thead><tbody>
+<tr><td>有沒有碰到帶電體</td><td>沒有</td><td>有</td></tr><tr><td>電子從哪裡來、往哪裡去</td><td>大地，或另一個導體</td><td>原本的帶電體</td></tr><tr><td>電性和帶電體比</td><td>相反（接地時）</td><td>相同</td></tr><tr><td>帶電體原本的電量</td><td>不變</td><td>減少</td></tr><tr><td>正電荷有沒有移動</td><td>沒有</td><td>沒有</td></tr></tbody></table>
+<p style="margin-top:14px"><b>共同原則：</b>金屬中只有電子會移動。球帶正電是因為<b>少了電子</b>，不是多了正電荷。所有物體的電荷加起來，前後不變。</p><p class="s" style="margin-top:8px">「接觸起電」這一欄，指帶電體碰到原本中性的導體。</p></div></section>
+<section class="band" style="padding-top:0"><div id="an"></div>
+<p class="note"><b>模型說明：</b>每個球只畫 10 個正電荷和 10 個電子，用來計數；真實金屬中的數量極多，而且遠大於移動的電子數。感應的電荷數與分布是簡化過的示意。</p></section></main>
+<script>{
+// ===== 靜電模型：正電荷固定，只有電子移動 =====
+const $=i=>document.getElementById(i),P=Math.PI,n1=x=>x.toFixed(1),N=10,R=54,CYY=132;
+const RED='#ff8f7a',BLU='#7cc4ff',YEL='#f0b94a',GR='#8fb0b5';
+const tx=(x,y,s,a='m',c='',z=0)=>`<text x="${n1(x)}" y="${n1(y)}" ${a==='m'?'text-anchor="middle"':a==='e'?'text-anchor="end"':''} style="${c?'fill:'+c+';':''}${z?`font-size:${z}px;font-weight:700`:''}">${s}</text>`;
+const sg=q=>q>0?'+'+q:q<0?'−'+-q:'0';
+const site=i=>(i+.5)*2*P/N; // 正電荷所在角度
+const plus=(cx,i)=>[cx+43*Math.cos(site(i)),CYY-43*Math.sin(site(i))];
+// 每個位置的電子：0 個（缺電子）、1 個（中性）、2 個（多電子）
+const slot=(cx,i,k)=>k?[cx+27*Math.cos(site(i)),CYY-27*Math.sin(site(i))]:[cx+43*Math.cos(site(i)+P/N),CYY-43*Math.sin(site(i)+P/N)];
+const even=(k,L)=>{const o=[];for(let j=0;j<k;j++)o.push(L[Math.floor((j+.5)*L.length/k)]);return o};
+// 導體上的電荷分布。Q 淨電荷；dir=-1 表示外來電荷在左、1 在右；a 為靠近側的感應電荷（含正負號）；far 時其餘電荷集中在遠側
+function dist(Q,dir,a,far){const q=Array(N).fill(0),by=[...q.keys()].sort((x,y)=>dir*(Math.cos(site(y))-Math.cos(site(x)))||x-y),m=Math.abs(a);for(let j=0;j<m;j++)q[by[j]]+=Math.sign(a);
+ const r=Q-a,k=Math.abs(r);if(k){const rest=far||m?by.slice(m).reverse().slice(0,Math.max(k,far&&!m?6:k)):[...Array(N).keys()];for(const i of(m||far?(far&&!m?even(k,rest.sort((x,y)=>x-y)):rest.slice(0,k)):even(k,rest)))q[i]+=Math.sign(r)}return q}
+// ----- 三個情境 -----
+let s,E=[],seq=null,tab=0;
+const near=(v,m)=>Math.round(m*Math.max(0,Math.min(1,(v-.3)/.6)));
+const TAB=[
+{name:'感應起電',sub:'接地',init:{r:0,g:0,sgn:1,w:'R',Q:0},
+ rod:s=>6+s.r*140,bodies:s=>[{id:'A',x:240,n:'金屬球',q:s.Q}],
+ rule(s){const m=near(s.r,3);if(s.g)s.Q=-s.sgn*m},
+ q(s){const m=near(s.r,3);return[dist(s.Q,-1,-s.sgn*m,0)]},
+ wire:s=>s.w==='R'?[[294,132],[346,132],[346,222]]:[[206,174],[206,214],[346,214],[346,222]],
+ msg(s){const m=near(s.r,3),p=s.sgn>0;if(s.g&&m)return p?'帶正電的棒子吸引電子，<b>電子從大地流進球</b>，補滿右側缺少的電子。球的淨電荷變成負的。':'帶負電的棒子排斥電子，<b>電子從球流進大地</b>。球缺少電子，淨電荷變成正的。';
+  if(s.g)return s.was?'地線還接著，棒子就先離開了：電子又<b>流回去</b>，球恢復中性，起電失敗。':'球接地了，但附近沒有帶電體，電子不需要移動。';
+  if(s.Q&&m)return'地線拆掉了，電子進出的路被切斷，<b>電荷留在球上</b>。棒子還在，所以電荷集中在靠近棒子的一側。';
+  if(s.Q)return`棒子移開，電荷分散到整個球面。球帶<b>${p?'負':'正'}電</b>，和棒子<b>相反</b>。棒子的電荷沒有減少。`;
+  if(m)return p?'電子被吸向左側，右側留下沒有配對的正電荷。只是<b>重新分布</b>，淨電荷仍是 0。':'電子被推向右側，左側留下沒有配對的正電荷。只是<b>重新分布</b>，淨電荷仍是 0。';
+  if(s.was)return'棒子先離開，多出或缺少的電子已經從地線<b>流回去</b>了。這時再拆地線也沒用，球仍是<b>中性</b>，起電失敗。';
+  return'球是中性的：10 個正電荷、10 個電子，數量相等。'},
+ steps:[['① 棒子靠近',{r:1}],['② 接地',{g:1}],['③ 拆掉地線',{g:0}],['④ 移開棒子',{r:0}]],
+ demo:[['示範正確順序',[{r:0,g:0,Q:0},{r:1},{g:1},{g:0},{r:0}]],['如果先移開棒子？',[{r:0,g:0,Q:0},{r:1},{g:1},{r:0},{g:0}]]],
+ ctl:[['r','棒子的位置','遠','近']],seg:[['sgn','棒子帶的電',[['正電',1],['負電',-1]]],['g','地線',[['未接地',0],['接地',1]]],['w','地線接在哪一側',[['遠離棒子（右）','R'],['靠近棒子（左）','L']]]],zero:['sgn']},
+{name:'感應起電',sub:'兩球分開',init:{r:0,d:0,sgn:1,A:0,B:0},
+ rod:s=>6+s.r*78,bodies:s=>[{id:'A',x:176,n:'甲球',q:s.A},{id:'B',x:284+34*s.d,n:'乙球',q:s.B}],
+ rule(s){if(s.d<.04){const m=near(s.r,3);s.A=-s.sgn*m;s.B=s.sgn*m}},
+ q(s){const m=near(s.r,3),j=s.d<.04;return j?[dist(s.A,-1,s.A,0),dist(s.B,-1,0,1)]:[dist(s.A,-1,m?-s.sgn*Math.min(m,Math.abs(s.A)||1):0,0),m&&s.B?dist(s.B,-1,0,1):dist(s.B,-1,m?-s.sgn:0,0)]},
+ msg(s){const m=near(s.r,3),p=s.sgn>0,j=s.d<.04;if(j&&m)return p?'兩球相連，等於一個大導體。電子從<b>乙球流到甲球</b>，靠近帶正電的棒子。':'兩球相連，等於一個大導體。電子被推開，從<b>甲球流到乙球</b>。';
+  if(j)return'兩球相連，都是中性。電子可以在兩球之間自由移動。';
+  if(!s.A)return m?'兩球已分開，電子過不去，只能在各自的球內重新分布。兩球都仍是<b>中性</b>。':s.was?'棒子先離開，電子就回到原位，之後再分開，兩球都是<b>中性</b>。':'兩球分開，都是中性。';
+  return m?'棒子還在時就分開，電子<b>回不去</b>了。甲、乙帶的電量相等、電性相反。':`棒子移開後，電荷分散到整個球面。甲帶<b>${p?'負':'正'}</b>電，乙帶<b>${p?'正':'負'}</b>電，總和仍是 0。`},
+ steps:[['① 棒子靠近',{r:1}],['② 分開兩球',{d:1}],['③ 移開棒子',{r:0}],['④ 讓兩球再相碰',{d:0}]],
+ demo:[['示範正確順序',[{r:0,d:0},{r:1},{d:1},{r:0}]],['如果先移開棒子？',[{r:0,d:0},{r:1},{r:0},{d:1}]]],
+ ctl:[['r','棒子的位置','遠','近'],['d','兩球的距離','相連','分開']],seg:[['sgn','棒子帶的電',[['正電',1],['負電',-1]]]],zero:['sgn']},
+{name:'接觸起電',sub:'兩球相碰',init:{d:1,A:4,B:0,a0:4,b0:0,hit:0},
+ bodies:s=>[{id:'A',x:84,n:'甲球',q:s.A},{id:'B',x:192+124*s.d,n:'乙球',q:s.B}],
+ rule(s){if(s.d<.04){const t=s.A+s.B;s.A=s.B=t/2;s.hit=1}},
+ q(s){const j=s.d<.04,c=1-s.d;if(j)return[dist(s.A,1,0,1),dist(s.B,-1,0,1)];const m=c>.45&&s.A&&s.B===0?2:0;return[dist(s.A,1,0,0),dist(s.B,-1,-Math.sign(s.A)*m,0)]},
+ msg(s){const j=s.d<.04,a=s.a0,b=s.b0,t=(a+b)/2,to=a>t?'乙球流到甲球':'甲球流到乙球',k=Math.abs(a-t);if(j)return a===b?'兩球帶電相同，接觸後電子<b>不需要移動</b>。':`接觸後，${k} 個電子從<b>${to}</b>，直到兩球帶電相同。正電荷沒有移動。`;
+  if(s.hit)return`分開後，兩球各帶 <b>${sg(t)}</b>。總電荷 ${sg(a)} 加 ${sg(b)} 等於 ${sg(a+b)}，前後<b>不變</b>，由兩個相同的球平分。`;
+  if(s.B===0&&1-s.d>.45)return'還沒碰到，乙球的電子已經重新分布，但沒有電子跑到另一個球，淨電荷仍是 0。';return a>0?'甲球缺少電子，所以帶正電。讓兩球相碰，猜猜看哪一種電荷會移動。':'甲球有多餘的電子，所以帶負電。讓兩球相碰，猜猜看電子往哪邊跑。'},
+ steps:[['① 靠近',{d:.35}],['② 接觸',{d:0}],['③ 分開',{d:1}]],
+ demo:[['示範完整過程',[{d:1,reset:1},{d:.35},{d:0},{d:1}]]],
+ ctl:[['d','兩球的距離','接觸','分開']],seg:[['a0','甲球一開始帶電',[['+4',4],['−4',-4]]],['b0','乙球一開始帶電',[['0',0],['+2',2],['−2',-2]]]],zero:['a0','b0']}];
+// ----- 電子 -----
+function layout(){const t=TAB[tab],B=t.bodies(s),q=t.q(s);return B.map((b,i)=>{const L=[];q[i].forEach((v,k)=>{const c=1-v;for(let j=0;j<c;j++)L.push([k,j])});return{...b,L}})}
+function reset(o={}){s={...TAB[tab].init,...o};if(tab===2){s.A=s.a0;s.B=s.b0;s.hit=0}E=[];for(const b of layout())for(const[i,k]of b.L){const[x,y]=slot(b.x,i,k);E.push({b:b.id,i,k,x,y,w:[],h:Math.random()*6})}key=''}
+let key='';
+function settle(){const t=TAB[tab];t.rule(s);const B=layout(),k=B.map(b=>b.L.join()).join('|');if(k===key)return;key=k;
+ const have=id=>E.filter(e=>e.b===id&&!e.out);
+ for(const b of B){let d=b.L.length-have(b.id).length;while(d>0){const c=B.find(o=>o!==b&&have(o.id).length>o.L.length);if(c){const mx=(b.x+c.x)/2,e=have(c.id).sort((p,q)=>Math.abs(p.x-mx)-Math.abs(q.x-mx))[0];e.b=b.id;e.w=[[mx,CYY]]}else if(t.wire){const w=t.wire(s);E.push({b:b.id,x:w[w.length-1][0],y:w[w.length-1][1],w:[...w].reverse().slice(1).map(p=>[...p]),h:Math.random()*6,dl:d*.28})}else break;d--}}
+ for(const b of B){let d=have(b.id).length-b.L.length;if(d>0&&t.wire){const w=t.wire(s);while(d-->0){const e=have(b.id).sort((p,q)=>Math.hypot(p.x-w[0][0],p.y-w[0][1])-Math.hypot(q.x-w[0][0],q.y-w[0][1]))[0];e.out=1;e.w=w.map(p=>[...p]);e.dl=d*.28}}}
+ for(const b of B){const es=new Set(have(b.id)),pr=[];b.L.forEach((l,n)=>{const[x,y]=slot(b.x,...l);for(const e of es)pr.push([Math.hypot(e.x-x,e.y-y)+(e.i===l[0]&&e.k===l[1]?-50:0),e,n])});pr.sort((a,b)=>a[0]-b[0]);const us=new Set;for(const[,e,n]of pr)if(es.has(e)&&!us.has(n)){es.delete(e);us.add(n);[e.i,e.k]=b.L[n]}}}
+function move(d,t,still){const X={};for(const b of TAB[tab].bodies(s))X[b.id]=b.x;for(const e of[...E]){if(e.dl>0&&!still){e.dl-=d;continue}let g=e.w[0]||(e.out?null:slot(X[e.b],e.i,e.k));if(still){e.w=[];g=e.out?null:slot(X[e.b],e.i,e.k);if(g)[e.x,e.y]=g}if(!g){E.splice(E.indexOf(e),1);continue}
+  const dx=g[0]-e.x,dy=g[1]-e.y,L=Math.hypot(dx,dy),v=130*d;if(e.w.length){if(L<=v){[e.x,e.y]=g;e.w.shift();e.mv=1}else{e.x+=dx/L*v;e.y+=dy/L*v;e.mv=1}}else if(L>1.5){const u=Math.min(1,Math.max(v/L,.12));e.x+=dx*u;e.y+=dy*u;e.mv=L>9}else{e.x=g[0];e.y=g[1];e.mv=0}}}
+function art(t,still){const T=TAB[tab],B=T.bodies(s);let h='';
+ if(T.wire){const w=T.wire(s);h+=s.g?`<path d="M${w.map(p=>p.join(' ')).join('L')}" fill="none" stroke="${YEL}" stroke-width="3"/>`:`<path d="M${w[0].join(' ')}l${s.w==='R'?'14 -12':'10 12'}" stroke="${GR}" stroke-width="3" stroke-dasharray="4 4"/><path d="M346 ${s.w==='R'?160:214}V222" stroke="${GR}" stroke-width="3"/>`;h+=`<path d="M328 222H364M334 229H358M340 236H352" stroke="${s.g?YEL:GR}" stroke-width="3"/>`+tx(346,256,'大地')}
+ for(const b of B){h+=`<rect x="${n1(b.x-4)}" y="${CYY+R}" width="8" height="44" fill="#a8683a"/><rect x="${n1(b.x-26)}" y="${CYY+R+42}" width="52" height="7" rx="2" fill="#a8683a"/><circle cx="${n1(b.x)}" cy="${CYY}" r="${R}" fill="#24545e" stroke="${GR}" stroke-width="2.5"/>`}
+ if(tab===1&&s.d<.04||tab===2&&s.d<.04){const m=(B[0].x+B[1].x)/2;h+=`<rect x="${n1(m-7)}" y="${CYY-10}" width="14" height="20" fill="#24545e"/>`}
+ for(const b of B){for(let i=0;i<N;i++){const[x,y]=plus(b.x,i);h+=`<circle cx="${n1(x)}" cy="${n1(y)}" r="8" fill="${RED}"/><path d="M${n1(x-4)} ${n1(y)}h8M${n1(x)} ${n1(y-4)}v8" stroke="#3a0f08" stroke-width="2"/>`}
+  const q=b.q;h+=tx(b.x,34,b.n,'m','',14)+tx(b.x,60,'淨電荷 '+sg(q),'m',q>0?RED:q<0?BLU:'#f3f8f6',17)}
+ if(T.rod){const x=T.rod(s),c=s.sgn>0?RED:BLU;h+=`<rect x="${n1(x)}" y="72" width="24" height="120" rx="12" fill="#e8efee" stroke="${c}" stroke-width="3"/>`+[0,1,2,3,4].map(i=>`<path d="M${n1(x+7)} ${88+i*22}h10${s.sgn>0?`M${n1(x+12)} ${83+i*22}v10`:''}" stroke="${s.sgn>0?'#c1331c':'#1767b0'}" stroke-width="3"/>`).join('')+tx(Math.max(x+12,34),212,s.sgn>0?'帶正電的棒':'帶負電的棒')}
+ for(const e of E){if(e.dl>0)continue;const j=still||e.mv?0:1.1,x=e.x+j*Math.sin(t*3+e.h),y=e.y+j*Math.cos(t*2.6+e.h);h+=`<circle cx="${n1(x)}" cy="${n1(y)}" r="6.5" fill="${BLU}" stroke="${e.mv?'#fff':'#0c262c'}" stroke-width="${e.mv?2.2:1}"/><path d="M${n1(x-3.2)} ${n1(y)}h6.4" stroke="#0a2540" stroke-width="2"/>`}
+ return h}
+const QS=[
+{t:'1. 帶正電的棒子靠近金屬球 → 接地 → 拆掉地線 → 移開棒子。球最後帶什麼電？為什麼？',o:['正電，因為正電荷從棒子跑到球上','正電，因為電子流到大地','負電，因為電子從大地流到球上','負電，因為正電荷流到大地'],c:2,w:300,e:'棒子吸引電子，電子從大地流進球。拆掉地線後電子留在球上，所以帶負電。D 的結果對，但理由錯：金屬中的正電荷不會移動。',go:0},
+{t:'2. 承上，如果先移開棒子，再拆掉地線，結果如何？',o:['球帶正電','球帶負電','球不帶電','球帶電量變為 2 倍'],c:2,w:150,e:'棒子一離開，就沒有力量留住多餘的電子，電子經地線流回大地，球恢復中性。所以一定要<b>先拆地線，再移開棒子</b>。',go:0},
+{t:'3. 地線改接在金屬球靠近棒子的一側，結果會改變嗎？',o:['會，球改帶正電','會，球不帶電','不會，球仍帶負電','無法判斷'],c:2,w:150,e:'整個金屬球是導體，電子能在球內自由移動，接在哪一側結果都相同。用模型切換地線位置就能驗證。',go:0},
+{t:'4. 兩個相同的金屬球分別帶 +4 與 −2 單位電荷，接觸後分開，各帶多少？',o:['+4 與 −2','+3 與 +3','+1 與 +1','0 與 +2'],c:2,w:150,e:'總電荷 +4 − 2 = +2，兩球相同，平分後各 +1。過程中有 3 個單位的電子從乙球流到甲球。',go:2},
+{t:'5. 帶負電的棒子靠近相連的甲、乙兩球（甲較近）。先分開兩球，再移開棒子，結果如何？',o:['甲帶正電，乙帶負電，電量相等','甲帶負電，乙帶正電，電量相等','兩球都帶負電','兩球都帶正電'],c:0,w:300,e:'電子被棒子推開，從甲球流到乙球。甲缺電子帶正電，乙多電子帶負電。電子只是換了位置，所以電量相等、總和為 0。',go:1}];
+let D={a:{},st:{}},pick={},say='',last=0,tgt=null,on=false,clr=0;const KEY='electrostatics-v1',still=matchMedia('(prefers-reduced-motion:reduce)').matches;try{D={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}},btn=(d,t,c='',x='')=>`<button data-k="${d}" class="${c}" ${x}>${t}</button>`;
+function ctl(){const T=TAB[tab];$('tb').innerHTML=TAB.map((t,i)=>btn('t:'+i,`${t.name}<small>${t.sub}</small>`,'',`aria-pressed="${i===tab}"`)).join('');
+ $('sp').innerHTML=T.steps.map((x,i)=>btn('s:'+i,x[0])).join('');$('dm').innerHTML=T.demo.map((x,i)=>btn('d:'+i,x[0],i?'':'go')).join('')+btn('z','重來');
+ $('ct').innerHTML=T.ctl.map(([k,l,a,b])=>`<div class="sl"><label for="r_${k}">${l}</label><output>${a} ↔ ${b}</output><input id="r_${k}" data-r="${k}" type="range" min="0" max="100"></div>`).join('')+T.seg.map(([k,l,o])=>`<div class="seg"><span>${l}</span>${o.map((v,j)=>btn(`g:${k}:${j}`,v[0])).join('')}</div>`).join('');sync()}
+function sync(){const T=TAB[tab];for(const[k]of T.ctl){const e=$('r_'+k);if(document.activeElement!==e||tgt)e.value=s[k]*100}for(const[k,,o]of T.seg)o.forEach((v,j)=>document.querySelector(`[data-k="g:${k}:${j}"]`).setAttribute('aria-pressed',s[k]===v[1]));
+ const m=T.msg(s);if($('say').innerHTML!==m)$('say').innerHTML=m;
+ const B=T.bodies(s),h='<thead><tr><th>物體</th><th style="color:#ff8f7a">正電荷</th><th style="color:#7cc4ff">電子</th><th>淨電荷</th></tr></thead><tbody>'+B.map(b=>`<tr><td>${b.n}</td><td>${N}</td><td>${N-b.q}</td><td><b>${sg(b.q)}</b></td></tr>`).join('')+'</tbody>';if($('ta').innerHTML!==h)$('ta').innerHTML=h}
+function apply(o,snap){o={...o};if(o.reset){delete o.reset;s.A=s.a0;s.B=s.b0;s.hit=0;key='';const q={a0:s.a0,b0:s.b0};reset(q);o={}}const r0=s.r;for(const k of['r','d'])if(k in o){if(snap||still)s[k]=o[k];else(tgt??={})[k]=o[k];if(k==='r'&&o.r<.3&&(tab===0?s.g&&s.Q:tab===1&&s.d<.04&&s.A))s.was=1;if(k==='r'&&o.r>.5)s.was=0;delete o[k]}Object.assign(s,o)}
+const stop=()=>{seq=null;tgt=null};
+function frame(n){const d=Math.min(.05,(n-last)/1000||0);last=n;
+ if(tgt){let dn=true;for(const k in tgt){const e=tgt[k]-s[k],v=d*.9;if(Math.abs(e)<=v)s[k]=tgt[k];else{s[k]+=Math.sign(e)*v;dn=false}}if(dn)tgt=null}
+ settle();move(d,n/1000,still);
+ if(seq&&!tgt&&!E.some(e=>e.mv||e.dl>0)){seq.w-=d;if(seq.w<=0){const x=seq.L.shift();if(x){apply(x);seq.w=2.2}else seq=null}}
+ $('art').innerHTML=art(n/1000,still);sync();requestAnimationFrame(frame)}
+const star=j=>btn('star:'+j,D.st[j]?'★ 已標記':'☆ 標記星號','',`aria-pressed="${!!D.st[j]}"`);
+function ans(){$('an').innerHTML=QS.map((q,j)=>{const a=D.a[j],dn=a!=null;return`<div class="ans"><h2>${q.t}</h2><div class="ops" style="--w:${q.w}px">${q.o.map((o,i)=>`<button class="op ${dn?i===q.c?'r':i===a?'w':'':''}" data-k="o:${j}:${i}" aria-pressed="${!dn&&pick[j]===i}" ${dn?'disabled':''}>(${'ABCD'[i]}) ${o}</button>`).join('')}</div>${dn?`<div class="sol" role="status"><p><b>${a===q.c?'答對了。':'正確答案是 '+'ABCD'[q.c]+'。'}</b></p><p>${q.e}</p></div>`:''}<div class="act">${dn?btn('re:'+j,'重做')+btn('m:'+j,'用模型看一次'):btn('sv:'+j,'儲存答案','go',pick[j]==null?'disabled':'')}${star(j)}</div></div>`}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const[k,x,y]=b.dataset.k.split(':'),T=TAB[tab];
+ if(k==='t'){stop();tab=+x;reset();ctl()}if(k==='s'){stop();apply(T.steps[+x][1])}if(k==='z'){stop();const o={};for(const z of T.zero)o[z]=s[z];reset(o);ctl()}
+ const run=i=>{stop();const o={};for(const z of TAB[tab].zero)o[z]=s[z];if(s.w)o.w=s.w;reset(o);seq={L:TAB[tab].demo[i][1].slice(1),w:.9}};if(k==='d')run(+x);
+ if(k==='g'){const c=T.seg.find(c=>c[0]===x),v=c[2][+y][1];stop();if(T.zero.includes(x)){const o={};for(const z of T.zero)o[z]=s[z];if(s.w)o.w=s.w;o[x]=v;reset(o)}else{s[x]=v}ctl()}
+ if(k==='m'){const q=+x;tab=QS[q].go;stop();reset(q===3?{b0:-2}:q===4?{sgn:-1}:q===2?{w:'L'}:{});ctl();run(q===1?1:0);$('sv').scrollIntoView({block:'center'})}
+ if(k==='o'){pick[x]=+y;ans()}if(k==='sv'){D.a[x]=pick[x];save();ans()}if(k==='re'){delete D.a[x];delete pick[x];save();ans()}if(k==='star'){D.st[x]=!D.st[x];save();ans()}});
+document.addEventListener('input',e=>{const r=e.target.dataset.r;if(!r)return;stop();apply({[r]:e.target.value/100},1);if(r==='d'&&s.d<.04)s.d=0;settle();sync()});
+reset();ctl();ans();requestAnimationFrame(frame);
+
+}</script></body></html>
